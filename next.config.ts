@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
       { source: "/case-studies", destination: "/", permanent: true },
       { source: "/case-studies/:path*", destination: "/", permanent: true },
       { source: "/how-it-works", destination: "/coaching", permanent: true },
-      { source: "/resources/:slug*", destination: "/resources", permanent: true },
+      { source: "/resources/:slug+", destination: "/resources", permanent: true },
     ];
   },
 };
