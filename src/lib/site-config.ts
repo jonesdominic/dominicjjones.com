@@ -15,7 +15,7 @@ export type AuthoredWork = {
   coverImage?: string
 }
 
-const SITE_URL = 'https://micheleokimura.com'
+const SITE_URL = 'https://dominicjjones.com'
 
 /**
  * Origin that social card images and schema images are served from.
@@ -37,11 +37,11 @@ export const imageOrigin = process.env.VERCEL_URL
   : SITE_URL
 
 export const siteConfig = {
-  brand: 'Michele Okimura',
-  shortBrand: 'Michele Okimura',
-  domain: 'micheleokimura.com',
+  brand: 'Dominic J. Jones',
+  shortBrand: 'Dominic J. Jones',
+  domain: 'dominicjjones.com',
   url: SITE_URL,
-  email: 'michele@micheleokimura.com',
+  email: 'dominic@dominicjjones.com',
   /**
    * Sitewide Open Graph / Twitter card image AND the `image` on Michele's
    * Person schema, so it is the picture an answer engine attaches to her.
@@ -64,13 +64,13 @@ export const siteConfig = {
    * michele-headshot-og-source.jpg, and is also what the OG card is built from.
    */
   headshot: '/images/press-kit/michele-okimura-headshot.jpg',
-  city: 'Honolulu',
-  state: 'HI',
+  city: 'Oahu',
+  state: 'Hawaii',
   designer: 'Michele Okimura',
   offerName: 'Brave Purpose Author Method',
   positioning: 'Brave Purpose',
   description:
-    'Michele Okimura is a speaker, author, and coach based on O\'ahu, Hawai\'i. She is the founder and Executive Director of Releasing Generations, founder of Explicit Movement, Kingdom Families, and ReThink Creativity, and author of fourteen published and forthcoming works spanning trade books, curricula, and programs.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   nonprofit: 'Releasing Generations',
   nonprofitUrl: 'https://releasinggenerations.org',
   church: 'Hope Chapel Lifespring',
@@ -113,24 +113,26 @@ export const siteConfig = {
    * ###########################################################
    */
   socials: {
-    linkedin: 'https://www.linkedin.com/in/michele-okimura-36861951',
-    facebook: 'https://www.facebook.com/michele.okimura',
-    instagram: 'https://www.instagram.com/michele_okimura/',
+    linkedin: null as string | null,
+    facebook: 'https://www.facebook.com/profile.php?id=61590198822667',
+    instagram: 'https://www.instagram.com/dominicjjones',
     substack: null as string | null,
-    youtube: null as string | null,
+    youtube: 'https://www.youtube.com/@dominic_j_jones',
+    x: 'https://x.com/DominicJJones',
+    threads: 'https://www.threads.net/@dominicjjones',
+    bsky: 'https://bsky.app/profile/dominicjjones.bsky.social',
   },
   wikidataId: null as string | null,
   podcast: {
-    name: 'In a Moment',
-    url: 'https://inamoment.transistor.fm/',
-    rss: 'https://feeds.transistor.fm/in-a-moment',
-    spotify: 'https://open.spotify.com/show/70c8Y9T7bOtKsP98C3B97c',
-    apple: 'https://podcasts.apple.com/podcast/in-a-moment/id1877822739',
-    coHost: 'Brett K. Moore',
-    publisher: 'PodcastNetwork.org',
+    name: 'The Podcast',
+    url: '',
+    rss: '',
+    spotify: '',
+    apple: '',
+    coHost: '',
+    publisher: 'Dominic J. Jones',
     inLanguage: 'en',
-    description:
-      'Honest conversations about faith, marriage, and the moments that change everything. Co-hosted by Michele Okimura and Brett K. Moore.',
+    description: 'Coming soon. The show name and platform are not chosen yet.',
   },
   waitlistUrl: '/contact',
   ctaLabel: 'Join the waitlist',
@@ -298,40 +300,30 @@ export const authoredWorks: AuthoredWork[] = [
  * Everything else lives in the footer. See `footerColumns` below.
  */
 export const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/speaker', label: 'Speaker' },
-  { href: '/author', label: 'Author' },
-  { href: '/coach', label: 'Coach' },
+  { href: '/book', label: 'Book' },
+  { href: '/speaking', label: 'Speaking' },
+  { href: '/coaching', label: 'Coaching' },
   { href: '/about', label: 'About' },
 ] as const
 
-/**
- * Footer navigation. This is where everything cut from the header went, so
- * nothing became unreachable.
- *
- * Two destinations are not what their labels suggest, and both are deliberate:
- * the blog has no /blog route (src/lib/blog.ts renders it at /resources), and
- * there is no press-kit page, only a press-kit section on the speaker page.
- */
 export const footerColumns = [
   {
     heading: 'Explore',
     links: [
       { href: '/', label: 'Home' },
-      { href: '/speaker', label: 'Speaker' },
-      { href: '/author', label: 'Author' },
-      { href: '/coach', label: 'Coach' },
+      { href: '/book', label: 'Book' },
+      { href: '/speaking', label: 'Speaking' },
+      { href: '/coaching', label: 'Coaching' },
       { href: '/about', label: 'About' },
-      { href: '/how-it-works', label: 'How it works' },
     ],
   },
   {
-    heading: 'Community',
+    heading: 'More',
     links: [
-      { href: '/projects', label: 'Projects' },
-      { href: '/case-studies', label: 'Case studies' },
-      { href: '/works', label: 'Authored works' },
-      { href: '/resources', label: 'Blog and resources' },
+      { href: '/podcast', label: 'Podcast' },
+      { href: '/media', label: 'Media and press' },
+      { href: '/resources', label: 'Resources' },
+      { href: '/devotional', label: '30-Day Yes Devotional' },
       { href: '/contact', label: 'Contact' },
     ],
   },

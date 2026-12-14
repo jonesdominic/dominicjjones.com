@@ -11,29 +11,26 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Keep old Journal links alive after the rename to Resources.
       { source: "/blog", destination: "/resources", permanent: true },
-      { source: "/blog/:slug*", destination: "/resources/:slug*", permanent: true },
-      // Route rename 2026-08-23: /coaching -> /coach and /speak -> /speaker, so
-      // every nav label now matches its path. Both old routes 301 to the new
-      // ones, with a :path* pair in case either ever grows children.
-      { source: "/coaching", destination: "/coach", permanent: true },
-      { source: "/coaching/:path*", destination: "/coach/:path*", permanent: true },
-      { source: "/speak", destination: "/speaker", permanent: true },
-      { source: "/speak/:path*", destination: "/speaker/:path*", permanent: true },
-      // Older aliases. These point at the FINAL destination, not at /speak or
-      // /coaching, so no visitor and no crawler ever takes two hops: a redirect
-      // chain leaks link equity and Google gives up after five.
-      { source: "/portfolio", destination: "/speaker", permanent: true },
-      { source: "/speaking", destination: "/speaker", permanent: true },
-      { source: "/subscription", destination: "/coach", permanent: true },
-      // The standalone Brave & Bold conference case study was folded into the
-      // Leeward Community Church story on 2026-08-28. Keep the old URL alive.
-      {
-        source: "/case-studies/brave-bold-conference-nov-2025",
-        destination: "/case-studies/leeward-community-church",
-        permanent: true,
-      },
+      { source: "/blog/:slug*", destination: "/resources", permanent: true },
+      { source: "/author", destination: "/book", permanent: true },
+      { source: "/author/:path*", destination: "/book", permanent: true },
+      { source: "/speaker", destination: "/speaking", permanent: true },
+      { source: "/speaker/:path*", destination: "/speaking", permanent: true },
+      { source: "/coach", destination: "/coaching", permanent: true },
+      { source: "/coach/:path*", destination: "/coaching", permanent: true },
+      { source: "/speak", destination: "/speaking", permanent: true },
+      { source: "/speak/:path*", destination: "/speaking", permanent: true },
+      { source: "/portfolio", destination: "/speaking", permanent: true },
+      { source: "/subscription", destination: "/coaching", permanent: true },
+      { source: "/projects", destination: "/", permanent: true },
+      { source: "/projects/:path*", destination: "/", permanent: true },
+      { source: "/works", destination: "/book", permanent: true },
+      { source: "/works/:path*", destination: "/book", permanent: true },
+      { source: "/case-studies", destination: "/", permanent: true },
+      { source: "/case-studies/:path*", destination: "/", permanent: true },
+      { source: "/how-it-works", destination: "/coaching", permanent: true },
+      { source: "/resources/:slug*", destination: "/resources", permanent: true },
     ];
   },
 };

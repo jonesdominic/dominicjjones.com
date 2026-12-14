@@ -75,7 +75,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   const to = process.env.WAITLIST_TO || siteConfig.email
   const from =
-    process.env.WAITLIST_FROM || `Michele Okimura <noreply@${siteConfig.domain}>`
+    process.env.WAITLIST_FROM || `${siteConfig.brand} <noreply@${siteConfig.domain}>`
   const who = name || email
   const subject = `[Wait list] New signup: ${who} (${source})`
   const text = [

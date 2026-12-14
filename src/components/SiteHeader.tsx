@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { Container } from '@/components/Container'
 import { Logo } from '@/components/Logo'
-import { ContactPopup } from '@/components/ContactPopup'
 import { navItems, siteConfig } from '@/lib/site-config'
 
 /**
@@ -63,9 +62,6 @@ function XIcon(props: React.SVGProps<SVGSVGElement>) {
 export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  // Sitewide contact popup. The header owns the state; the popup portals itself
-  // to the body, so it is unaffected by the header's stacking context.
-  const [contactOpen, setContactOpen] = useState(false)
 
   useEffect(() => {
     setOpen(false)
@@ -322,18 +318,14 @@ export function SiteHeader() {
                 the same reason the nav labels are. Hover still lands on
                 --color-cta, whose white label is 4.63:1, so the control behaves
                 identically on both grounds and only the resting colours move. */}
-            <button
-              type="button"
-              onClick={() => setContactOpen(true)}
-              className={cn(
-                'hidden items-center justify-center rounded-md px-4 py-2 text-sm font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:inline-flex lg:px-5 lg:py-2.5',
-                floating
-                  ? 'text-white ring-1 ring-white/55 hover:bg-[var(--color-cta)] hover:ring-[var(--color-cta)] focus-visible:ring-white focus-visible:ring-offset-transparent'
-                  : 'text-[var(--color-navy)] ring-1 ring-[var(--color-field-border)] hover:bg-[var(--color-cta)] hover:text-[var(--color-cta-ink)] hover:ring-[var(--color-cta)] focus-visible:ring-[var(--color-focus-outline)] focus-visible:ring-offset-2',
-              )}
+            <Link
+              href="/devotional"
+              aria-label="YES, start here"
+              className="hidden min-h-11 items-center justify-center rounded-md bg-[var(--color-cta)] px-4 py-2 text-sm font-semibold whitespace-nowrap text-[var(--color-cta-ink)] transition hover:bg-[var(--color-cta-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-ink)] focus-visible:ring-offset-2 focus-visible:outline-none sm:inline-flex lg:px-5 lg:py-2.5"
             >
-              Contact
-            </button>
+              <span className="lg:hidden">YES</span>
+              <span className="hidden lg:inline">YES, start here</span>
+            </Link>
             {/* Below md this is the only way to reach the nav, so it is a
                 labelled button rather than a bare glyph. Michele and Brett
                 reported "no header menu items" at a half-screen width: the
@@ -432,23 +424,18 @@ export function SiteHeader() {
                 Menu button, so Contact lives here instead. From sm up the bar
                 carries it and this is hidden: exactly one Contact button is
                 ever on screen. */}
-            <li className="mt-3 sm:hidden">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false)
-                  setContactOpen(true)
-                }}
-                className="inline-flex w-full items-center justify-center rounded-md bg-[var(--color-cta)] px-6 py-3 text-sm font-semibold text-[var(--color-cta-ink)] shadow-sm transition hover:bg-[var(--color-cta-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-focus-outline)] focus-visible:ring-offset-2 focus-visible:outline-none"
+            <li className="mt-4 sm:hidden">
+              <Link
+                href="/devotional"
+                aria-label="YES, start here"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[var(--color-cta)] px-6 py-3 text-sm font-semibold text-[var(--color-cta-ink)] shadow-sm transition hover:bg-[var(--color-cta-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-ink)] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                Contact
-              </button>
+                YES, start here
+              </Link>
             </li>
           </ul>
         </Container>
       </div>
-
-      <ContactPopup open={contactOpen} onClose={() => setContactOpen(false)} />
     </header>
   )
 }

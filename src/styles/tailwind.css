@@ -136,11 +136,13 @@
      tan surface left on the site sitting next to a periwinkle strip. The tile
      is --color-panel now. Do NOT reach for cream as a background again; on a
      light ground it is the colour that made the site read as "too tan". */
-  --color-cream: #f2ecdf;
-  --color-navy: #1f2744;
-  --color-teal: #00b09f;
-  --color-coral: #f15c3d;
-  --color-gold: #e9ae3f;
+  --font-serif: var(--font-source-serif), Georgia, 'Times New Roman', serif;
+
+  --color-cream: #f4f4f2;
+  --color-navy: #0a0a0a;
+  --color-teal: #f26b1d;
+  --color-coral: #f26b1d;
+  --color-gold: #f26b1d;
 
   /* ---------------------------------------------------------------------
      SECTION BANDS
@@ -199,10 +201,10 @@
      neutral-400 is 3.01:1 here and still fails AA for text on every ground on
      this site. It is decorative only. If you are reaching for it to spell a
      word, you want neutral-500. */
-  --color-band-1: #fcfaf6;
-  --color-band-2: #fcfaf6;
-  --color-band-3: #fcfaf6;
-  --color-band-4: #fcfaf6;
+  --color-band-1: #ffffff;
+  --color-band-2: #f4f4f2;
+  --color-band-3: #ffffff;
+  --color-band-4: #f4f4f2;
 
   /* ---------------------------------------------------------------------
      THE WARM ALTERNATING GROUND  (home page only, 2026-08-29)
@@ -235,7 +237,7 @@
 
      Home page only. /speaker runs its own neutral rhythm on #F1EEE7 and is
      deliberately left alone; do not unify the two without Michele. */
-  --color-band-warm: #f2ecdf;
+  --color-band-warm: #f4f4f2;
 
   /* ---------------------------------------------------------------------
      THE CARD / PANEL GROUND
@@ -368,7 +370,7 @@
   --color-author-wash-base: #d07836;
 
   --color-teal-text: #0f766e;
-  --color-teal-on-dark: #9fe8df;
+  --color-teal-on-dark: #f26b1d;
   --color-coral-text: #b8431f;
   --color-coral-hover: #f47c60;
   --color-coral-ink: #1b2239;
@@ -495,18 +497,18 @@
      panel, and fails AA on every surface on this site. Six call sites were spelling words in it and were moved to
      neutral-500 on 2026-08-29. If you are reaching for neutral-400 for text,
      you want neutral-500. */
-  --color-white: #fcfaf6;
-  --color-neutral-950: #1f2744;
-  --color-neutral-900: #252d4b;
-  --color-neutral-800: #2b3352;
-  --color-neutral-700: #333b59;
-  --color-neutral-600: #4a5270;
-  --color-neutral-500: #5c6480;
-  --color-neutral-400: #8a91a8;
-  --color-neutral-300: #b8b5b0;
-  --color-neutral-200: #d9d5cc;
-  --color-neutral-100: #edeae2;
-  --color-neutral-50: #f1eee7;
+  --color-white: #ffffff;
+  --color-neutral-950: #0a0a0a;
+  --color-neutral-900: #161616;
+  --color-neutral-800: #2a2a2a;
+  --color-neutral-700: #3a3a3a;
+  --color-neutral-600: #595959;
+  --color-neutral-500: #6b6b6b;
+  --color-neutral-400: #8a8a8a;
+  --color-neutral-300: #c8c8c8;
+  --color-neutral-200: #e4e4e2;
+  --color-neutral-100: #f4f4f2;
+  --color-neutral-50: #f7f7f5;
 
   /* ---------------------------------------------------------------------
      CTA FILLS
@@ -544,9 +546,12 @@
      --color-coral-ink #1B2239 has not gone anywhere either. It is no longer
      a button label, but it is still the dark ink the focus outline needs;
      see --color-focus-outline below. */
-  --color-cta: #c84c33;
-  --color-cta-hover: #a93e2b;
-  --color-cta-ink: #ffffff;
+  --color-orange: #f26b1d;
+  --color-orange-soft: #f28a3c;
+  --color-orange-text: #b84a0a;
+  --color-cta: #f26b1d;
+  --color-cta-hover: #ff8a3d;
+  --color-cta-ink: #0a0a0a;
 
   /* The keyboard focus outline, and the reason --color-coral-ink outlived its
      job as a button label. The global :focus-visible rule at the bottom of

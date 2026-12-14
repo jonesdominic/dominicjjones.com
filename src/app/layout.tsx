@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { Source_Serif_4 } from 'next/font/google'
 import Script from 'next/script'
 
 import '@/styles/tailwind.css'
@@ -30,6 +31,12 @@ const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION
  * deploy. Off in dev, where those two paths would just 404 into the console.
  */
 const isProduction = process.env.NODE_ENV === 'production'
+
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-source-serif',
+})
 
 const monaSans = localFont({
   src: '../fonts/Mona-Sans.var.woff2',
@@ -65,12 +72,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(schemaConfig.url),
   title: {
     template: `%s · ${schemaConfig.name}`,
-    default: `Speaker, Author, and Writing Coach · ${schemaConfig.name}`,
+    default: `Author, Speaker and Coach · ${schemaConfig.name}`,
   },
   description: schemaConfig.description,
   openGraph: {
     type: 'website',
-    title: `Speaker, Author, and Writing Coach · ${schemaConfig.name}`,
+    title: `Author, Speaker and Coach · ${schemaConfig.name}`,
     description: schemaConfig.description,
     siteName: schemaConfig.name,
     locale: 'en_US',
@@ -93,7 +100,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Speaker, Author, and Writing Coach · ${schemaConfig.name}`,
+    title: `Author, Speaker and Coach · ${schemaConfig.name}`,
     description: schemaConfig.description,
     images: [`${schemaConfig.url}${schemaConfig.ogImage}`],
   },
@@ -129,7 +136,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${monaSans.variable} h-full bg-white text-base antialiased`}>
+    <html lang="en" className={`${monaSans.variable} ${sourceSerif.variable} h-full bg-white text-base antialiased`}>
       <body className="flex min-h-full flex-col font-sans text-[var(--color-ink)] selection:bg-[var(--color-cta)] selection:text-[var(--color-cta-ink)]">
         <a
           href="#main"
