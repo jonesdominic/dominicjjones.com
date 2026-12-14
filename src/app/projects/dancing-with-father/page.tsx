@@ -31,11 +31,11 @@ import {
 export const metadata: Metadata = pageMetadata({
   title: 'Dancing with Father',
   description:
-    'The story behind Dancing with Father: a senior prom night, a harsh word, and the healing encounter sixteen years later that Michele Okimura wrote into a poem.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/projects/dancing-with-father',
   type: 'article',
   ogDescription:
-    'The story behind Michele Okimura’s 2011 illustrated poem of healing and identity.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
 })
 
 const DETAILS = [

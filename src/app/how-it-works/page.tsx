@@ -11,7 +11,7 @@ import { ContactBlock } from '@/components/ContactBlock'
 export const metadata: Metadata = pageMetadata({
   title: 'How it works',
   description:
-    'How working with Michele Okimura works, from the first conversation through the Brave Purpose Author Method.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/how-it-works',
 })
 

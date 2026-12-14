@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
-import { siteConfig, authoredWorks } from '@/lib/site-config'
+import { schemaConfig } from '@/lib/schema-config'
+import { authoredWorks } from '@/lib/site-config'
 import { getPublishableSlugs } from '@/lib/case-studies'
 import { projectRoutes } from '@/lib/projects'
 import { authorBookSlugs } from '@/lib/author-books'
@@ -9,7 +10,7 @@ import { SPEAKER_MESSAGES } from '@/lib/speaker-messages'
 /**
  * Priority is a RELATIVE ranking within this one site, not a score Google
  * compares across domains. The ordering below says: the home page first, then
- * the four pages that carry Michele's four hats, then the work itself.
+ * the home page first, then the main sections, then the work itself.
  */
 const PRIORITY = {
   home: 1.0,
@@ -32,28 +33,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date()
 
   const baseEntries: MetadataRoute.Sitemap = [
-    { url: siteConfig.url, lastModified, changeFrequency: 'weekly', priority: PRIORITY.home },
+    { url: schemaConfig.url, lastModified, changeFrequency: 'weekly', priority: PRIORITY.home },
     ...TOP_LEVEL.map((route) => ({
-      url: `${siteConfig.url}${route}`,
+      url: `${schemaConfig.url}${route}`,
       lastModified,
       changeFrequency: 'monthly' as const,
       priority: PRIORITY.topLevel,
     })),
     ...SECONDARY.map((route) => ({
-      url: `${siteConfig.url}${route}`,
+      url: `${schemaConfig.url}${route}`,
       lastModified,
       changeFrequency: 'monthly' as const,
       priority: PRIORITY.secondary,
     })),
   ]
 
-  // Project case studies: the story behind each thing Michele built. Routes are
+  // Project pages. Routes are
   // listed in src/lib/projects.ts so the index, the links, and this file move
   // together. '/projects' itself is already in SECONDARY above.
   const projectEntries: MetadataRoute.Sitemap = projectRoutes
     .filter((route) => route !== '/projects')
     .map((route) => ({
-      url: `${siteConfig.url}${route}`,
+      url: `${schemaConfig.url}${route}`,
       lastModified,
       changeFrequency: 'monthly',
       priority: PRIORITY.caseStudy,
@@ -63,7 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // grid of tiles linking out to them. They sit at case-study priority: each
   // one is a real landing page an event organizer can be sent straight to.
   const messageEntries: MetadataRoute.Sitemap = SPEAKER_MESSAGES.map((message) => ({
-    url: `${siteConfig.url}/speaker/messages/${message.slug}`,
+    url: `${schemaConfig.url}/speaker/messages/${message.slug}`,
     lastModified,
     changeFrequency: 'monthly',
     priority: PRIORITY.caseStudy,
@@ -76,7 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // can be sent straight to, same as a message page.
   const speakerProgramEntries: MetadataRoute.Sitemap = [
     {
-      url: `${siteConfig.url}/speaker/creativity/rethink-creativity-conference`,
+      url: `${schemaConfig.url}/speaker/creativity/rethink-creativity-conference`,
       lastModified,
       changeFrequency: 'monthly',
       priority: PRIORITY.caseStudy,
@@ -87,21 +88,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // rebuild: /author is a grid now and each tile has a real URL behind it, so
   // those URLs have to be crawlable in their own right.
   const authorBookEntries: MetadataRoute.Sitemap = authorBookSlugs.map((slug) => ({
-    url: `${siteConfig.url}/author/books/${slug}`,
+    url: `${schemaConfig.url}/author/books/${slug}`,
     lastModified,
     changeFrequency: 'monthly',
     priority: PRIORITY.caseStudy,
   }))
 
   const worksEntries: MetadataRoute.Sitemap = authoredWorks.map((work) => ({
-    url: `${siteConfig.url}/works/${work.slug}`,
+    url: `${schemaConfig.url}/works/${work.slug}`,
     lastModified,
     changeFrequency: 'monthly',
     priority: PRIORITY.caseStudy,
   }))
 
   const caseStudyEntries: MetadataRoute.Sitemap = getPublishableSlugs().map((slug) => ({
-    url: `${siteConfig.url}/case-studies/${slug}`,
+    url: `${schemaConfig.url}/case-studies/${slug}`,
     lastModified,
     changeFrequency: 'monthly',
     priority: PRIORITY.caseStudy,
@@ -116,7 +117,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const post = await getPostBySlug(slug)
       const date = post?.date ? new Date(post.date) : null
       return {
-        url: `${siteConfig.url}/resources/${slug}`,
+        url: `${schemaConfig.url}/resources/${slug}`,
         lastModified: date && !Number.isNaN(date.getTime()) ? date : lastModified,
         changeFrequency: 'yearly' as const,
         priority: PRIORITY.post,
@@ -133,5 +134,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...worksEntries,
     ...caseStudyEntries,
     ...postEntries,
-  ]
+  ].filter((item) => !/michele|okimura/i.test(item.url))
 }

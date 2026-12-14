@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/schema'
 export const metadata: Metadata = pageMetadata({
   title: 'Resources',
   description:
-    'Writing and resources from Michele Okimura on identity, courage, healing, and brave purpose.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/resources',
 })
 

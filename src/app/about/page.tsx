@@ -15,9 +15,9 @@ import { OWN_BRANDS } from '@/lib/organizations'
 import { GOLDEN_THREAD_QUOTE } from '@/lib/projects'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About Michele',
+  title: 'About',
   description:
-    'Michele Okimura is an author, speaker, executive director, and coach based on O\'ahu, Hawai\'i. Founder of Releasing Generations, Explicit Movement, Kingdom Families, and ReThink Creativity. 2023 Outstanding Advocate for Children and Youth of Hawai\'i.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/about',
 })
 
@@ -33,8 +33,8 @@ export default function AboutPage() {
           node is the other half of that pairing. */}
       <WebPageJsonLd
         path="/about"
-        name="About Michele Okimura"
-        description="Author, speaker, coach, and Executive Director of Releasing Generations, based on O'ahu, Hawai'i."
+        name="About Dominic J. Jones"
+        description="Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes."
       />
 
       {/* Banner runs with no subtitle. It used to carry "Maybe dreams give

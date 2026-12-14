@@ -23,7 +23,7 @@ import { FadeIn } from '@/components/FadeIn'
 export const metadata: Metadata = pageMetadata({
   title: 'ReThink Creativity',
   description:
-    'Four conferences taking apart the lie that some people are not creative, with speakers from HGTV, Hollywood, surgery, fashion, and government. Led by Michele Okimura since 2010.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/projects/rethink-creativity',
   type: 'article',
   ogDescription:

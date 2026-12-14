@@ -30,11 +30,11 @@ import {
 export const metadata: Metadata = pageMetadata({
   title: 'The Birth of Explicit Movement',
   description:
-    'The story behind The Birth of Explicit Movement: three years of walking a road Michele Okimura could not see the end of, and the ministry that came of it.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/projects/birth-of-explicit-movement',
   type: 'article',
   ogDescription:
-    'The founding story of Explicit Movement, told by Michele Okimura in her own words.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
 })
 
 const DETAILS = [

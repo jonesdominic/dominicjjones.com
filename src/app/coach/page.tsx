@@ -211,10 +211,10 @@ import { pageMetadata } from '@/lib/schema'
 export const metadata: Metadata = pageMetadata({
   title: 'Coach',
   description:
-    'Michele Okimura turns your conversations into a manuscript. Write your book in six months through the Brave Purpose Author Method. Join the waitlist.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/coach',
   ogDescription:
-    'You speak your book into existence. Michele Okimura turns your conversations into a manuscript in your own voice.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
 })
 
 type Pillar = {
@@ -423,8 +423,8 @@ export default function CoachingPage() {
     <div>
       <WebPageJsonLd
         path="/coach"
-        name="Author coaching with Michele Okimura"
-        description="The Brave Purpose Author Method: a 26-week engagement that turns your conversations into a manuscript in your own voice."
+        name="Coaching"
+        description="PLACEHOLDER. Coaching service details are not published yet."
       />
       <ServiceJsonLd />
       <FaqJsonLd faqs={FAQS} />

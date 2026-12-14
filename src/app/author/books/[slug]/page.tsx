@@ -274,7 +274,7 @@ export default async function AuthorBookPage({
     <>
       <WebPageJsonLd
         path={`/author/books/${book.slug}`}
-        name={`${book.title} by Michele Okimura`}
+        name={book.title}
         description={book.teaser}
       />
 

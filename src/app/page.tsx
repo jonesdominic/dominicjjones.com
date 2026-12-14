@@ -18,7 +18,7 @@ import {
   type Door,
   type Testimonial,
 } from '@/lib/home-variants'
-import { siteConfig } from '@/lib/site-config'
+import { schemaConfig } from '@/lib/schema-config'
 
 /**
  * Home page. Rebuilt 2026-08-23 against Michele's walkthrough of the live site.
@@ -101,10 +101,10 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: 'Speaker, Author, and Writing Coach',
     description:
-      'Michele Okimura is a speaker, author, and coach in Honolulu, Hawaiʻi. Two published trade books, two more in 2027, keynotes and workshops, and the Brave Purpose Author Method.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
     path: '/',
     ogDescription:
-      'Speaker, author, and coach in Honolulu. Founder and Executive Director of Releasing Generations.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   }),
   /**
    * The root layout's `%s · Michele Okimura` template only reaches child
@@ -112,7 +112,7 @@ export const metadata: Metadata = {
    * route whose <title> never picks the brand up. pageMetadata already puts the
    * full string in og:title; this puts it in the tab and the search result too.
    */
-  title: { absolute: `Speaker, Author, and Writing Coach · ${siteConfig.brand}` },
+  title: { absolute: `Speaker, Author, and Writing Coach · ${schemaConfig.name}` },
 }
 
 /**
@@ -295,100 +295,8 @@ export default function HomePage() {
           so the block is centred and honest rather than squeezed. */}
       <section
         aria-label="Michele Okimura"
-        className="relative isolate mt-[calc(var(--header-offset)*-1)] flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[var(--color-navy)] pt-[var(--header-offset)] pb-[var(--header-offset)]"
+        className="relative isolate mt-[calc(var(--header-offset)*-1)] flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-black pt-[var(--header-offset)] pb-[var(--header-offset)]"
       >
-        {/* DO NOT restyle this element without reading the whole comment. The
-            file itself is owned by a separate task and must not be touched
-            from here.
-
-            object-cover + object-center is the whole crop policy. Cover is what
-            lets one 16:9 clip fill a portrait phone and an ultrawide monitor
-            from the same source; center is what keeps Michele, who stands
-            upper-middle in every stage beat, inside the visible window at both
-            extremes. On a 393x852 phone that window is roughly the middle 26%
-            of the frame's width; on a 2560x1440 monitor it is the full width
-            and the middle 90% of its height.
-
-            If Michele ever needs nudging once the re-edited clip lands, the
-            control is `object-position` and the direction is counter-intuitive:
-            a value BELOW 50% (say `object-[40%_center]`) shows more of the
-            frame's LEFT side and moves her toward the right of the screen,
-            which is the direction that suits this layout, since the copy owns
-            the left. Above 50% moves her left, into the text. */}
-        <video
-          src="/videos/michele-hero.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/team/michele-hero-canva.jpg"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          aria-hidden="true"
-        />
-
-        {/* Layer 1 of 3: a flat wash over the WHOLE frame, and every contrast
-            figure in this file is measured with it already applied. It went
-            from 25% to 28% when the copy moved off the bottom of the frame:
-            the old design could lean on a heavy bottom scrim because nothing
-            sat above it, and this one has words across the middle of the
-            picture instead.
-
-            The clip is dark to begin with. Measured over 65 frames, mean
-            relative luminance behind the copy is 0.089, and this wash is doing
-            almost nothing for most of the loop. What it exists for is the two
-            audience cutaways that run to 0.95, which are what every floor in
-            this file is set against. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[var(--color-navy)]/28"
-        />
-
-        {/* Layer 2, PORTRAIT ONLY. Below sm the copy runs the full width of the
-            screen, so a left-weighted scrim would do nothing for it and this
-            one runs top to bottom instead.
-
-            The ramp is shaped around what sits where. It stays out of the way
-            through the top fifth, which is the header's own scrim's territory,
-            reaches 0.42 by 28% where the H1 starts, and is at full strength by
-            40% where the body copy begins. That split is deliberate and it is
-            the same one the old bottom scrim used: an H1 is large text and owes
-            3:1, so it can sit on a lighter ground than the subhead, which owes
-            4.5:1. Composited over the wash above, worst frame in the clip:
-
-              H1 top line, 29% down     effective 0.604   (floor 0.54)
-              subhead, 40% down         effective 0.798   (floor 0.62)
-              award and CTA, 55%+       effective 0.85+ */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,39,68,0)_0%,rgba(31,39,68,0.12)_18%,rgba(31,39,68,0.42)_28%,rgba(31,39,68,0.72)_40%,rgba(31,39,68,0.80)_70%,rgba(31,39,68,0.82)_100%)] sm:hidden"
-        />
-
-        {/* Layer 2, LANDSCAPE. From sm up the copy is a column down the left,
-            so the scrim is too: heavy on the left, gone by 85% across, which
-            leaves the right side of the frame clean for Michele. This is the
-            half of the design that makes the rule-of-thirds composition Brett
-            asked for actually legible rather than merely arranged.
-
-            The fade point is measured against the copy column, not chosen. That
-            column is capped at min(34rem, 46vw), so its right edge lands at
-            about 46% across on a 1440 screen and 50% on a 1024 one, and the
-            stops are set against the wider of the two. Composited over the wash, worst
-            frame in the clip:
-
-              left edge of the copy     effective 0.798
-              30% across                effective 0.775
-              50% across, column end    effective 0.685   (floor 0.62)
-              62% across, no text       effective 0.545
-              85% across                the wash alone, 0.28
-
-            If the copy column is ever widened, move the 0.52 stop with it or
-            the last line of every paragraph loses its ground. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(31,39,68,0.72)_0%,rgba(31,39,68,0.68)_38%,rgba(31,39,68,0.52)_54%,rgba(31,39,68,0.18)_72%,rgba(31,39,68,0)_85%)] sm:block"
-        />
-
         {/* `relative` is load-bearing, not decoration. Everything above is
             absolutely positioned, and a static element paints UNDER a
             positioned sibling however late it appears in the DOM, so without

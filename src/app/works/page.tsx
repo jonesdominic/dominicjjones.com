@@ -12,10 +12,10 @@ import { pageMetadata } from '@/lib/schema'
 export const metadata: Metadata = pageMetadata({
   title: 'Works',
   description:
-    'Fifteen authored works spanning trade books, curricula, programs, and a blog. Each one is a case study of the same method Michele now teaches.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/works',
   ogDescription:
-    'Books, curricula, programs, and a blog by Michele Okimura.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
 })
 
 function categoryLabel(cat: AuthoredWork['category']): string {

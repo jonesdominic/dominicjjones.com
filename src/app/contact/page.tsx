@@ -13,7 +13,7 @@ import { pageMetadata } from '@/lib/schema'
 export const metadata: Metadata = pageMetadata({
   title: 'Join the waitlist',
   description:
-    'Michele takes on a small number of coaching clients and speaking dates. Join the waitlist and she will reach out personally when a spot opens.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/contact',
 })
 

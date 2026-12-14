@@ -11,10 +11,10 @@ import { pageMetadata } from '@/lib/schema'
 export const metadata: Metadata = pageMetadata({
   title: 'Case Studies',
   description:
-    'Schools, churches, and organizations Michele Okimura has worked with, told by the work and the outcome.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/case-studies',
   ogDescription:
-    'Schools, churches, and organizations Michele Okimura has worked with.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
 })
 
 function engagementLabel(type: string) {

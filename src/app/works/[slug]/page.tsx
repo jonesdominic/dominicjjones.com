@@ -26,7 +26,7 @@ export async function generateMetadata({
   if (!work) return {}
   return pageMetadata({
     title: work.title,
-    description: work.subtitle ?? `${work.title} by Michele Okimura.`,
+    description: work.subtitle ?? `${work.title}.`,
     path: `/works/${work.slug}`,
     type: 'article',
     image: work.coverImage,

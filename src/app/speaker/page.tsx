@@ -17,7 +17,7 @@ import { FadeIn, FadeInStagger } from '@/components/FadeIn'
 import { BannerHero } from '@/components/BannerHero'
 import { SectionIntro } from '@/components/SectionIntro'
 import { ContactTrigger } from '@/components/ContactTrigger'
-import { WebPageJsonLd } from '@/components/JsonLd'
+import { ServiceJsonLd, WebPageJsonLd } from '@/components/JsonLd'
 import { pageMetadata } from '@/lib/schema'
 import {
   SPEAKER_MESSAGES,
@@ -138,7 +138,7 @@ import {
 export const metadata: Metadata = pageMetadata({
   title: 'Speaker',
   description:
-    'Michele Okimura speaks at churches, conferences, and schools, and to small groups, leadership teams, and community organizations, on brave purpose, dreaming big, creativity, identity, and healing.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/speaker',
   ogDescription:
     'Some messages do more than inspire. They give people permission to be brave.',
@@ -273,9 +273,10 @@ export default function SpeakerPage() {
     <>
       <WebPageJsonLd
         path="/speaker"
-        name="Michele Okimura, speaker"
-        description="Keynotes and workshops on brave purpose, dreaming big, creativity, identity, and healing, for churches, conferences, and schools."
+        name="Speaking"
+        description="PLACEHOLDER. Speaking service details are not published yet."
       />
+      <ServiceJsonLd id="speaking" />
 
       <BannerHero
         eyebrow="Speaking"

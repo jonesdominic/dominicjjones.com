@@ -7,9 +7,10 @@ import '@/styles/tailwind.css'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteGraphJsonLd } from '@/components/JsonLd'
+import { RouteJsonLd } from '@/components/RouteJsonLd'
 import { SmoothScroll } from '@/components/SmoothScroll'
 import { ClarityAnalytics } from '@/components/ClarityAnalytics'
-import { siteConfig, imageOrigin } from '@/lib/site-config'
+import { schemaConfig } from '@/lib/schema-config'
 
 /**
  * Analytics configuration. Every one of these is optional: with the var unset
@@ -61,19 +62,19 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(schemaConfig.url),
   title: {
-    template: `%s · ${siteConfig.brand}`,
-    default: `Speaker, Author, and Writing Coach · ${siteConfig.brand}`,
+    template: `%s · ${schemaConfig.name}`,
+    default: `Speaker, Author, and Writing Coach · ${schemaConfig.name}`,
   },
-  description: siteConfig.description,
+  description: schemaConfig.description,
   openGraph: {
     type: 'website',
-    title: `Speaker, Author, and Writing Coach · ${siteConfig.brand}`,
-    description: siteConfig.description,
-    siteName: siteConfig.brand,
+    title: `Speaker, Author, and Writing Coach · ${schemaConfig.name}`,
+    description: schemaConfig.description,
+    siteName: schemaConfig.name,
     locale: 'en_US',
-    url: siteConfig.url,
+    url: schemaConfig.url,
     /**
      * The sitewide fallback card. Every route that builds its metadata through
      * pageMetadata() sets its own copy of this, so what inherits from here is
@@ -83,18 +84,18 @@ export const metadata: Metadata = {
      */
     images: [
       {
-        url: `${imageOrigin}${siteConfig.ogImage}`,
+        url: `${schemaConfig.url}${schemaConfig.ogImage}`,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.brand}, speaker, author, and writing coach`,
+        alt: `${schemaConfig.name}, author, speaker, and coach`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Speaker, Author, and Writing Coach · ${siteConfig.brand}`,
-    description: siteConfig.description,
-    images: [`${imageOrigin}${siteConfig.ogImage}`],
+    title: `Speaker, Author, and Writing Coach · ${schemaConfig.name}`,
+    description: schemaConfig.description,
+    images: [`${schemaConfig.url}${schemaConfig.ogImage}`],
   },
   alternates: {
     canonical: '/',
@@ -137,6 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteGraphJsonLd />
+        <RouteJsonLd />
         <SmoothScroll>
           <SiteHeader />
           {/* The header is absolutely positioned, so this pad is what keeps

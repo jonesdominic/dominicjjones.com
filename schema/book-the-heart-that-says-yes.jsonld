@@ -1,0 +1,14 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://dominicjjones.com/#book-the-heart-that-says-yes",
+  "name": "The Heart That Says Yes",
+  "inLanguage": "en",
+  "url": "https://dominicjjones.com",
+  "author": { "@id": "https://dominicjjones.com/#person" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Legacy Publishing",
+    "url": "https://legacypublishing.press"
+  }
+}

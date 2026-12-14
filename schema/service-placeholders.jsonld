@@ -1,0 +1,23 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://dominicjjones.com/coach#service",
+      "name": "Coaching",
+      "description": "PLACEHOLDER. Coaching service details are not published yet.",
+      "disambiguatingDescription": "Placeholder. Not a published offer.",
+      "url": "https://dominicjjones.com/coach",
+      "provider": { "@id": "https://dominicjjones.com/#person" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://dominicjjones.com/speaker#service",
+      "name": "Speaking",
+      "description": "PLACEHOLDER. Speaking service details are not published yet.",
+      "disambiguatingDescription": "Placeholder. Not a published offer.",
+      "url": "https://dominicjjones.com/speaker",
+      "provider": { "@id": "https://dominicjjones.com/#person" }
+    }
+  ]
+}

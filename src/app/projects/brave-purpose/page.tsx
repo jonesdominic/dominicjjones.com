@@ -34,7 +34,7 @@ import { pageMetadata } from '@/lib/schema'
 export const metadata: Metadata = pageMetadata({
   title: 'Brave Purpose',
   description:
-    'The story behind Brave Purpose, Michele Okimura’s 2027 non-faith guide to finding the dreams planted in you and building a life around them.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/projects/brave-purpose',
   type: 'article',
   ogDescription:

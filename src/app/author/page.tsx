@@ -77,7 +77,7 @@ import { pageMetadata } from '@/lib/schema'
 export const metadata: Metadata = pageMetadata({
   title: 'Author',
   description:
-    'Books, journals, and curricula by Michele Okimura. Two published trade books, a 21-day interactive journal, the multi-age Dream Big Journals in Faith and Non-Faith versions, the Raising Kingdom Kids lesson book, the 24-volume Brave Series, and Brave Purpose coming 2027.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/author',
   ogDescription: 'Books, journals, and curricula for dreamers of every age.',
 })
@@ -449,8 +449,8 @@ export default function AuthorPage() {
     <>
       <WebPageJsonLd
         path="/author"
-        name="Books, journals, and curricula by Michele Okimura"
-        description="Every book, journal, and curriculum Michele Okimura has authored, from Dancing with Father to Brave Purpose."
+        name="Author"
+        description="Dominic J. Jones is the author of The Heart That Says Yes, published by Legacy Publishing."
       />
       {/* Book and CreativeWorkSeries nodes for every authored work. They live
           here rather than in the layout: this is the page that is actually

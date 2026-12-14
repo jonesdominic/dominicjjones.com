@@ -22,10 +22,10 @@ import { pageMetadata } from '@/lib/schema'
 export const metadata: Metadata = pageMetadata({
   title: 'Projects',
   description:
-    'The story behind each thing Michele Okimura has built: the Brave Series, the Dream Big Journals, the Kingdom Kids Workshop, ReThink Creativity, and her books.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
   path: '/projects',
   ogDescription:
-    'The story behind each thing Michele Okimura has built.',
+    'Dominic J. Jones is an author, speaker, and coach, and the author of The Heart That Says Yes.',
 })
 
 function ProjectCard({ study }: { study: ProjectStudy }) {
