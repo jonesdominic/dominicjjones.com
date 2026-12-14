@@ -1,0 +1,2192 @@
+@import 'tailwindcss';
+@import './base.css';
+
+/* Mrs Saint Delafield, self-hosted. Michele had no signature file on the old
+   WordPress site and the Internet Archive never crawled anything of hers but
+   the home page HTML. Settled; do not search again.
+
+   This is the face she chose, in her words "perfect", so treat it as fixed
+   and change the numbers around it instead. Recorded here because the search
+   took eight fonts and it would be easy to restart it by accident: Homemade
+   Apple and Caveat (too thin), Kalam Bold (printed, not written), Yellowtail
+   (monoline, read as slender), Meddon (calligraphic, read as pointy),
+   Pacifico (liquid but a logo script, read as clunky), Alex Brush (thinner
+   still, and shipped for one deploy before she asked to come back here).
+
+   Sizes never port between faces. This one draws "Michele" 210px at 92px.
+
+   Latin subset only, from Google's v14 build. Self-hosted to match Mona Sans
+   and to keep the page off fonts.gstatic.com. */
+@font-face {
+  font-family: 'Mrs Saint Delafield';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/MrsSaintDelafield-Regular-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 2.75rem;
+  --text-5xl--line-height: 3.25rem;
+  --text-6xl: 3.5rem;
+  --text-6xl--line-height: 4rem;
+  --text-7xl: 4rem;
+  --text-7xl--line-height: 4.5rem;
+
+  --radius-4xl: 2.5rem;
+
+  --font-sans:
+    Mona Sans, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --font-display:
+    Mona Sans, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --font-display--font-variation-settings: 'wdth' 125;
+
+  /* Handwriting. One job on this site: the "Love, Michele" signature on the
+     About portrait. Do not reach for it for headings or pull quotes. */
+  --font-signature: 'Mrs Saint Delafield', ui-rounded, cursive;
+
+  /* ---------------------------------------------------------------------
+     MICHELE OKIMURA BRAND PALETTE
+     Sampled from her printed book design. Locked by Brett + Michele, Aug 2026.
+     ---------------------------------------------------------------------
+     THE FIVE. Everything else in this block is derived from them, and every
+     derived value exists for one reason: a contrast measurement. Nothing here
+     is a second opinion about the hue.
+
+       teal    #00B09F  primary accent. Decorative marks, secondary buttons,
+                        accents on navy, the banner glow.
+       coral   #F15C3D  primary CTA fill. Contact, Join waitlist, form submits.
+       gold    #E9AE3F  DECORATIVE ONLY. Dividers, ornament, tiny bullets.
+       navy    #1F2744  body text, headings on light ground, every dark UI
+                        surface.
+       cream   #F2ECDF  ON DARK SURFACES ONLY. See the note on the token.
+
+     ---------------------------------------------------------------------
+     THE THREE DERIVED TEXT COLORS, and why each one has to exist
+     ---------------------------------------------------------------------
+     The brand hexes are display colors. Three of them cannot legally carry
+     text, so each gets exactly one measured stand-in. The figures below are
+     the ORIGINAL derivations, taken against cream #F2ECDF when cream was the
+     page ground. Cream has not been the ground since 2026-08-23 and is not a
+     ground at all since 2026-08-29; every one of these colours scores HIGHER
+     on today's grounds than the number quoted, because every ground on the
+     site is now lighter than cream. Current figures are in the SECTION BANDS
+     block below. The derivations are kept because they are why each token
+     exists, not because they are today's measurements.
+
+     1. --color-teal-text #0F766E, because teal #00B09F on cream is 2.31:1.
+        That fails AA (4.5:1) AND fails the 3:1 large-text floor, so bright
+        teal is not a heading color at ANY size. #0F766E is the same hue family
+        at 4.65:1 and is the only teal allowed to be read as words on cream.
+
+     2. --color-coral-text #B8431F, because coral #F15C3D on cream is 2.81:1.
+        #B8431F is 4.62:1 and still reads as coral.
+
+     3. --color-coral-ink #1B2239, the label ON a coral button. Cream on coral
+        is 2.81:1 -- coral is a light color, so cream on it fails exactly as
+        hard as coral on cream. Plain navy #1F2744 gets 4.43:1, which is
+        agonisingly short of 4.5, so the ink is nudged two steps darker to
+        #1B2239 for 4.75:1. It is indistinguishable from navy to the eye.
+
+     Gold has no text stand-in on purpose. Gold on cream is 1.68:1. It is an
+     ornament color, and the rule is absolute: gold never spells a word.
+
+     ---------------------------------------------------------------------
+     ON NAVY (footer, banner, dark panels)
+     ---------------------------------------------------------------------
+     Cream on navy is 12.46:1 and teal on navy is 5.38:1, so both are safe.
+     The exception is the banner, where a teal glow LIGHTENS the navy field
+     under the eyebrow: teal-on-field falls to 3.94:1 at the glow's centre.
+     --color-teal-on-dark #9FE8DF is the pale teal for accents that must be
+     read as text on a dark surface; it holds 7.71:1 even at the brightest
+     point of the banner gradient, so it cannot drift below AA as the glow is
+     tuned. Use it for every eyebrow and small caption on navy. */
+  /* CREAM IS A TEXT COLOUR NOW, and only on dark surfaces: the footer, the
+     navy and violet banners, the dark coach panels, the dark-surface focus
+     ring. It is the warm off-white that keeps those panels from reading as
+     white-on-black, and it is 12.46:1 on navy.
+
+     It used to be the page ground (until 2026-08-23) and then the card/tile
+     ground (until 2026-08-29). Michele's read on the tile: the cream cards
+     fought the lavender on /speaker, which they did, being the one properly
+     tan surface left on the site sitting next to a periwinkle strip. The tile
+     is --color-panel now. Do NOT reach for cream as a background again; on a
+     light ground it is the colour that made the site read as "too tan". */
+  --color-cream: #f2ecdf;
+  --color-navy: #1f2744;
+  --color-teal: #00b09f;
+  --color-coral: #f15c3d;
+  --color-gold: #e9ae3f;
+
+  /* ---------------------------------------------------------------------
+     SECTION BANDS
+     ---------------------------------------------------------------------
+     ONE WHITE, FOUR NAMES, as of 2026-08-29's third pass. All four bands
+     resolve to #FCFAF6 and so does --color-white. Michele saw the single warm
+     white running on /coach as a pilot, approved it, and asked for it
+     sitewide: no more jumping between two whites.
+
+       --color-band-1  #FCFAF6
+       --color-band-2  #FCFAF6
+       --color-band-3  #FCFAF6
+       --color-band-4  #FCFAF6
+
+     THE NAMES ARE KEPT ON PURPOSE. About forty call sites ask for a band by
+     number and they should keep asking. The numbers are the only record of
+     which step of the rhythm each section was written to occupy, so the scale
+     can be re-cut in one place if the steps are ever wanted back. Do not go
+     around the markup swapping bg-[var(--color-band-2)] for bg-white.
+
+     WHAT CARRIES A SECTION BOUNDARY NOW. Whitespace, mostly, and that is the
+     honest answer rather than a comfortable one. The band scale used to mark
+     the end of a thought with about five points of lightness and nothing has
+     taken that job over. --color-panel is the one neutral surface that is not
+     #FCFAF6, but it is pure white and clears the ground by only 1.68 points of
+     lightness, so a card marks itself rather than the section around it. See
+     that token: whether the card ground moves DOWN to carry more of this is
+     the question the /coach pilot is deciding.
+
+     History, because these values have moved three times and the reasons are
+     not readable from the hex:
+
+       2026-08-23  cream #F2ECDF retired as the ground: Michele read it as
+                   "too tan".
+       2026-08-29  the ramp re-cut warm, #FAF9F5 stepping down to #EEEBE2,
+                   because the old top end drifted green against the lavender
+                   on /speaker.
+       2026-08-29  flattened to #FCFAF6, this pass.
+
+     #FCFAF6 is L* 98.32, against 97.90 for the #FAF9F5 it replaces and 100 for
+     pure white, so it covers about a fifth of the distance from the old ground
+     to white and stays warm (R minus B is 6). Every ink therefore scores
+     BETTER here than on any band it used to sit on, because the ground only
+     got lighter:
+
+                          old band-1  old band-4  #FCFAF6
+       navy                   13.92       12.30    14.07
+       neutral-700            10.43        9.22    10.54
+       neutral-600             7.30        6.45     7.37
+       neutral-500             5.55        4.91     5.61
+       teal-text               5.20        4.59     5.25
+       coral-text              5.16        4.56     5.22
+       field-border            3.45        3.05     3.49   (needs 3.0)
+       CTA #C84C33 shape       4.39        3.88     4.44   (needs 3.0)
+
+     neutral-400 is 3.01:1 here and still fails AA for text on every ground on
+     this site. It is decorative only. If you are reaching for it to spell a
+     word, you want neutral-500. */
+  --color-band-1: #fcfaf6;
+  --color-band-2: #fcfaf6;
+  --color-band-3: #fcfaf6;
+  --color-band-4: #fcfaf6;
+
+  /* ---------------------------------------------------------------------
+     THE WARM ALTERNATING GROUND  (home page only, 2026-08-29)
+     ---------------------------------------------------------------------
+     Michele, after the single-white re-cut landed: the home page needs
+     section separation you can SEE, and the whitespace-only seams above are
+     too quiet to tell her where one thought ends and the next begins.
+
+     So the home page alternates. Odd sections keep --color-band-* (#FCFAF6)
+     and even ones take this, which is a step deeper and still warm:
+
+       #FCFAF6  vs  #F2ECDF     1.13:1 of lightness, a visible seam on a
+                                screen and still calm in a photograph
+
+     THE VALUE IS THE SAME HEX AS --color-cream, AND THAT IS ON PURPOSE, but
+     it is a SEPARATE TOKEN rather than an alias. --color-cream is a TEXT
+     colour for dark surfaces now and carries a standing "do not use as a
+     background" note earned when cream tiles fought the periwinkle on
+     /speaker. That note is about CARDS on a light ground; this is the ground
+     itself, on a page with no periwinkle. Keeping the two names apart means a
+     future re-tint of the cream TEXT cannot silently repaint the home page.
+
+     WHAT STILL CLEARS AA ON IT, measured rather than assumed:
+
+       teal heading #0F766E      4.65:1   (was 5.25 on #FCFAF6, needs 3.0)
+       neutral-800 body          12.86:1
+       neutral-900 body          15.23:1
+       #FFFFFF card on it        1.18:1   vs 1.13 on #FCFAF6, so the panel
+                                          tiles LIFT slightly better here
+
+     Home page only. /speaker runs its own neutral rhythm on #F1EEE7 and is
+     deliberately left alone; do not unify the two without Michele. */
+  --color-band-warm: #f2ecdf;
+
+  /* ---------------------------------------------------------------------
+     THE CARD / PANEL GROUND
+     ---------------------------------------------------------------------
+     The tile that lifts off a section. Added 2026-08-29 taking the job
+     --color-cream used to do.
+
+     IT IS PURE #FFFFFF AND IT IS UNDER REVIEW. Read the next three paragraphs
+     before changing it; the value is stable but the reasoning behind it is
+     not, and there is a live pilot deciding its future.
+
+     IT GOES UP, which worked cleanly while the ground was #FAF9F5. Cream was
+     a tile because it was DARKER than the ground, and that made every card on
+     the site the tannest thing on the page; on /speaker the cream cards sat a
+     few hundred pixels from a periwinkle strip and lost. Going up cleared all
+     four bands of the day at once, and a card also got the most contrast
+     headroom on the site, which is the right way round for the one surface a
+     reader looks THROUGH to read something.
+
+     THE LIFT SHRANK WHEN THE GROUND MOVED. Flattening the bands to #FCFAF6
+     took the ground from L* 97.90 to 98.32, and pure white is 100, so a card
+     now sits 1.68 points of lightness above the page instead of 2.10. Michele
+     saw that live and read it as the cards blending into the base. She is
+     right, and the `ring-1 ring-navy/10` every one of these cards carries is
+     doing more of the work than it should. That ring is NOT optional.
+
+     THE FIX IS BEING PILOTED ON /coach ALONE, not decided here. The candidate
+     is #F1EEE7, which lifts by going DOWN: L* 94.15, so 4.17 points below the
+     ground instead of 1.68 above it, and the same value as --color-neutral-50.
+     It went sitewide briefly on 2026-08-29 and was pulled back the same day at
+     Michele's instruction, because she wants to see one page on it before the
+     whole site moves. Do not re-run that sitewide roll on your own initiative:
+     if the pilot is approved, this token changes and nothing else does.
+
+     Contrast on #FFFFFF, which is the best figure any ground here scores:
+     navy 14.67:1, neutral-700 10.99:1, neutral-600 7.69:1, neutral-500
+     5.85:1, teal-text 5.47:1, coral-text 5.44:1, field-border 3.64:1, CTA as
+     a shape 4.63:1. For comparison, the #F1EEE7 candidate scores 12.66,
+     10.99 -> 9.49, 6.63, 5.05, 4.72, 4.69, 3.14 and 3.99. Both clear every
+     floor; the candidate is tighter on teal-text and coral-text, which want
+     4.5:1 and would have about a fifth of a point in hand.
+
+     A CARD IS THE SAME COLOUR AS A bg-white SURFACE NO LONGER. #FFFFFF is the
+     one place on this site allowed to be pure white; --color-white is the
+     #FCFAF6 ground. Nine card surfaces on /projects, /works, /resources,
+     /case-studies and /contact still paint themselves with bg-white or
+     bg-neutral-50 rather than reaching for this token, which is why they read
+     differently from the cards on the home page, /speaker and the case-study
+     layout. That split is older than this token and is worth settling
+     whichever way the /coach pilot lands. */
+  --color-panel: #ffffff;
+
+  /* ---------------------------------------------------------------------
+     AUTHOR HERO WASH
+     ---------------------------------------------------------------------
+     The one per-page hero ground on the site, added 2026-08-23 on Brett and
+     Michele's Author review: "pull the dominant colour from Michele's hero
+     photo and use it as a wash for the hero section."
+
+     It started sampled. A 200-point downsample of the portrait that used to
+     sit in this hero clustered hardest at #DBA686, and the first version of
+     these two tokens was that blush lightened (#FCF7F3 over #F6EBE2) until it
+     stopped being a panel and started being a ground.
+
+     IT IS A CHOSEN COLOUR NOW, not a sampled one, as of 2026-08-29. The
+     portrait left this hero on 2026-08-24 and a fan of Michele's own covers
+     took its place, so there was no longer a photograph for the ground to
+     agree with. Michele asked for the banner to pop: warm, joyful, saturated.
+     These are a marigold, and the section reads as a colour block that the
+     covers sit on rather than as a tint that apologises for being there.
+
+     IT WAS DEEPENED on 2026-08-29's third pass, from #F2994E/#E8843C to
+     #DA8B48/#D07836. Michele asked for the same marigold identity about ten
+     percent less bright and less loud, so it would sit in a four-hero family
+     (Speaker warm plum, Coach blue-teal, About periwinkle, Author marigold)
+     instead of shouting over it. Hue is held at 25 to 27, which is what keeps
+     it the same colour; HSL lightness goes 0.627 -> 0.569 on the top and
+     0.573 -> 0.514 on the base, and saturation comes down with it, 0.86 ->
+     0.66 and 0.79 -> 0.62. The covers still pop because the ground is still a
+     saturated block; it simply stopped competing with them.
+
+     THE RANGE IS STILL A CONTRAST BUDGET, and which END of it you measure
+     depends on which way the ink runs. The wash spans #DA8B48 at the top down
+     to #D07836 at the base, so DARK type is worst off at the base and LIGHT
+     type is worst off at the top. The hero text is white as of 2026-08-29's
+     second pass, which puts the worst case at --color-author-wash-top #DA8B48.
+
+                                    on top #DA8B48   on base #D07836
+       --color-white #FCFAF6              2.59:1           3.14:1
+       --color-cream #F2ECDF              2.30:1           2.78:1
+       pure #FFFFFF, for reference        2.70:1           3.27:1
+       navy #1F2744, the previous ink     5.42:1           4.48:1
+
+     WHITE ON THIS MARIGOLD STILL DOES NOT MEET AA on the hero, and this is
+     recorded here rather than quietly fixed because Michele asked for the
+     white ink directly, to match Speaker and Coach. The deepening bought a
+     real amount of it back: the worst case went 2.13:1 -> 2.59:1, so the H1 is
+     now within 0.41 of the 3:1 large-text floor rather than 0.87 short of it.
+     It is still under that floor, and the 18px subhead is still well under the
+     4.5:1 it needs. Weight does not rescue the subhead either: WCAG large text
+     means 24px, or 18.66px BOLD, and this line is 18px at 500.
+
+     THE BASE NOW CLEARS 3:1 on its own, at 3.14:1, which matters for
+     .surface-author-quote further down this file: that band is a FLAT fill of
+     --color-author-wash-base, so its 24px blockquote passes large-text AA as
+     of this pass. Its small-caps attribution does not, and that is written up
+     against the class itself.
+
+     THE GROUND IS THE ONLY LEVER LEFT on the hero. There is no white-ish ink
+     that fixes it, because #FCFAF6 is already within a hair of pure white and
+     every step away from white on a mid-light orange goes DOWN before it comes
+     back up. For white to clear the floors on the TOP stop as well, the
+     marigold has to deepen further:
+
+       3:1   large-text AA for the H1        ground at HSL L 0.531, e.g. #D27D3D
+       4.5:1 body AA for the subhead         ground at HSL L 0.416, e.g. #AC6128
+
+     Both hold hue 26 and saturation 0.62, so they are this marigold turned
+     down rather than a different colour. (An earlier revision of this note
+     quoted L 0.282 and L 0.172 for the same two hexes; those figures were in a
+     different lightness space and read as far deeper than the colours are.
+     Every L in this block is HSL.) Michele has seen these numbers and the
+     white ink is her call for now; if the wash is ever deepened again, delete
+     this warning rather than letting it rot.
+
+     Do NOT reach for these anywhere else. DESIGN-RULES bans coral-tinted
+     panels, and this is deliberately the single exception Michele asked for
+     rather than the start of a set. */
+  --color-author-wash-top: #da8b48;
+  --color-author-wash-base: #d07836;
+
+  --color-teal-text: #0f766e;
+  --color-teal-on-dark: #9fe8df;
+  --color-coral-text: #b8431f;
+  --color-coral-hover: #f47c60;
+  --color-coral-ink: #1b2239;
+
+  /* ---------------------------------------------------------------------
+     COMPATIBILITY ALIASES
+     ---------------------------------------------------------------------
+     ~300 call sites across the site were written against the teal+terracotta
+     names. They are aliased rather than renamed so the palette swap is one
+     file. The mapping is not mechanical -- it follows how each name is USED:
+
+       brand-terracotta      is only ever decoration/border/ring/outline in
+                             this codebase (never text), so it takes the full
+                             coral safely.
+       brand-terracotta-ink  is only ever text, so it takes coral-text.
+       brand-teal            is used for headings AND fills, so it maps to
+                             teal-text #0F766E, NOT to bright teal. Pointing
+                             it at #00B09F would drop ~8 headings to 2.31:1.
+
+     Bright teal is therefore opt-in by the `--color-teal` name only. */
+  --color-ink: var(--color-navy);
+  --color-brand-teal: var(--color-teal-text);
+  --color-brand-teal-deep: var(--color-navy);
+  --color-brand-terracotta: var(--color-coral);
+  --color-brand-terracotta-ink: var(--color-coral-text);
+  --color-brand-terracotta-soft: var(--color-coral-hover);
+  --color-brand-terracotta-on-dark: var(--color-teal-on-dark);
+
+  /* Low-opacity structural color: card rings, hairline dividers, soft shadows.
+     These were teal-tinted; they are navy now, per the locked rules ("any
+     subtle border in an accent color -> navy/10 or navy/20"). A hairline is
+     structure, and structure should not carry brand hue. The token names keep
+     the `teal-` prefix only because 31 call sites use them. */
+  --color-teal-05: rgba(31, 39, 68, 0.05);
+  --color-teal-10: rgba(31, 39, 68, 0.1);
+  --color-teal-20: rgba(31, 39, 68, 0.2);
+  --color-teal-30: rgba(31, 39, 68, 0.3);
+  --color-navy-10: rgba(31, 39, 68, 0.1);
+  --color-navy-20: rgba(31, 39, 68, 0.2);
+
+  /* The border of a form field, and nothing else. It is a separate token from
+     the neutral ramp because WCAG 1.4.11 holds a form border to 3:1 while a
+     decorative dashed placeholder rule is exempt as pure decoration -- and the
+     ramp is used for both. #7F8699 was derived at 3.09:1 on cream; on today's
+     grounds it runs 3.49:1 on the #FCFAF6 ground and 3.64:1 on the #FFFFFF
+     panel, so it clears 3.0 on both surfaces it can land on. If the /coach
+     card pilot takes --color-panel down to #F1EEE7, that figure becomes
+     3.14:1, which still clears.
+
+     This matters more than it looks: an input is a near-white box on a
+     near-white card, so this border is the ONLY thing that says "type here".
+     neutral-300 was 1.74:1, which made the field effectively invisible. */
+  --color-field-border: #7f8699;
+
+  /* Focus ring on cards and image buttons. Coral #F15C3D is 2.81:1 on cream
+     and misses the 3:1 a focus indicator owes under WCAG 2.4.11, so the ring
+     uses coral-text at 4.62:1. Same identity, legally visible. */
+  --color-focus-ring: var(--color-coral-text);
+
+  /* Tailwind's own `white` is retargeted to the site ground so the ~220
+     existing bg-white / text-white utilities pick it up site-wide. Anything
+     that genuinely needs pure white must say #ffffff explicitly.
+
+     GROUND CHANGED THREE TIMES. On 2026-08-23 it went from cream #F2ECDF,
+     which Michele read as "too tan", to an off-white #FAFAF8. On 2026-08-29 it
+     went to the soft warm white #FAF9F5, the same lightness and a warmer hue,
+     because #FAFAF8 was very slightly GREEN and against the lavender on
+     /speaker that is the wrong direction to be wrong in. Later the same day it
+     went to #FCFAF6, the single sitewide white Michele approved off the /coach
+     pilot. This value must stay equal to --color-band-1; they are the same
+     ground and two names for it.
+
+     IT IS ALSO INK, and that is easy to forget when changing it. layout.tsx
+     paints it on <html> via `bg-white`, and it is the text colour on every
+     dark surface on the site: the teal and violet banners, the navy footer,
+     the coloured role tiles on the home page, the coach hero, the UAV card.
+     Each of those gained a little when the ground got lighter, because the ink
+     got lighter with it. The coach hero no longer uses this ink at
+     all: it went #1F5F5B, #38564D, #275958, back to Michele's #2F6C6A, on to
+     #32747E and now to #337681, where this token measures 4.42:1 at the 6%
+     radial peak and fails, so that hero runs on pure #FFFFFF instead. On the violet banner 14.98:1 against 14.82:1; on the UAV
+     card 13.01:1 against 12.88:1. The marigold Author hero is the one place
+     this ink does not clear AA, and it did not before either; see the AUTHOR
+     HERO WASH block above for the numbers and for Michele's call on them.
+
+     Every contrast figure originally quoted in this file was measured against
+     cream. They all survive all three moves, because the ground only ever got
+     lighter: dark ink on #FCFAF6 scores higher than the same ink on #F2ECDF,
+     never lower. The three derived text colors keep their AA passes with room
+     to spare (teal-text 4.65 -> 5.25, coral-text 4.62 -> 5.22, field-border
+     3.09 -> 3.49).
+
+     `neutral-950` IS navy now. Body copy, major headings and every dark UI
+     surface are the same locked navy, which is what the palette asks for.
+
+     A caution carried over from the sapphire era, because it still applies:
+     retargeting this ramp to a SATURATED brand color turns every name,
+     caption and modal scrim into that hue and the site reads as a wash. Navy
+     survives the move where sapphire did not, because navy #1F2744 is dark
+     and desaturated enough to read as a near-black rather than as "blue".
+     Do not retarget this ramp to teal or coral.
+
+     The ramp runs navy at the dark end to the page ground at the light end.
+     Its light end was re-cut on 2026-08-29 along with the bands: 50, 100 and
+     200 used to interpolate toward cream and were the tannest surfaces left on
+     the site (neutral-100 #EAE3D3 carried 23 points of chroma). They now
+     interpolate toward --color-band-1 at roughly their old lightness, so the
+     image wells and hairlines they draw stopped reading as oat. This is the
+     change that actually settles the /speaker complaint: the round portrait
+     well and the 16/9 photo well on that page are bg-neutral-100, and they sat
+     directly on the periwinkle strip and in the violet wash.
+
+     neutral-100 gained two points of lightness in the move rather than holding
+     exactly, because at its old value teal-text (4.28:1), coral-text (4.25:1)
+     and field-border (2.85:1) all failed on it. At #EDEAE2 they are 4.55:1,
+     4.52:1 and 3.03:1.
+
+     neutral-50 #F1EEE7 is the value the /coach card pilot is testing as
+     --color-panel; see that token. Today they are different colours.
+
+     Measured on the ground: 950 14.07:1, 700 10.54:1, 600 7.37:1, 500 5.61:1.
+     400 and lighter are decorative (rules, dividers, disabled) and MUST NOT
+     carry body text: neutral-400 is 3.01:1 on the ground and 2.71:1 on a
+     panel, and fails AA on every surface on this site. Six call sites were spelling words in it and were moved to
+     neutral-500 on 2026-08-29. If you are reaching for neutral-400 for text,
+     you want neutral-500. */
+  --color-white: #fcfaf6;
+  --color-neutral-950: #1f2744;
+  --color-neutral-900: #252d4b;
+  --color-neutral-800: #2b3352;
+  --color-neutral-700: #333b59;
+  --color-neutral-600: #4a5270;
+  --color-neutral-500: #5c6480;
+  --color-neutral-400: #8a91a8;
+  --color-neutral-300: #b8b5b0;
+  --color-neutral-200: #d9d5cc;
+  --color-neutral-100: #edeae2;
+  --color-neutral-50: #f1eee7;
+
+  /* ---------------------------------------------------------------------
+     CTA FILLS
+     ---------------------------------------------------------------------
+     THE LABEL IS WHITE NOW, and the fill moved to pay for it. Changed
+     2026-08-26 on Brett's iPhone review: the orange button's dark text and
+     dark arrow "should be white so it reads faster", sitewide.
+
+     Pure white #FFFFFF on brand coral #F15C3D is 3.31:1, which fails AA for
+     normal text, and the buttons run at 14 to 16px so the large-text floor
+     does not apply. Coral therefore had to come down. #C84C33 is that same
+     hue and saturation (HSV h 10.3, s 0.747) with the value walked from 0.945
+     to 0.785, which is the first step where white clears AA with a margin
+     rather than by a hair. Measured:
+
+       white on --color-cta       #C84C33   4.63:1   (was 3.31:1 on #F15C3D)
+       white on --color-cta-hover #A93E2B   6.16:1   (was 2.66:1 on #F47C60)
+
+     The hover DARKENS. It used to lighten to #F47C60, which was right when
+     the label was near-black and is exactly backwards now: white on that
+     hover is 2.66:1. The old principle survives the inversion, though, which
+     is the point of picking this value: the label still GAINS contrast on
+     hover rather than losing it.
+
+     The button as a SHAPE gained too. Coral on band-1 was 3.17:1, which is
+     the "coral-on-light button boundary" the coach-hero note calls out as a
+     site-wide condition; #C84C33 on band-1 is 4.43:1 and clears the 3:1 that
+     WCAG 1.4.11 asks of a control's edge on every ground on the site.
+
+     --color-coral IS UNCHANGED and is still the locked brand hex. This is a
+     CTA-fill decision, not a palette change: coral still appears at full
+     strength as decoration, as rings, and inside the card glows. Only the
+     surface that has to carry a white word came down.
+
+     --color-coral-ink #1B2239 has not gone anywhere either. It is no longer
+     a button label, but it is still the dark ink the focus outline needs;
+     see --color-focus-outline below. */
+  --color-cta: #c84c33;
+  --color-cta-hover: #a93e2b;
+  --color-cta-ink: #ffffff;
+
+  /* The keyboard focus outline, and the reason --color-coral-ink outlived its
+     job as a button label. The global :focus-visible rule at the bottom of
+     this file used to draw itself in --color-cta-ink, which was fine while
+     that token was a near-black. It is white now, and a white outline on the
+     off-white page ground is an invisible focus indicator: WCAG 2.4.11 and
+     2.4.7 both fail outright. The outline colour is therefore its own token,
+     pointing at the ink that used to carry it. Dark surfaces override it to
+     cream in the rule itself, exactly as before. */
+  --color-focus-outline: var(--color-coral-ink);
+
+  /* ---------------------------------------------------------------------
+     COACH PAGE PALETTE HOOK  (/coach)
+     ---------------------------------------------------------------------
+     These six tokens are the ONLY color inputs the coaching page uses.
+     The palette they were waiting on has landed, so they now point at the
+     locked tokens rather than at loose hexes.
+
+       --color-coach-accent        buttons, rules, numerals, underlines
+       --color-coach-accent-hover  button hover
+       --color-coach-accent-ink    text ON the accent (check contrast!)
+       --color-coach-accent-text   the accent used AS text on a light panel
+       --color-coach-surface-dark  the dark hero + closing CTA panels
+       --color-coach-surface-soft  the tinted "in six months" panel
+     --------------------------------------------------------------------- */
+  --color-coach-accent: var(--color-coral);
+  --color-coach-accent-hover: var(--color-coral-hover);
+  --color-coach-accent-ink: var(--color-coral-ink);
+  --color-coach-accent-text: var(--color-coral-text);
+  --color-coach-surface-dark: var(--color-navy);
+  /* The "In six months, you get" box. Tracks --color-neutral-100, which is
+     where this value came from. It briefly pointed at --color-panel on
+     2026-08-29 and was put back the same day: the /coach card pilot is being
+     dispatched as its own task, and this token is one of the two it will
+     move, so it should be sitting on its own value when that task starts.
+     At #EDEAE2 on the #FCFAF6 ground it reads 1.07:1, a 5.59-point drop in
+     L*, which is the deepest card surface on the site right now. Ink on it:
+     navy 12.20:1, neutral-700 9.14:1, teal-text 4.55:1, coral-text 4.52:1,
+     field-border 3.03:1. The last three are the tight ones and they clear. */
+  --color-coach-surface-soft: #edeae2;
+
+  /* ---------------------------------------------------------------------
+     PHOTO-DERIVED SECTION WASHES
+     ---------------------------------------------------------------------
+     SITEWIDE CONVENTION, added 2026-08-23 on Michele and Brett's Speaker
+     walkthrough. When a section carries a hero PHOTOGRAPH, its ground is a
+     wash sampled from that photograph rather than one of the neutral bands.
+     The band then reads as belonging to its picture instead of sitting on a
+     generic tile, and the photo stops looking pasted onto the page.
+
+     This is opt-in and it is per photo. It does NOT replace band-1/2/3; the
+     rest of a page still alternates those. Exactly one wash per page, on the
+     band that holds the picture.
+
+     To add one, sample the photo's dominant hue (bin the pixels in HSV and
+     throw away everything below about 12% value or 15% saturation, since
+     near-black and near-white carry no hue), then derive three values:
+
+       --color-<page>-deep   the banner field. Keep it dark enough that cream
+                             text clears 7:1, so the banner behaves exactly
+                             like the navy one and nothing else has to change.
+       --color-<page>-glow   the lit accent. Low opacity, banner centre glow
+                             only. Never a ground, never text.
+       --color-<page>-wash   the LIGHT tint for the band under the banner.
+                             Keep it within a few points of --color-band-1 so
+                             navy body copy still clears AA on it.
+
+     SPEAKER (/speaker), sampled from
+     public/images/michele/speaker-hero-day2.jpg: Michele at a music stand on
+     a stage lit in violet. Of the frame's hued pixels, 10,602 fall in the
+     250-305 degree window and average #2D077B (h 260, s 0.94, v 0.49); the
+     brightest wash of stage light on the back wall reads #3E009D. The deep
+     field is that violet pulled down and desaturated toward the site navy so
+     it sits beside the navy footer without clashing.
+
+     Measured contrast, all AA and most AAA:
+       cream #F2ECDF on --color-speaker-deep      13.3:1
+       --color-speaker-eyebrow on speaker-deep    10.1:1
+       navy #1F2744 on --color-speaker-wash       12.5:1 */
+  --color-speaker-deep: #241b4f;
+  --color-speaker-glow: #3e009d;
+  --color-speaker-wash: #efebf7;
+  --color-speaker-eyebrow: #d6c9f5;
+
+  /* THE /speaker PLUM, 2026-08-29.
+     ---------------------------------------------------------------------
+     This field moved three times in one day. All three are worth keeping
+     straight, because each one partly undoes the reasoning of the last, and
+     the token it lives in was renamed on the way through: it was
+     --color-speaker-violet and that name is gone.
+
+     MOVE ONE. The banner was --color-speaker-deep #241B4F, sampled off the
+     stage photograph. Michele read it as a very dark, almost-black purple
+     that felt heavy and looked like a different colour from the seven
+     keynote cards further down the page, so the banner and the closing CTA
+     took the CARDS' own colour instead: #3B2C74, the light stop of
+     `.msg-violet`, which is the value the eye actually reads a card as.
+
+     MOVE TWO, #3B2C74 -> #4C3A6E. The three role heroes are meant to read as
+     siblings out of one brand and they did not: /author anchors the set on
+     marigold #D07836, a plainly warm colour, while /speaker sat on a
+     blue-indigo and /coach on a blue-teal, so the warm page looked like the
+     odd one rather than the parent. Hue 252 -> 261 at saturation 0.62 ->
+     0.47, value held. That made the field its own value rather than a copy
+     of the card's, which it still is.
+
+     MOVE THREE, #4C3A6E -> #624973, and it finishes move two in the
+     direction move two was already going. #4C3A6E is warmer than what it
+     replaced and it still reads as dusk: a lit, slightly cool violet.
+     Michele's brief was an aged velvet book cover. So hue 261 -> 275 and
+     saturation 0.47 -> 0.37, value 0.43 -> 0.45. The red undertone is what
+     makes it earthy, and taking ten more points of saturation out is what
+     makes it read as dyed cloth rather than as a screen colour.
+
+     Hue 275 rather than the 269 that was proposed, and those six degrees are
+     the whole judgement call. At 269 the field still reads faintly lilac and
+     cool next to the terracotta button sitting on it. Past about 285 it goes
+     rosy and starts reading pink, which was the failure mode to avoid. 275
+     is the last step that is unmistakably purple and already warm.
+
+     THE KEYNOTE CARDS DO NOT FOLLOW, and they have not followed since move
+     two. `.msg-violet` keeps #3B2C74 to #1E163F and stays cool and dark on
+     purpose: a hero and the content boxes inside it do not have to be
+     identical, Michele signed that separation off, and a darker, cooler card
+     on a warm plum band reads as a step rather than as a clash. Do not chase
+     them into this hue without looking at the page.
+
+     --color-speaker-deep STAYS. /speaker/messages/[slug] and
+     /speaker/creativity/rethink-creativity-conference still run
+     .surface-violet-banner on it and both were out of scope in this pass.
+     Retiring it means recolouring those two pages too.
+
+     The eyebrow moved with the field. --color-speaker-eyebrow #D6C9F5 is a
+     pale LAVENDER, and on a warm plum it reads as a leftover from the cold
+     version; worse, it measures 4.48:1 at the lightest pixel of the banner
+     gradient and misses AA by two hundredths. The plum surfaces take
+     --color-speaker-plum-ink instead, a warm blush at 5.37:1 there. The old
+     eyebrow token stays for the two message pages still on the deep violet.
+
+     Measured on the flat field, with the #4C3A6E readings in brackets, and
+     see .surface-speaker-plum for the gradient stops:
+       cream  #F2ECDF                        6.56:1   (8.35)
+       cream at 85 percent (the subtitle)    5.28:1   (6.55)
+       --color-speaker-plum-ink              5.97:1   (eyebrow was 6.33)
+       white  #FFFFFF                        7.72:1   (9.82)
+     Warming and lifting the value cost about 1.8 points everywhere, on top
+     of the 1.2 move two cost, because red carries less luminance weight than
+     blue. Everything still clears AA on the flat field and at every gradient
+     stop; nothing clears AAA any more. That is the accepted price. */
+  --color-speaker-plum: #624973;
+  --color-speaker-plum-ink: #efdfd9;
+
+  /* ---------------------------------------------------------------------
+     ABOUT PAGE SLATE  (added 2026-08-29)
+     ---------------------------------------------------------------------
+     ONE colour, used twice on /about and nowhere else: the banner at the top
+     of the page and the closing "Let's work together." panel at the bottom.
+     Those two bands are the frame the whole page sits in, so they are the
+     same value edge to edge and read as a single identity rather than as two
+     unrelated decisions.
+
+     What it replaces. The top was .surface-teal-banner, the sitewide navy
+     field with a teal glow in it, and the bottom was .surface-sage #526258, a
+     deep green sampled from the plants behind Michele in the portrait on that
+     panel. Michele read the pair as unrelated: the navy cold and much darker
+     than anything else on the page, the sage a third hue that answered
+     nothing above it. Neither sat with the warm family the other pages had
+     already settled into, which is Speaker's plum #624973, Author's marigold,
+     and Coaching's warm sage-teal.
+
+     #56608E is that same periwinkle with the saturation pulled back, and it
+     replaced #4F5C99 on 2026-08-29, hours after the cornflower itself
+     replaced the slate #4E5872. The cornflower moved far enough and then a
+     smidgen past it: Michele read #4F5C99 as vibrant to the point of feeling
+     digital, and asked for the periwinkle character kept while the colour
+     came back down to earth. This is the same hue to within a fifth of a
+     degree, 229.3 against 229.5, with saturation down roughly seven points
+     from 31.9 to 24.6 percent. It still goes the direction of a blue
+     hydrangea and now sits closer to a pigment than to a screen. It keeps
+     the blue the navy had, so /about still belongs to the site, and it sits
+     with the family the other pages settled into: Speaker's plum #624973,
+     Coaching's blue-teal, and Author's marigold.
+
+     LIFTED #56608E -> #576290 on 2026-08-29, the same pass that lifted the
+     /coach hero, and both bands moved by the SAME +3.9 percent of relative
+     luminance so the two pages stay siblings. Michele asked for both grounds
+     "very, very little" lighter. Hue and saturation are held: 229.3 -> 228.4
+     and 24.6 -> 24.7, so this is a value move only.
+
+     WHY IT IS 3.9 PERCENT AND NOT THE 8 PERCENT THAT WAS ASKED FOR. The
+     request came in as #616BA0, described as about 8 percent brighter. Read
+     as HSL lightness that is roughly right, 44.7 -> 50.4, but HSL lightness
+     is not what contrast is computed from. In relative luminance #616BA0 is
+     0.1559 against 0.1230, a +27 percent jump, and it takes the eyebrow sand
+     to 3.91:1 and the panel dl labels to 4.06:1. Both fail AA on ink this
+     page renders. The pullback value offered alongside it, #5D67A0, fails
+     the same two at 4.11:1 and 4.24:1. This band has almost no headroom: the
+     sand eyebrow caps the ground at 0.1288 of luminance, which is +4.8
+     percent, and #576290 sits just under that at +3.9 with a little margin
+     left. Going further means giving up the sand eyebrow for a near-white,
+     because on a ground this light nothing with warmth left in it clears
+     4.5:1. Michele's brief kept the ink white and cream, so the ground is
+     what gave way.
+
+     What the move costs. Every ink loses about a tenth of a point and
+     everything the page renders still clears WCAG 2.2 AA. Measured on the
+     flat field, with the #56608E readings in brackets:
+       eyebrow --color-about-slate-ink #F0DFC8   4.53:1   (4.65)
+       banner headline cream #F2ECDF             5.02:1   (5.16)
+       panel headline text-white #FCFAF6         5.67:1   (5.82)
+       panel body copy, white at 95 percent      5.29:1   (5.44)
+       panel dl labels, white at 85 percent      4.62:1   (4.74)
+       panel email link text-white #FCFAF6       5.67:1   (5.82)
+       pure white #FFFFFF, reference only        5.91:1   (6.07)
+
+     The two tightest are the eyebrow at 4.53 and the dl labels at 4.62. Both
+     are floors, both are load bearing, and neither has room for another
+     lift. Earlier history, kept because the reasoning still stands: dropping
+     the saturation from #4F5C99 to #56608E moved relative luminance 0.1162
+     to 0.1230 and cost every ink about two tenths of a point.
+     Nothing clears AAA, and nothing has since the slate went. Note that this site remaps the
+     Tailwind neutrals to warm creams, so measure against the painted value
+     and never against the palette name: text-white lands at #FCFAF6, and
+     text-neutral-300 is #B8B5B0 rather than the #E5E5E5 the name implies. The
+     panel keeps the neutral-300 body copy off for that reason.
+
+     The one ink that does NOT clear AA on this ground is a banner subtitle in
+     cream at 85 percent, which lands at 4.13:1, against 4.24:1 on #56608E and
+     4.38:1 on the cornflower. /about passes no subtitle to BannerHero, and
+     has not since 2026-08-23, so nothing renders it. If a subtitle is ever
+     reinstated on this page it has to step up to full cream, which holds
+     5.02:1.
+
+     Neighbours measured across the passes, so the walls on both sides are
+     known. Brighter: #5A6390 drops the eyebrow sand to 4.44:1 and #616BA0 to
+     3.91:1, both failing AA on ink this page renders, and #586291 at +4.5
+     percent is the absolute ceiling at 4.51:1 with nothing to spare. Quieter:
+     #585E88 stays legal at eyebrow 4.77:1 and dl labels 4.86:1, and is the
+     value to reach for if this band ever reads vibrant again. #576290 is the
+     brightest periwinkle here that still keeps every rendered layer above AA
+     with a usable margin.
+
+     Flat, with no glow and no gradient, on both bands. .surface-teal-banner
+     gradients its top stop darker to give the full-bleed navy sections depth,
+     and .surface-speaker-plum runs a soft radial. Neither applies here: the
+     point of this colour is that the top and the bottom of the page are the
+     SAME colour, and any gradient means the two bands only match at one
+     stop. This is the same reasoning .surface-speaker-plum-quote carries.
+
+     The eyebrow stays --color-about-slate-ink, a pale warm sand, at 4.65:1.
+     The sitewide pale teal #9FE8DF scraped a 4.54:1 pass on the cornflower
+     and measures 4.36:1 here, so it now fails AA outright and the sand is
+     load-bearing rather than a preference. Sand also answers the terracotta
+     button on the panel below it and keeps the eyebrow distinct from the
+     cream headline it sits above.
+
+     Known, and carried through every recolour of this band: the terracotta
+     CTA button is 1.31:1 against this ground, against 1.37:1 on the
+     cornflower and 1.53:1 on the slate, so it still reads by its label and
+     its shadow rather than by a strong edge. Its own white label is
+     untouched at 4.63:1. Michele asked for the button to stay the warm
+     accent it is. The 2.35:1 and 2.63:1 this block used to claim were
+     measured against --color-brand-terracotta #F15C3D, which is the
+     decoration token; the button paints --color-cta #C84C33, and the figures
+     above are that value.
+
+     The token is still named `slate` after a colour it no longer is. That
+     name is load-bearing across BannerHero, ContactBlock, and the two surface
+     classes below, and renaming it buys nothing this repo can verify without
+     a local build.
+
+     Re-measure on the deployed page, not from these token values, if this
+     colour is ever relit. */
+  --color-about-slate: #576290;
+  --color-about-slate-ink: #f0dfc8;
+}
+
+html {
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------------
+   SAFE AREAS  (added 2026-08-26, Brett's iPhone 15 Pro review)
+   ---------------------------------------------------------------------
+   layout.tsx now ships `viewport-fit=cover`, because the home hero has to
+   run edge to edge behind the Dynamic Island on a phone. That switch is
+   sitewide and it has a sitewide consequence: iOS stops insetting the page
+   for the notch and the home indicator, and every `env(safe-area-inset-*)`
+   goes from 0 to a real number. Anything that sat at the very top or the
+   very bottom of the viewport has to pay for that itself now.
+
+   --header-offset is the pad that keeps page content out from under the
+   absolutely-positioned header. It is `main`'s old pt-20 / sm:pt-24 plus
+   whatever iOS reports for the notch, in one place, because exactly two
+   things need to agree on it: `main` pads DOWN by it, and the home hero
+   pulls UP by it to reach the top of the screen. If the header's height
+   changes, this is the number to re-measure, and it is now the only one.
+
+   On every non-notched device, and on iOS in a context where the inset is
+   zero, env() resolves to 0px and this is byte-for-byte the old padding.
+   Desktop cannot move. */
+:root {
+  --header-offset: calc(5rem + env(safe-area-inset-top, 0px));
+}
+@media (min-width: 40rem) {
+  :root {
+    --header-offset: calc(6rem + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* The page gutter, notch-aware. This is `px-6 lg:px-8` with a floor rather
+   than a fixed value, so it only ever grows, and only in landscape on a
+   notched phone, which is the one orientation where the cutout eats into
+   the side of the page. max() means the computed value is identical to the
+   old one at every width on every device that reports no inset.
+
+   It replaces the literal `mx-auto max-w-7xl px-6 lg:px-8` that Container
+   and the four `WIDE` constants were each spelling out by hand. */
+.gutter-x {
+  padding-inline: max(1.5rem, env(safe-area-inset-left, 0px))
+    max(1.5rem, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 64rem) {
+  .gutter-x {
+    padding-inline: max(2rem, env(safe-area-inset-left, 0px))
+      max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* The crayon in "Love, Michele" on the About portrait. The colour and the
+   stroke live on the block; the wax is an SVG filter, and there are TWO of
+   them, applied per line. Both are defined next to the signature in the
+   About page, because nothing else references them.
+
+   The stroke is back, at 0.045em. It went 0.06 -> 0 -> 0.045 across three
+   passes and the middle one is the instructive failure: with no stroke at
+   all a fine script has nothing propping it up, so the grit has to come down
+   so far that the skips stop reading as crayon. 0.045 is Michele's "just a
+   touch thinner" from 0.06, and it is about the floor for this face at this
+   grit. If it needs to go lower, lower the grit thresholds in step.
+
+   It is in em so it tracks the font-size across breakpoints instead of going
+   light on the larger step. `paint-order` puts it under the fill so it grows
+   each glyph outward; a browser without `paint-order` centres it, which
+   reads slightly thinner and nothing worse.
+
+   Each filter runs four stages: warp the outline with a displacement map,
+   punch grit holes THROUGH the fill so the colour skips the way a crayon
+   skips paper tooth, then press darker wax into patches of what survives.
+
+   The numbers all have reasons:
+
+   The grit transfer must be a step, not a ramp. slope 24 with the intercept
+   at -24x the threshold makes the mask either fully on or fully off, so the
+   result is holes. A slope of 2.5 gave a soft gradient, which Michele called
+   "solid red with edge wobble".
+
+   The frequency must be LOW. At 0.5 and up the holes come out smaller than
+   the strokes are wide and it reads as sandpaper stipple. 0.06 gives voids
+   you can see.
+
+   Two frequencies, unioned: 0.06 for the skipped patches, 0.30 for the tooth
+   between them. Either alone reads mechanical.
+
+   The threshold is bounded by legibility, and the bound moves with the
+   weight. A void has to be narrower than the stroke it lands on or the
+   letter breaks in two. Whenever the face or the stroke changes, re-read the
+   word at 1x before shipping: a magnified crop hides exactly this failure,
+   and "Michele" once went out reading "Mishule" because of it.
+
+   The two filters differ only in threshold. "Michele" is long and mostly
+   over the pale floral dress. "Love," is short, sits over the busiest part
+   of the photo, and erodes past reading first, so it takes -soft.
+
+   No text-shadow: a halo under a holed fill reads as a sticker laid on the
+   photo rather than as crayon on the print. */
+.sig-crayon {
+  color: #b7291d;
+  -webkit-text-stroke: 0.045em #b7291d;
+  paint-order: stroke fill;
+}
+
+.sig-crayon-hard {
+  filter: url(#crayon-signature);
+}
+
+.sig-crayon-soft {
+  filter: url(#crayon-signature-soft);
+}
+
+/* Depth on the big dark panels: a deeper navy at the top easing into the
+   locked navy, so a full-bleed dark section reads as lit from above rather
+   than as a flat block. Opt-in, applied alongside `bg-neutral-950` on
+   full-width section panels only; the background-image wins over that
+   background-color. Cards, buttons, chips and the modal scrims stay flat so
+   they keep a single solid edge.
+
+   Both stops are darker than navy at its lightest, so cream text on this
+   surface never drops below the 12.46:1 it gets on flat navy. */
+.surface-teal {
+  background-image: linear-gradient(
+    to bottom,
+    #161c33 0%,
+    var(--color-navy) 55%
+  );
+}
+
+/* The two /about bands, and nothing else on the site: the banner at the top
+   of the page and the closing "Let's work together." panel at the bottom.
+
+   Both take the same flat --color-about-slate. They are deliberately two
+   classes over one value rather than one class, because the banner and the
+   panel are laid out by different components and a future change to either
+   one should not silently move the other. See the --color-about-slate token
+   block above for the hue reasoning and the full measured contrast table.
+
+   Flat on purpose. No glow, no gradient. The point of this colour is that the
+   top and the bottom of the page are the SAME colour, and a gradient means
+   they only match at one stop. Do not add depth to one of these without
+   adding the identical treatment to the other.
+
+   Every other page is unchanged: interior heroes keep .surface-teal-banner,
+   /speaker keeps .surface-speaker-plum, and every other closing panel keeps
+   .surface-teal. */
+.surface-about-slate-banner {
+  background-color: var(--color-about-slate);
+}
+
+.surface-about-slate {
+  background-color: var(--color-about-slate);
+}
+
+/* THE site-wide banner surface. Every interior page hero uses this and only
+   this: no per-page photography, no per-page background. A teal glow sits at
+   the centre over a navy field that deepens toward the edges, so the banner
+   reads as one cohesive identity across Author, Speak, Coaching, About, and
+   every case study.
+
+   The glow is capped at 20%. That cap is a contrast budget, not a taste call.
+   At 20% the field under the eyebrow blends to #194256, where:
+     - the eyebrow (--color-teal-on-dark, pale teal) holds 7.71:1
+     - the cream title holds 9.12:1
+   Raising the cap keeps both above AA for a while yet, but bright teal
+   #00B09F as an eyebrow would already be at 3.94:1 here, which is why the
+   eyebrow is the PALE teal and not the brand teal. If you retune this glow,
+   re-measure against the centre of the ellipse, not the edge. */
+.surface-teal-banner {
+  background-color: var(--color-navy);
+  background-image:
+    radial-gradient(
+      ellipse 75% 130% at 50% 45%,
+      rgba(0, 176, 159, 0.2) 0%,
+      rgba(0, 176, 159, 0.08) 45%,
+      rgba(0, 176, 159, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 110% 150% at 50% 50%,
+      #243052 0%,
+      var(--color-navy) 78%
+    );
+}
+
+/* The Speaker page's banner. Same geometry as .surface-teal-banner, same
+   contrast budget, different hue: the glow and the field are both sampled
+   from the stage photograph further down that page (see the PHOTO-DERIVED
+   SECTION WASHES block above for how the numbers were taken).
+
+   The glow is capped at 22% rather than the teal banner's 20% because violet
+   at this value is darker than teal to begin with; at 22% the field under the
+   eyebrow blends to roughly #382566, where the pale lavender eyebrow holds
+   8.6:1 and the cream title holds 11.2:1. Re-measure at the centre of the
+   ellipse, not the edge, if you retune it. */
+.surface-violet-banner {
+  background-color: var(--color-speaker-deep);
+  background-image:
+    radial-gradient(
+      ellipse 75% 130% at 50% 45%,
+      rgba(62, 0, 157, 0.22) 0%,
+      rgba(62, 0, 157, 0.09) 45%,
+      rgba(62, 0, 157, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 110% 150% at 50% 50%,
+      #2e2263 0%,
+      var(--color-speaker-deep) 78%
+    );
+}
+
+/* THE /speaker PLUM, on the two bands that bracket the page: the banner at
+   the top and the "Book Michele" CTA at the bottom. Added 2026-08-29 as
+   `.surface-violet-card`, rebuilt under this name later the same day.
+
+   THE HAIRLINE STRIPES ARE GONE and they are not coming back. The class used
+   to stack three layers lifted straight off `.msg-violet` and
+   `.msg-tex-lines`: 115deg stripes at 5.5 percent white, a saturated violet
+   glow in the top right, and the card's own gradient. The idea was that the
+   banner, the seven cards and the CTA would read as one material. What it
+   actually produced was a diagonal hatch across the widest, emptiest surface
+   on the page. On a card it is a texture; at 1440px wide and 320px tall it is
+   a pattern, and Michele asked for it off. There is no texture layer here now
+   and nothing should add one.
+
+   What is left is one radial gradient in the plum's own hue, so the band is
+   lit at the top rather than dead flat. The old glow was --color-speaker-glow
+   #3E009D, a hard blue-violet, which is exactly the coldness this recolour
+   was undoing; the light stop is a plum instead, the same hue and saturation
+   as the field with 3.5 points of value on it.
+
+   The dark stop is 5.5 points DOWN from the field rather than the long fall
+   to near-black a card makes. A card is tall and narrow and can afford to
+   deepen; a banner is short and wide, so the same gradient would park the
+   almost-black on the bottom edge and hand back the heaviness Michele asked
+   to be rid of in the first place.
+
+   Measured contrast at all three stops. The light stop is the worst case and
+   it is the only column that can fail, because both other stops go DOWN in
+   luminance from it:
+
+                                  light    field    dark
+                                  #6A4F7C  #624973  #564065
+     cream #F2ECDF                 5.90     6.56     7.70
+     cream/85, the subtitle        4.78     5.28     6.09
+     --color-speaker-plum-ink      5.37     5.97     7.00
+     white #FFFFFF                 6.95     7.72     9.06
+     the CTA ring, white/60        3.68     3.95     4.46
+
+   Every text reading clears AA and the ring clears the 3:1 that WCAG 1.4.11
+   asks of a control's boundary. Nothing here clears AAA at the light stop,
+   which is a real change from the two colder fields this replaced: worst
+   case was 8.43:1 on #3B2C74 and 7.11:1 on #4C3A6E, both of them darker. If
+   a future pass needs AAA back, take value off the field rather than
+   reaching for a darker ink.
+
+   --color-speaker-eyebrow, the pale lavender, MUST NOT be used on this
+   surface: it lands at 4.48:1 on the light stop and fails. That is what
+   --color-speaker-plum-ink is for. */
+.surface-speaker-plum {
+  background-color: var(--color-speaker-plum);
+  background-image: radial-gradient(
+    ellipse 95% 150% at 50% 28%,
+    #6a4f7c 0%,
+    var(--color-speaker-plum) 58%,
+    #564065 100%
+  );
+}
+
+/* The flat half of the same plum, for the "community of dreamers" quote band
+   in the middle of /speaker. Added 2026-08-29.
+
+   No gradient, deliberately, and this is the same reasoning the periwinkle
+   strip it replaces carried: the band is one full-bleed strip with a circular
+   portrait sitting on it, and a gradient fights the circle. So it is the flat
+   field, which is also what makes it read as the SAME colour as the two bands
+   that bracket the page rather than as a third variation on them.
+
+   Measured on the flat field #624973:
+     cream #F2ECDF          6.56:1   the quote
+     cream at 85 percent    5.28:1   the attribution
+   Both clear AA. Navy #1F2744, which the periwinkle version used for the
+   quote, measures 1.90:1 here and would be invisible; neutral-600, which it
+   used for the attribution, measures 1.01:1 and is very nearly the same
+   luminance as the field. If this band is ever recoloured again, re-measure
+   both inks. */
+.surface-speaker-plum-quote {
+  background-color: var(--color-speaker-plum);
+}
+
+/* The light half of the same idea: the band that actually carries the Speaker
+   hero photograph. A wash of the photo's violet at the top easing into the
+   site ground, so the picture sits in colour that came out of it and the band
+   still resolves to --color-band-1 before the next section starts.
+
+   /speaker ITSELF NO LONGER USES THIS, as of 2026-08-29. Once the site
+   flattened to the single white #FCFAF6 the lavender read as a clash rather
+   than as a tint of the photograph, and that page went to a neutral
+   band-1/panel alternation instead. The sole remaining caller is
+   /speaker/messages/[slug], on message pages that carry no hero image of
+   their own. Retire the class and --color-speaker-wash with it when that page
+   is next revisited; nothing else depends on either. */
+.surface-violet-wash {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-speaker-wash) 0%,
+    var(--color-band-1) 82%
+  );
+}
+
+/* ---------------------------------------------------------------------
+   COACH PAGE SURFACES  (/coach)
+   ---------------------------------------------------------------------
+   Brett's walkthrough: the coaching hero should NOT be the sitewide navy
+   banner. It gets its own ground, drawn from Michele's book palette.
+   Everything else on the page runs on the band-1/2/3 scale.
+
+   .surface-coach-hero  the deep teal hero field.
+   .surface-coach-soft  the soft teal field for the small panel lower down.
+
+   RECOLOURED 2026-08-29, then SWAPPED the same day. Of the three role pages,
+   /coach is the one that should read coolest and most expert, so the hero
+   gave up its coral wash for teal. /speaker and /author keep their warm
+   grounds on purpose; this is scoped to /coach alone.
+
+   THE SWAP. The first pass put the soft teal on the hero and the deep teal on
+   the TSS card. Michele and Brett are applying a principle across the site:
+   the darker, bolder colour belongs on the big hero header, and the softer
+   accent belongs on the small feature boxes. The first pass had it backwards,
+   so the two values traded places:
+
+     hero  #B8D4CE  ->  #1F5F5B   deep teal, the page's bold anchor
+     TSS   #1F5F5B  ->  #B0CFD0   soft teal, the accent (see .coach-card)
+
+   #B0CFD0 is the old hero mint shifted toward blue at Michele's direction: it
+   moves hue 167 -> 182, which sheds the green cast and lands within 6 degrees
+   of the hero's own 176, so the two still read as one family. #ADCFD5 was the
+   alternative and was passed over: at hue 189 it drifts toward the navy of the
+   UAV card and the teal pair stops reading as a pair.
+
+   HERO. The ground is #337681, lifted by a white radial in the same ellipse
+   the old wash used, so the hero keeps its light-from-the-left composition
+   instead of reading as a flat slab. The radial peak went 38% white to 12% to
+   8% to 6%: on a dark ground white LOWERS the contrast under the text, so the
+   peak is the worst case and every ratio below is a floor rather than an
+   average. The paragraphs below are the #32747E pass at its own 8% peak; the
+   LIFTED note further down carries the current numbers.
+   THAT 8% IS NOW AT ITS CEILING. The hero ink is pure white and reads 4.53:1
+   at the peak against a 4.5 bar; 9% is 4.44:1, which fails. Do not raise it.
+   The 50% stop moved with it, 4.5% to 3%, so the falloff keeps its shape and
+   the wash only dims. If the composition ever wants more light from the left,
+   take it out of the ground instead and seat the teal deeper.
+
+   WARMED FROM #1F5F5B TO #38564D, later on 2026-08-29, and that value is
+   gone again; the paragraph is kept because the reasoning still explains what
+   the page was reaching for. Same pass that warmed the /speaker banner, same
+   reason: the three role heroes are meant to read as siblings out of one
+   brand, /author anchors the set on marigold #D07836, and a blue-teal beside
+   it made the warm page look like the odd one. The shift was hue 176 -> 162
+   and saturation 0.67 -> 0.35. /author does not move, it is the anchor.
+
+   MICHELE'S OPENING VALUE WAS #3E5F55 AND IT COULD NOT SHIP. At that
+   lightness the cream subtitle measures 4.46:1 at the radial peak, which is
+   under the 4.5 AA bar for normal text, and the subtitle is 18px medium so it
+   does not qualify as large. The peak is the worst case here by design, so
+   that is a real failure and not a rounding one. #38564D was the same hue and
+   saturation seated about 10 percent deeper, which bought the margin back
+   without touching the 12 percent radial the composition depends on.
+
+   PULLED BACK TO BLUE-TEAL, #38564D -> #275958, still on 2026-08-29. Hue 162
+   overshot: it took so much blue out that the hero read green rather than
+   teal, and the TSS box below it is a blue-teal at hue 182, so the two
+   stopped reading as one family and started reading as two. Michele asked for
+   the hero to come back toward blue so it relates to the box again. Hue
+   162 -> 179 does that. What it does NOT do is undo the warming: saturation
+   stays at 0.56 rather than the 0.67 of the old cold #1F5F5B, and that
+   restraint is where the grounded, earthy quality lives. Hue carries the
+   family resemblance, saturation carries the warmth, and they are separable.
+
+   HER VALUE #2F6C6A SHIPPED FOR PART OF 2026-08-29 and is now gone. It went
+   to #275958 earlier that day because the ink of the moment could not hold AA
+   on it: at #2F6C6A the cream subtitle measures 3.92:1 at the radial peak
+   against a 4.5 bar. Michele looked at the deeper seat and preferred the
+   lighter one, so the fix was moved off the ground and onto the ink. Seating
+   the colour deeper was one remedy; brightening the ink is the other, and it
+   is the one that kept the colour she picked.
+
+   NOW #2F6C6A -> #32747E, fourth pass, same day. Michele read #2F6C6A as
+   still slightly green and a touch dark, and asked for more blue in the mix
+   and a little more light. Hue 178 -> 188 and lightness 0.30 -> 0.35 is that
+   move, and it is the largest step toward blue this hero has taken.
+
+   THE RADIAL PAID FOR IT, not the ground and not the ink. At #32747E the pure
+   white ink measures 4.18:1 at the old 12% peak, which fails, so one of three
+   things had to give. The ground could seat deeper, #2F707A at 4.38:1 or
+   #2E6D77 at 4.53:1, but that walks back the brightening she just asked for.
+   The ink is already pure white and has nowhere left to go. So the peak came
+   down to 8%, which buys 4.53:1 on the colour she picked. This is the same
+   move as the last pass in a different place: keep her value and take the
+   contrast out of whatever else is adjustable.
+
+   THE INK IS NOW PURE #FFFFFF, not the --color-white token. That token is
+   #FCFAF6, a warm off-white, and on this lighter ground it measures 4.43:1 at
+   the peak, which fails AA for the eyebrow. The last hundredth of a point
+   between #FCFAF6 and #FFFFFF is what carries this hero, so the ink is set as
+   a literal hex on `.surface-coach-hero` and inherited by everything in the
+   section. Do not put the token back.
+
+     #FFFFFF pure white       5.34:1 flat, 4.53:1 at the radial peak  (6.04, 4.63)
+     --color-white #FCFAF6    5.12:1 flat, 4.35:1 at the peak, FAILS  (5.80, 4.43)
+     --color-cream #F2ECDF    4.53:1 flat, 3.85:1 at the peak, FAILS  (5.14, 3.92)
+
+   Bracketed figures are the #2F6C6A hero this replaces, measured at its own
+   12% peak. All three text elements sit on the first row, because all three
+   inherit the one ink. It clears AA at the peak, which is the floor, and it
+   clears it by 0.03, which is the thinnest margin any surface on this site
+   runs on. AAA flat is long gone. Treat every number in this block as load
+   bearing: there is no headroom left anywhere in this hero, and any further
+   brightening of the ground has to come with a deeper ink, which pure white
+   cannot supply.
+
+   LIFTED #32747E -> #337681 on 2026-08-29, and THE RADIAL PAID FOR IT AGAIN,
+   8 percent down to 6. Michele asked for this hero and the /about bands to
+   come up "very, very little" together, so both moved by the same +3.9
+   percent of relative luminance and the two pages stay siblings. Hue and
+   saturation are held: 187.9 -> 188.5 and 43.2 -> 43.3, a value move only.
+   The 50 percent stop went 3 percent to 2.25 so the falloff keeps its shape,
+   which is the same bookkeeping the 12 -> 8 pass did.
+
+     #FFFFFF pure white       5.19:1 flat, 4.61:1 at the 6% peak  (5.34, 4.53)
+
+   The peak reading actually IMPROVES, 4.53 to 4.61, because dimming the
+   radial buys back more than the ground gives up. That was the point: the
+   note above says there is no headroom in this hero, and it was right, so
+   the lift had to come out of the wash rather than out of the ink.
+
+   WHAT COULD NOT SHIP. The request came in as #3E828C, described as about 8
+   percent brighter. As HSL lightness that reads right, 34.5 -> 39.6, but in
+   relative luminance it is +28.7 percent, and pure white on it measures
+   4.40:1 FLAT. That is below the 4.5 bar with the radial deleted entirely,
+   so no amount of dimming the wash rescues it and the remedy offered with
+   the request does not reach. The pullback value #3B7F88 is 4.59:1 flat and
+   4.40:1 at even a 2 percent peak, so it ships only with no radial at all,
+   which costs the light-from-the-left composition this hero is built on. The
+   ink cannot absorb either one: it is already pure #FFFFFF. Ceilings, so the
+   next pass does not have to rediscover them: at a 6 percent peak the ground
+   caps at #337782 (+5.7 percent), at 5 percent it caps at #347984 (+9.5),
+   and at 4 percent at #357B86 (+13.4). Every step past those trades away
+   more of the wash.
+
+   THE TSS BOX DOES NOT MOVE and the teal pair is still tight. #B0CFD0 sits at
+   hue 182, 6 degrees off this hero's 188, where it was 4 degrees off #2F6C6A,
+   3 degrees off the deep
+   one, 20 degrees off the green one and 6 degrees off the cold one before
+   that. Michele ruled the
+   small feature boxes out of this pass too, so the hero is the value that
+   moved, which is the way round the earlier note here said it should be.
+
+   THE HERO RUNS ON ONE INK. The eyebrow, the H1 and the subtitle were navy on
+   the old light wash, then --color-white over --color-cream on the deep teal,
+   and are now all pure #FFFFFF. The two-tone ink is gone because the lighter
+   ground cannot afford it: cream fails at the peak and the token white fails
+   for the eyebrow, so there is only one value left that clears AA and all
+   three elements use it. Hierarchy in here is carried by size and weight,
+   which is enough. There is no navy left in this hero, and no cream either.
+
+   The colour is declared ONCE, on `.surface-coach-hero`, and inherited. The
+   three text elements carry no text- utility of their own. This class has
+   exactly one caller, the /coach hero section, so the inheritance cannot
+   reach anything else.
+
+   THERE IS NO CTA IN THIS HERO ANY MORE, as of 2026-08-29. Michele asked for
+   the /coach top banner to be text only, matching /speaker, /author and
+   /about, and the "Join the waitlist" button moved to a full-bleed
+   `.surface-coach-soft` band at the foot of the page. So the block below is
+   now HISTORY rather than a live condition: it is the record of why the
+   button could not stay, and the 1.12:1 it describes is not on the page. On
+   its new ground the same button reads 2.80:1 flat, which is still under 3:1
+   and is the shortfall `.surface-coach-soft` already carried for the "Get in
+   touch" button. If a button is ever put back in this hero, every number
+   below applies again unchanged.
+
+   THE CTA GOT WORSE HERE and it is the price of the lighter ground. As a
+   shape the terracotta reads 1.12:1 flat, down from 1.15:1 on #32747E, 1.31:1
+   on #2F6C6A and 1.71:1 on the deep teal, and at the 6% radial peak it is
+   1.00:1: #C84C33 and the lifted ground have the same luminance there to two
+   decimals, so the button edge disappears entirely and only the hue separates
+   it. The button sits below the ellipse centre so it does not see
+   the full peak, but the true figure is somewhere in that range and every
+   part of it is worse than before. Michele's instruction was to change the
+   ground and the subtitle only, so this is reported rather than fixed. The
+   button is deliberately left warm, because it is the one warm accent on the
+   page, and Michele asked for it to stay terracotta through the swap. Its own
+   label contrast, white on #C84C33 at 4.63:1, is a sitewide condition of that
+   button and is unchanged here. The shape figure is still the weakest number
+   on the page: a mid-dark terracotta on a mid-dark teal has little edge
+   definition, and warming the ground toward the button narrows the hue gap
+   without fixing the luminance one. It stays flagged rather than fixed,
+   because fixing it means either cooling the CTA or restyling the sitewide
+   button.
+
+   SOFT. `.surface-coach-soft` has TWO callers on /coach as of 2026-08-29: the
+   "Not just books" panel near the foot of the page, and the full-bleed
+   closing CTA band directly under it, which is where the hero's "Join the
+   waitlist" button went. The repetition is deliberate, because every band
+   token on /coach resolves to the same #FCFAF6 and a cream closing band would
+   not read as a band at all. The two are told apart by shape: a rounded,
+   ringed card inset in cream, then a full-bleed band under it.
+
+   THE CLOSING BAND CARRIES THE TERRACOTTA CTA at 2.80:1 as a shape flat, and
+   about 3.4:1 where the radial below lifts the ground toward white. Flat is
+   the number that counts and it is under the 3:1 WCAG 1.4.11 asks of a
+   control boundary. It is not a new shortfall: the "Get in touch" button has
+   sat on this exact ground at this exact ratio all along, and the button came
+   here from 1.12:1 on the hero, so the move is a gain of more than a point.
+   Closing it for real means cooling the CTA or restyling the sitewide button,
+   which is the same conclusion the hero block above reached.
+
+   It used to share `.surface-coach-hero`, because Michele asked on
+   2026-08-27 for that box to MATCH the hero. It cannot match a dark hero: it
+   is a small box carrying navy ink, which is exactly the case the new
+   principle says stays soft. So it keeps the soft teal and moves with it to
+   #B0CFD0, which is the closest reading of what she asked for, and the page
+   now runs on one soft teal rather than two near-identical ones.
+
+     neutral-950 #1F2744  8.86:1   the heading
+     neutral-700 #333B59  6.64:1   the body copy
+
+   It sits on the #FCFAF6 ground inside a navy-10 hairline ring and reads
+   1.59:1 against it, so the panel still separates. */
+.surface-coach-hero {
+  /* Michele's value, and pure #FFFFFF ink over a 6% radial is what lets it
+     ship. The radial is what paid for the lift to #337681. See above. */
+  background-color: #337681;
+  color: #ffffff;
+  background-image: radial-gradient(
+    ellipse 90% 140% at 20% 50%,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.0225) 50%,
+    rgba(255, 255, 255, 0) 78%
+  );
+}
+.surface-coach-soft {
+  background-color: #b0cfd0;
+  background-image: radial-gradient(
+    ellipse 90% 140% at 20% 50%,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 78%
+  );
+}
+
+/* ---------------------------------------------------------------------
+   QUOTE BANNER  (/speaker and /author)
+   ---------------------------------------------------------------------
+   The periwinkle strip behind Michele's portrait and her purpose line. It
+   started on /coach, moved to /speaker on 2026-08-24, and landed on /author
+   the same day. The class name still says speaker because /speaker is where
+   it was defined.
+
+   IT HAS NO CALLERS LEFT, as of 2026-08-29, and both pages left it on the
+   same day. /author went first: its closing quote band took the marigold the
+   page opens on, in `.surface-author-quote` below. /speaker went second: its
+   quote band took the warm plum the two bands bracketing that page carry, in
+   `.surface-speaker-plum-quote`. Neither move was about the periwinkle
+   itself; both pages were being made to close on the colour they open on.
+
+   So this is dead code and it is left standing deliberately rather than
+   deleted in a recolour pass that owns neither page. Retire it, and
+   --color-coach-* if nothing else wants them, in a pass that can look at
+   /coach, which is where it started. Everything below is the measurement
+   record for the /speaker photograph and is only useful if it comes back.
+
+   The colour is sampled from the photograph it carries. Michele asked for
+   "periwinkle, a lighter sapphire, matching the sapphire flowers in the
+   dress, and don't make it too dark". The flowers in
+   public/images/michele/coach-hero.jpg average #28326A across 954 pixels once
+   the pale fabric and the shadow are thrown out: hue 230, s 0.62, v 0.42. A
+   true sapphire. This wash is that hue held exactly and lifted to s 0.13,
+   v 0.96, which keeps the flower's colour and none of its weight.
+
+   THE PHOTOGRAPH CHANGED on 2026-08-24 and the wash did not. The floral dress
+   moved to /author and the banner now carries Michele on the beach in the
+   black dress. The colour still belongs to the picture rather than surviving
+   out of habit: the new frame's dominant hue is its sky and ocean at 218
+   degrees against this wash's 228, ten degrees apart. If the photograph is
+   swapped again, re-sample and check that it is still in family.
+
+   Flat, no gradient. It is one full-bleed strip and a gradient would fight
+   the circular portrait sitting on it.
+
+   Measured on this wash:
+     --color-navy         10.60:1   the quote
+     text-neutral-600      5.55:1   the attribution
+     text-neutral-500      4.23:1   FAILS, do not use
+     --color-coral-text    3.93:1   FAILS
+     --color-teal-text     3.96:1   FAILS
+   Only navy and neutral-600 clear AA here, which is why the attribution is a
+   neutral rather than the coral the house eyebrow usually takes. Re-measure
+   before recolouring anything on this strip. */
+.surface-speaker-quote {
+  background-color: #d5daf5;
+}
+
+/* The Author page's closing quote ground. THE SAME MARIGOLD AS THE AUTHOR
+   HERO, flat rather than washed, added 2026-08-29.
+
+   It used to share .surface-speaker-quote with /speaker, which put a
+   periwinkle strip at the foot of a page whose banner is marigold and whose
+   identity is nothing else. Michele's note: the page should close on the
+   colour it opens on. /speaker keeps the periwinkle and is untouched, which
+   is why this is a second class rather than an edit to the first.
+
+   FLAT --color-author-wash-base, not the hero's two-layer gradient. The hero
+   grades top-to-base so the fan of covers sits on the deeper end; there are
+   no covers here, and the base is the DARKER half of the range, so a flat
+   fill is both simpler and the better of the two for the white type.
+
+   THE BLOCKQUOTE NOW CLEARS LARGE-TEXT AA, as of the marigold deepening on
+   2026-08-29's third pass. This band tracks the token, so it deepened with the
+   hero automatically:
+
+     --color-white #FCFAF6 on #D07836      3.14:1   (was 2.58:1 on #E8843C)
+     pure #FFFFFF, for reference           3.27:1
+     navy #1F2744, the ink this replaced   4.48:1
+
+   3.14:1 clears the 3:1 large-text floor the blockquote needs at 24px and up.
+   THE ATTRIBUTION STILL DOES NOT: it is small caps, well under any large-text
+   exemption, and 3.14:1 is short of the 4.5:1 it needs. That shortfall is
+   INHERITED, deliberately: Michele chose white on the marigold for the hero
+   with these numbers in front of her, and a quote block that matched the
+   hero's colour while flipping its ink to navy would have been the odd one out
+   on her own page. THE GROUND IS THE ONLY LEVER, same as the hero: white
+   clears 4.5:1 at a ground of HSL L 0.416 (#AC6128), the same hue and
+   saturation turned down further. If the hero wash is ever deepened again,
+   this band follows it on its own; re-measure both warnings together. See the
+   --color-author-wash-* token block for the full workup.
+
+   The attribution is FULL white at every breakpoint. Every step
+   down makes a failing ratio worse (90% is 2.36:1, 80% is 2.15:1) and the
+   line is already clearly secondary on size, weight, caps and letterspacing
+   alone. Do not fade it to buy hierarchy that the type is already buying. */
+.surface-author-quote {
+  background-color: var(--color-author-wash-base);
+}
+
+/* ---------------------------------------------------------------------
+   COLOURED FEATURE CARDS  (/speaker message grid, home role cards)
+   ---------------------------------------------------------------------
+   Brett, on the site reading flat: "it lacks colour and vibrancy." The
+   keynote grid is where the colour lives now, and it is meant to be the
+   visual anchor of the page. The pattern is the "Most-Used Services" grid
+   on livingin-platform.vercel.app/services, rebuilt on Michele's palette.
+
+   Three stacked background layers per card, composed through custom
+   properties so colour and texture stay independent:
+
+     --msg-texture  a hairline pattern in white at 5 to 9 percent. Pure
+                    decoration. Rotate it so neighbouring cards differ.
+     --msg-glow     ONE soft radial tint, in the TOP corner.
+     --msg-base     linear-gradient(160deg, LIGHT 0%, DARK 100%).
+
+   THE GRADIENT RUNS LIGHT AT THE TOP AND DARK AT THE BOTTOM, and the glow
+   sits at the top. That is a contrast decision, not a taste one. Built the
+   other way round first, copying the reference (dark top, lit bottom
+   corner), and the two things that live low on a card, the teaser and the
+   "Learn more" control, both landed on its brightest pixel: white measured
+   3.96:1 on the coral teaser and 3.18:1 on its control, so two of the three
+   text layers failed AA. Flipped, the bright zone carries only the icon and
+   every text layer sits on deepening colour.
+
+   Measured, white on each zone, worst card of the five:
+     title,  45% down      7.86:1
+     teaser, 65% down      9.00:1
+     "Learn more" label    6.93:1   (on the white/16 control ground)
+     icon ring, top+glow   3.72:1   non-text, needs 3:1 under WCAG 1.4.11
+
+   None of the five colours is the raw palette hex. Bright teal #00B09F is
+   2.72:1 against white and coral #F15C3D is 3.31:1, so neither can be a
+   ground for white text; gold #E9AE3F cannot carry white at all. Each card
+   is that hue taken down until white clears AA at every point, which is the
+   same move --color-teal-text and --color-coral-text already make. The
+   violet is the Speaker hero's own colour, so the grid ties back to the
+   banner above it. Re-measure with the glow blended in if you retune one.
+
+   SHARED WITH THE HOME PAGE. This block originated on the speaker-clean
+   branch for the /speaker keynote grid and is reproduced here byte for byte
+   so the home page's three role cards use the SAME system rather than a
+   parallel one. Both branches have now landed on main and the two identical
+   copies merged down to the single block below. It serves the keynote grid
+   and the home role cards together, so re-measure both pages before
+   retuning any colour in it.
+   --------------------------------------------------------------------- */
+.msg-card {
+  background-image: var(--msg-texture, none), var(--msg-glow, none),
+    var(--msg-base);
+}
+
+.msg-teal {
+  --msg-base: linear-gradient(160deg, #0c6a61 0%, #073f3a 100%);
+  --msg-glow: radial-gradient(
+    68% 55% at 82% 8%,
+    rgba(0, 176, 159, 0.22) 0%,
+    rgba(0, 176, 159, 0) 64%
+  );
+}
+
+.msg-coral {
+  --msg-base: linear-gradient(160deg, #b8371a 0%, #71190c 100%);
+  --msg-glow: radial-gradient(
+    68% 55% at 82% 8%,
+    rgba(233, 174, 63, 0.22) 0%,
+    rgba(233, 174, 63, 0) 64%
+  );
+}
+
+.msg-gold {
+  --msg-base: linear-gradient(160deg, #8c5807 0%, #4e2f02 100%);
+  --msg-glow: radial-gradient(
+    68% 55% at 82% 8%,
+    rgba(241, 92, 61, 0.24) 0%,
+    rgba(241, 92, 61, 0) 64%
+  );
+}
+
+.msg-navy {
+  --msg-base: linear-gradient(160deg, #38456f 0%, #1a2138 100%);
+  --msg-glow: radial-gradient(
+    68% 55% at 82% 8%,
+    rgba(159, 232, 223, 0.2) 0%,
+    rgba(159, 232, 223, 0) 64%
+  );
+}
+
+.msg-violet {
+  --msg-base: linear-gradient(160deg, #3b2c74 0%, #1e163f 100%);
+  --msg-glow: radial-gradient(
+    68% 55% at 82% 8%,
+    rgba(62, 0, 157, 0.38) 0%,
+    rgba(62, 0, 157, 0) 64%
+  );
+}
+
+/* ---------------------------------------------------------------------
+   THE /speaker MOSAIC  (added 2026-08-29)
+   ---------------------------------------------------------------------
+   The four accents below serve the /speaker keynote grid and NOTHING else.
+   Michele asked for that grid to be a mosaic of the site's four page
+   identities rather than a palette of its own: Speaker's plum, Author's
+   marigold, Coaching's blue-teal and About's periwinkle, rotated through the
+   seven cards so no two touching tiles share a hue. The grid is the one place
+   a reader sees all four of her hats at once, so it carries all four colours.
+
+   THE FIVE ACCENTS ABOVE ARE UNTOUCHED and must stay that way. `.msg-teal`,
+   `.msg-coral` and `.msg-violet` are the home page's three role cards
+   (`msg-${door.accent}` in src/app/page.tsx, off `accent` in
+   src/lib/home-variants.ts). `.msg-gold` and `.msg-navy` have no caller left
+   after this pass; they are kept rather than deleted because the block above
+   is shared and this pass owns only /speaker.
+
+   TEXTURE IS UNCHANGED. These classes set `--msg-base` and `--msg-glow` and
+   nothing else, exactly like the five above, so every card keeps whichever
+   `.msg-tex-*` pattern it already had. The mosaic moved colour and only
+   colour.
+
+   THREE OF THE FOUR ARE THE IDENTITY HEX EXACTLY, sitting at the gradient's
+   TOP stop, which is the card's lightest pixel and therefore its worst case
+   for the white ink:
+
+     plum       #624973  --color-speaker-plum, the Speaker hero
+     blue-teal  #337681  .surface-coach-hero
+     periwinkle #576290  --color-about-slate
+
+   MARIGOLD IS THE ONE THAT MOVED, and it had to. --color-author-wash-base
+   #D07836 measures 3.27:1 against pure white and 3.14:1 against the #FCFAF6
+   the cards actually paint, so it fails AA for the teaser at any off-white:
+   every step away from white on a mid-light orange goes DOWN before it comes
+   back up, which the Author hero token block works through at length. The
+   ground is the only lever, so this card holds the marigold's hue at 25.7 and
+   its saturation at 0.62 and drops HSL lightness 0.514 -> 0.376, landing on
+   #9C5724. It is the Author marigold turned down, which is the same move all
+   five accents above already make against their own raw palette hexes.
+
+   Each bottom stop is its top stop at 0.58 of the HSL lightness, holding hue
+   and saturation, which is the ratio the five accents above run on.
+
+   Measured, #FCFAF6 on each card, at the position each layer actually sits.
+   The title lands around 45 percent down, the teaser around 65, and the
+   "Learn more" control on the white/15 chip at the foot:
+
+                        top     peak    title   teaser  "Learn more"
+     plum              7.41    6.05     9.48    10.57    7.63
+     marigold          5.30    4.52     7.24     8.30     6.54
+     blue-teal         4.97    4.55     6.77     7.83     6.27
+     periwinkle        5.67    4.56     7.56     8.70     6.63
+
+   The white/85 subtitle, which only `heart-wide-open` renders, measures
+   7.52:1 on plum and holds 5.95, 5.62 and 6.18 on the other three, so the
+   rotation is safe wherever that card lands. Every figure here clears the
+   4.5:1 body floor, including the flat top stop and the centre of the glow,
+   so white clears AA at every pixel of all four cards and no ink changed in
+   this pass. 4.52:1, the marigold glow centre, is the thinnest margin here.
+
+   THE GLOW ALPHAS ARE A CONTRAST BUDGET, not a taste call. Each one is the
+   largest value that still leaves the centre of the ellipse at or above
+   4.5:1, which is why they differ: plum has the most headroom at 22 percent
+   and periwinkle the least at 13. The blue-teal and the periwinkle both
+   tracked the 3.9 percent lift those two heroes took on 2026-08-29, and their
+   glows came down two points to pay for it. Re-measure the blend, not the
+   stops, if any of these is ever retuned. */
+.msg-plum {
+  --msg-base: linear-gradient(160deg, #624973 0%, #392a43 100%);
+  --msg-glow: radial-gradient(
+    68% 55% at 82% 8%,
+    rgba(155, 127, 212, 0.22) 0%,
+    rgba(155, 127, 212, 0) 64%
+  );
+}
+
+.msg-marigold {
+  --msg-base: linear-gradient(160deg, #9c5724 0%, #5a3215 100%);
+  --msg-glow: radial-gradient(
+    68% 55% at 82% 8%,
+    rgba(233, 174, 63, 0.14) 0%,
+    rgba(233, 174, 63, 0) 64%
+  );
+}
+
+.msg-bluegreen {
+  --msg-base: linear-gradient(160deg, #337681 0%, #1e444b 100%);
+  --msg-glow: radial-gradient(
+    68% 55% at 82% 8%,
+    rgba(0, 176, 159, 0.14) 0%,
+    rgba(0, 176, 159, 0) 64%
+  );
+}
+
+.msg-periwinkle {
+  --msg-base: linear-gradient(160deg, #576290 0%, #323954 100%);
+  --msg-glow: radial-gradient(
+    68% 55% at 82% 8%,
+    rgba(159, 232, 223, 0.13) 0%,
+    rgba(159, 232, 223, 0) 64%
+  );
+}
+
+/* Textures. Decoration only, so they carry no contrast budget of their own;
+   keep every one of them under 10 percent white or it starts competing with
+   the copy. `dots` is the only one that needs a background-size, and it must
+   list one value PER LAYER, because background-size applies to the whole
+   stack rather than to the layer it sits next to. */
+.msg-tex-lines {
+  --msg-texture: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.055) 0px,
+    rgba(255, 255, 255, 0.055) 2px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(255, 255, 255, 0) 16px
+  );
+}
+
+.msg-tex-rings {
+  --msg-texture: repeating-radial-gradient(
+    circle at 84% 6%,
+    rgba(255, 255, 255, 0.075) 0px,
+    rgba(255, 255, 255, 0.075) 1px,
+    rgba(255, 255, 255, 0) 1px,
+    rgba(255, 255, 255, 0) 14px
+  );
+}
+
+.msg-tex-grid {
+  --msg-texture: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      rgba(255, 255, 255, 0) 1px,
+      rgba(255, 255, 255, 0) 18px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      rgba(255, 255, 255, 0) 1px,
+      rgba(255, 255, 255, 0) 18px
+    );
+}
+
+.msg-tex-dots {
+  --msg-texture: radial-gradient(
+    rgba(255, 255, 255, 0.1) 1px,
+    rgba(255, 255, 255, 0) 1.6px
+  );
+  background-size: 14px 14px, auto, auto;
+}
+
+/* The Author hero ground. A warm marigold block, saturated on purpose: Michele
+   asked on 2026-08-29 for this banner to pop with colour, and it is the one
+   section of the site allowed to be loud on a light page.
+
+   Two layers, unchanged in shape from the blush version this replaced. A soft
+   ellipse deepens the right side, which is where the fan of covers sits, and a
+   top-to-bottom gradient carries the rest. Both stops live inside the range set
+   by --color-author-wash-top and --color-author-wash-base, so the lightest
+   pixel anywhere in the section is the top, which is the worst case for the
+   WHITE type this hero carries as of 2026-08-29. It is also where the type
+   actually sits, at the head of the section. See the token block in this file
+   for the measurements and for the AA shortfall they record.
+
+   The ellipse deepening rather than lightening the right side is deliberate.
+   The covers are a mixed set and several of them (Dancing with Father, the
+   Dream Big Journals) are pale or cream, so a slightly deeper ground under
+   them is what keeps their edges readable.
+
+   The transparent stop is the base colour at zero alpha rather than `transparent`
+   or a leftover cream. It has to match the layer it fades into or the midpoint
+   of the fade goes grey.
+
+   This is the ONLY per-page hero background on the site. Every other interior
+   page uses .surface-teal-banner, and that is still the identity. */
+.surface-author-wash {
+  background-color: var(--color-author-wash-top);
+  background-image:
+    radial-gradient(
+      ellipse 60% 120% at 78% 40%,
+      var(--color-author-wash-base) 0%,
+      rgba(208, 120, 54, 0) 70%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--color-author-wash-top) 0%,
+      var(--color-author-wash-base) 100%
+    );
+}
+
+/* ---------------------------------------------------------------------
+   COACH METHOD CARDS  (the TSS / UAV pair on /coach)
+   ---------------------------------------------------------------------
+   Built to the "Most-Used Services" pattern Brett sent from
+   livingin-platform.vercel.app/services: a gradient tile carrying a faint
+   texture, a translucent round icon well at the top, then the label and the
+   copy.
+
+   Each card supplies its own values inline and nothing else:
+     --coach-card-a         gradient start, top left
+     --coach-card-b         gradient end, bottom right
+     --coach-card-glow      the coloured drop shadow under the card
+     --coach-card-pattern   the texture layer, painted OVER the gradient
+     --coach-card-ink       the strong ink: the acronym
+     --coach-card-ink-soft  the softer ink: the icon and the title
+     --coach-card-body      the body copy, alpha already baked in
+     --coach-card-ring-bg   the icon well fill
+     --coach-card-ring-line the icon well hairline
+
+   The ink is applied by the .coach-card-* classes at the foot of this block
+   rather than by Tailwind colour utilities in the JSX. `text-[var(--x)]` is
+   ambiguous to Tailwind, which cannot tell a colour from a font-size inside a
+   var, and the opacity modifier that used to carry the body copy
+   (`text-[var(--color-cream)]/85`) only ever compiled because --color-cream is
+   a registered theme token and these four are not. Plain CSS here has no such
+   condition. --coach-card-body carries its own alpha for the same reason.
+
+   THE PAIR IS NO LONGER SYMMETRICAL, and that is the whole change of
+   2026-08-29's second pass. It used to be two saturated dark tiles, teal and
+   navy. Michele and Brett moved the deep teal up to the hero and brought the
+   soft teal down here, so TSS is now a LIGHT tile and UAV is still a dark one.
+   UAV was left alone in that pass and moved later, in the palette-cohesion
+   pass, from navy to deep periwinkle. It is still the dark tile of the two;
+   only its family changed. TSS has never moved.
+
+   The four ink variables exist because of that split. They default to the dark
+   case below, so UAV renders exactly as it did before this pass and the light
+   card overrides them inline.
+
+   CONTRAST IS THE CONSTRAINT ON THE GRADIENT, not taste. Which END of the
+   gradient has to be measured flips with the card:
+
+   DARK CARD (UAV #3E4A7A, deep periwinkle since 2026-08-29's palette-cohesion
+   pass; it was midnight navy #1F2E4A before that, and the reason for the move
+   is written up on /coach itself). Cream and white text, so the LIGHT end is
+   the worst case and the texture's own highlights lift it further. The whole
+   tile got about five points lighter, so every figure here was re-measured
+   rather than carried over. Against --color-white #FCFAF6 and --color-cream
+   #F2ECDF, with the a stop at #2B365E and b at #3E4A7A:
+
+                                        white    cream    body copy
+     flat b stop, where the copy runs   8.17:1   7.24:1   7.24:1
+     b + the gold corner tint at 16%    6.44:1   5.70:1   5.70:1
+     b + one white hatch stripe at 6%   6.93:1   6.14:1   6.14:1
+     b + gold + stripe, both at once    5.55:1   4.91:1   4.91:1
+     a stop + the top-left sheen        6.02:1   5.33:1   5.33:1
+     flat a stop                       11.24:1   9.95:1   9.95:1
+
+   THE COMPOUND CASE IS REAL ON THIS CARD, unlike the light one. The hatch
+   stripes run across the whole tile and the gold radial sits at 86% 94%, so
+   the bottom-right corner carries both at once and body copy does run into it.
+   That is the 5.55/4.91 row, and it is the number to hold.
+
+   BODY COPY IS FULL CREAM HERE, set inline on the card, up from the .coach-card
+   default of cream at 85%. At 85% that worst row reads 4.06:1, under the 4.5:1
+   AA floor for normal text; at full cream it is 4.91:1. The old navy ground had
+   the headroom to spend on the alpha and this one does not. Every figure above
+   clears AA: 4.5:1 for the body copy, 3:1 for the acronym and title, which are
+   large text.
+
+   THERE IS ABOUT 0.4 OF HEADROOM LEFT on the worst row. Lightening this ground
+   further, or pushing the gold corner past 16%, drops body copy below AA. Re-
+   measure the compound corner rather than the flat stop before either.
+
+   LIGHT CARD (TSS #B0CFD0). Navy text, so it is the other way round: the DARK
+   end is the worst case, and the b stop is deliberately the darkest flat point
+   on the tile. The a stop is a lighter tint of the same teal, so the gradient
+   only ever brightens away from the measured floor, and the ::before sheen
+   only lightens too. Measured against --color-navy #1F2744:
+
+     8.86:1  on the flat b stop, where the copy actually runs
+     8.08:1  in the ring-texture corner (navy at 5.5%)
+     7.24:1  in the corner glow (#1F5F5B at 16%), the darkest point on the tile
+
+   Its body copy is that navy at 85%, which is 6.25:1 flat and 5.11:1 in the
+   glow corner. Every figure clears the 4.5:1 AA floor for normal text.
+
+   The two corner tints sit in OPPOSITE corners, the rings top-right and the
+   glow bottom-left, so they never compound; measure them separately or the
+   numbers come out pessimistic.
+
+   The light card's texture had to invert with it. White rings are invisible on
+   #B0CFD0, so they became navy at 5.5%, and the corner glow became #1F5F5B at
+   16% instead of bright teal #00B09F at 18%, which turned into a saturated
+   patch once the ground went light. #1F5F5B was the hero's own colour when
+   that glow was chosen. The hero warmed away from it to #38564D later on
+   2026-08-29 and this card was ruled out of scope, which left the glow
+   stranded 14 degrees off; the hero then came back to blue-teal the
+   same day, and after #2F6C6A at hue 178 it has gone on to #32747E at hue
+   188, which strands the glow again, now 12 degrees off. It is a 16 percent tint in one corner of one box and
+   the figures above still hold. Bright teal #00B09F now
+   appears on this page only inside the dark card's shadow, never as a fill
+   behind words.
+
+   The gold in the navy card's corner is #E9AE3F at 16%. It survived both
+   passes on purpose: gold on navy is what keeps that tile from reading cold.
+   Gold is the decoration-only colour in this palette and a background glow is
+   decoration; it never spells a word here or anywhere.
+
+   ::before is the top-left sheen that keeps the tile from reading as flat
+   vinyl. It is z-index -1 inside an `isolation: isolate` context, so it paints
+   over the card's own gradient and under the content, and it cannot escape
+   into the page. It lightens, which is the safe direction on the light card
+   and the measured direction on the dark one. */
+.coach-card {
+  isolation: isolate;
+  position: relative;
+  --coach-card-ink: var(--color-white);
+  --coach-card-ink-soft: var(--color-cream);
+  --coach-card-body: rgba(242, 236, 223, 0.85);
+  --coach-card-ring-bg: rgba(255, 255, 255, 0.15);
+  --coach-card-ring-line: rgba(255, 255, 255, 0.3);
+  background:
+    var(--coach-card-pattern, none),
+    linear-gradient(150deg, var(--coach-card-a) 0%, var(--coach-card-b) 100%);
+  box-shadow:
+    0 1px 2px rgba(31, 39, 68, 0.2),
+    0 18px 34px -14px var(--coach-card-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.coach-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.7;
+  background: radial-gradient(
+    120% 90% at 14% -6%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+/* The round icon well. A translucent disc with a hairline inside it, so it
+   reads as carved out of the card rather than dropped on top. Both values are
+   variables because a white disc is invisible on the light card. */
+.coach-card-ring {
+  background: var(--coach-card-ring-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--coach-card-ring-line),
+    0 6px 14px -6px rgba(31, 39, 68, 0.45);
+}
+
+/* The card's four ink surfaces. The --coach-card-body default below is cream
+   at 85%, which is byte-for-byte the #f2ecdfd9 the old `/85` utility compiled
+   to. BOTH CARDS NOW OVERRIDE IT: TSS carries navy at 85% and UAV carries full
+   cream, the latter because its periwinkle ground has no headroom to spend on
+   an alpha (see the contrast table above). The default is what a third dark
+   card would inherit, and it would need re-measuring on that card's own
+   ground before it shipped. */
+.coach-card-icon {
+  color: var(--coach-card-ink-soft);
+}
+.coach-card-abbr {
+  color: var(--coach-card-ink);
+}
+.coach-card-title {
+  color: var(--coach-card-ink-soft);
+}
+.coach-card-body {
+  color: var(--coach-card-body);
+}
+
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* Focus indicators (WCAG 2.4.7) without the persistent ring after a mouse
+   click. A pointer click sets :focus but NOT :focus-visible, so we strip the
+   user-agent outline in that case; keyboard focus keeps :focus-visible and a
+   high-contrast brand outline. This kills the "blue/yellow frame stuck around
+   the active nav item after clicking" artifact while preserving keyboard a11y.
+   Form fields opt back in to their own :focus ring below. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--color-focus-outline);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+/* On dark surfaces the near-black brand-ink outline disappears; use a white
+   ring instead so keyboard focus stays visible there. */
+.bg-neutral-950 :focus-visible,
+[data-surface='dark'] :focus-visible {
+  outline-color: var(--color-cream);
+}
+/* Inputs and textareas drive their own visible focus state (border + soft
+   ring), which is expected on click as well, so they keep the UA-free outline
+   and are not double-ringed by the rule above. */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Trust-band marquee (src/components/ChurchLogos.tsx).
+   The logo array is rendered twice inside each track, so translating the track
+   by -50% lands exactly on the start of the second copy for a seamless loop. */
+@keyframes marquee-ltr {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  /* Slow, elegant drift: ~135s per full cycle so each logo gets visual real
+     estate before scrolling off. Linear so the motion reads as a continuous,
+     mechanical conveyor rather than easing in and out. */
+  animation-duration: 135s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.marquee-ltr {
+  animation-name: marquee-ltr;
+}
+.marquee-rtl {
+  animation-name: marquee-rtl;
+}
+/* Pause both rows when the user hovers anywhere in the band so logos are
+   clickable, and pause the focused row for keyboard users. */
+.marquee-band:hover .marquee-track,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-ltr,
+  .marquee-rtl,
+  [class*='marquee'] {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Lenis inertial smooth scroll (src/components/SmoothScroll.tsx).
+   Recommended base styles so Lenis owns the scroll and native sticky still
+   works for the hero parallax reveal. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Gradient-aware hero mosaic tiles (src/components/HeroMosaic.tsx,
+   HeroMosaicBackground). Tiles rest desaturated/dimmed; on hover each tile
+   lifts to a saturation + brightness scaled by its column so the leftmost
+   tiles (under the headline and CTAs) stay muted and text-legible, while the
+   rightmost tiles pop to full color. The 480ms ease-out runs on the base
+   element, so leaving a tile fades it back down with the same luxurious curve
+   (bidirectional, no snap). --hover-saturation / --hover-brightness are set
+   per tile inline from data-col. */
+.mosaic-tile-img {
+  opacity: 0.55;
+  filter: grayscale(0.85) brightness(0.95);
+  transition:
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover > .mosaic-tile-img {
+  opacity: 1;
+  transform: scale(1.04);
+  filter: saturate(var(--hover-saturation, 1)) brightness(var(--hover-brightness, 1.05));
+}
+@media (prefers-reduced-motion: reduce) {
+  .mosaic-tile-img {
+    transition: none;
+  }
+  .group:hover > .mosaic-tile-img {
+    transform: none;
+  }
+}
+
+/* Article body styling for the markdown-driven pages: /resources/[slug] and
+   /case-studies/[slug]. */
+.prose-blog {
+  color: var(--color-neutral-800);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  /* THE ONLY HORIZONTAL OVERFLOW ON THE SITE, found on a phone during Brett's
+     2026-08-26 mobile pass and fixed here. Michele's posts cite sources as
+     bare URLs, and a URL is one unbreakable word: three of them on
+     /resources/2026-michele-okimura-hawaii-governor-award pushed the page to
+     466px inside a 393px viewport, so the whole article scrolled sideways.
+     `break-word` only breaks a word that has nowhere else to go, so ordinary
+     prose still wraps at spaces exactly as before. */
+  overflow-wrap: break-word;
+}
+/* Case studies read at the sitewide body size instead of the article size.
+   Michele flagged on 2026-08-27 that /case-studies/<slug> still looked small
+   next to /about after the ee687b9 sweep, and it did: those pages are markdown
+   piped through .prose-blog, so the text-lg -> text-xl class swap never reached
+   them. 1.25rem is text-xl and 1.8 is leading-9 against it, which is exactly
+   what /about and /coach set. Kept unitless so the smaller inline runs (code)
+   still scale their own leading. Two classes, so this beats the base rule.
+   Scoped to case studies on purpose: blog posts at /resources/<slug> keep the
+   17px article size. Headings are in rem and do not move. */
+.prose-blog.prose-case-study {
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+.prose-blog p {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+.prose-blog h2 {
+  margin-top: 2.25em;
+  margin-bottom: 0.75em;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-brand-teal);
+  line-height: 1.2;
+}
+.prose-blog h3 {
+  margin-top: 1.75em;
+  margin-bottom: 0.5em;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-brand-teal);
+  line-height: 1.3;
+}
+.prose-blog a {
+  /* `anywhere`, not `break-word`. A bare URL offers no break opportunity, and
+     break-word declines to split a token that is alone in its inline box,
+     which is exactly the case here. See the note on .prose-blog above. */
+  overflow-wrap: anywhere;
+  color: var(--color-brand-teal);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-cta);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.prose-blog a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose-blog strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.prose-blog em {
+  font-style: italic;
+}
+.prose-blog ul {
+  margin: 1.25em 0;
+  padding-left: 1.5em;
+  list-style: disc;
+}
+.prose-blog ol {
+  margin: 1.25em 0;
+  padding-left: 1.5em;
+  list-style: decimal;
+}
+.prose-blog li {
+  margin: 0.5em 0;
+}
+.prose-blog li > p {
+  margin: 0.25em 0;
+}
+.prose-blog blockquote {
+  margin: 1.5em 0;
+  padding-left: 1.25em;
+  border-left: 3px solid var(--color-cta);
+  font-style: italic;
+  color: var(--color-neutral-600);
+}
+.prose-blog hr {
+  margin: 2.5em 0;
+  border-top: 1px solid var(--color-navy-10);
+}
+.prose-blog code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--color-neutral-100);
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+}

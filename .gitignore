@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing / build
+coverage/
+.next/
+out/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.vercel
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Lock files (keep pnpm-lock.yaml, ignore others)
+package-lock.json
+
+# Next.js generated
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Claude / tooling
+.gstack/
+
+# Raw asset scratch that should not be committed
+assets-raw/photos/private/
+
+# 300 DPI PDF page renders: local reference only, too large to track
+design-references/pdf-pages/
+pnpm-workspace.yaml
