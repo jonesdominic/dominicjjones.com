@@ -1,22 +1,25 @@
 /**
- * Painted orange underline. The fill is a literal hex because Safari will not
- * read a CSS variable inside an SVG presentation attribute. Keep it in step
- * with --color-orange (#F26B1D).
+ * Hand-drawn orange arc swipe under the hero "yes": a gentle upward curve,
+ * full in the middle and tapering to fine tips at both ends. The fill is a
+ * literal hex because Safari will not read a CSS variable inside an SVG
+ * presentation attribute. Keep it in step with --color-orange (#F26B1D).
+ *
+ * The SVG box starts at the bottom of the "yes?" inline box, which already
+ * sits below the baseline and the "y" descender, plus a small gap, so the
+ * stroke never crosses the letters. Its width is set to the width of "yes"
+ * alone (about 76% of "yes?"), so the swipe stays under the word.
  */
 export function BrushUnderline({ className = '' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 120 14"
+      viewBox="0 0 120 16"
       aria-hidden="true"
-      className={`pointer-events-none absolute -bottom-1 left-0 h-[0.45em] w-full ${className}`}
+      className={`pointer-events-none absolute top-[calc(100%+0.04em)] left-0 h-[0.3em] w-[76%] ${className}`}
       preserveAspectRatio="none"
     >
       <path
-        d="M2 9c18-6 28-8 46-4 14 3 22 2 34-2 10-3 22-1 36 3"
-        fill="none"
-        stroke="#F26B1D"
-        strokeWidth="5"
-        strokeLinecap="round"
+        d="M1.5 13.4C26 10.6 52 5.6 78 3.4 94 2.1 107 2.6 118.5 4.6 107 6.2 94 6.8 79 8.6 53 11.6 27 14.2 1.5 13.4Z"
+        fill="#F26B1D"
       />
     </svg>
   )

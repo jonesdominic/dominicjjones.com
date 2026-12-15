@@ -1,4 +1,4 @@
-export const credentialLine = 'Retired Navy Captain. Former pastor. Author.'
+export const credentialLine = 'Retired Navy Captain. Attorney. Former pastor.'
 
 export const bookCopy = {
   title: 'The Heart That Says Yes',
