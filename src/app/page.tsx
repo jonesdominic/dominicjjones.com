@@ -145,7 +145,7 @@ export default function HomePage() {
             className="aspect-[16/9] w-full rounded-xl object-cover"
           />
           <div>
-            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-neutral-600">From the courtroom to the pulpit</p>
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-neutral-600"><span className="inline-block">Service to country.</span> <span className="inline-block">Service to the Kingdom.</span></p>
             <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
               A lawyer's logic. A pastor's heart.
             </h2>
