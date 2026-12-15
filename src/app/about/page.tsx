@@ -79,6 +79,14 @@ export default function AboutPage() {
               {aboutCopy.title}
             </h1>
             <p className="font-serif mt-5 text-[1.0625rem] leading-[1.65] text-white/85 sm:text-xl">{aboutCopy.lede}</p>
+            <img
+              src="/media/about/signature-white.svg"
+              alt="Dominic J. Jones signature"
+              width={200}
+              height={69}
+              decoding="async"
+              className="mt-6 block h-auto w-40 max-w-full select-none sm:mt-7 sm:w-[200px]"
+            />
             <span aria-hidden="true" className="mt-8 block h-1 w-12 rounded-full bg-[var(--color-cta)]" />
           </div>
         </div>
