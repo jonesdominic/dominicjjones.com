@@ -23,7 +23,7 @@ export const homeContent = {
       href: '/book',
       eyebrow: 'Book',
       title: 'The Heart That Says Yes',
-      body: 'The book that started all of this. What happens when an ordinary person says yes to God, and what it can cost.',
+      body: 'The book that started all of this. What happens when an ordinary person says yes to God: the lives it touches, and how to walk it out.',
       cta: 'Meet the book',
       tone: 'ink' as const,
     },
