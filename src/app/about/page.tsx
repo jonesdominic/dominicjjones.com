@@ -57,7 +57,7 @@ export default function AboutPage() {
     <>
       <section className="bg-black text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 gutter-x py-14 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
-          <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 sm:gap-5 lg:max-w-none">
+          <div className="grid w-full grid-cols-2 gap-3 sm:gap-5">
             <AboutPhoto
               name="about-navy"
               width={914}
