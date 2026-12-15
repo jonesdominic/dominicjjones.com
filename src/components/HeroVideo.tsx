@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 const POSTER = '/media/hero/hero-loop-poster.webp'
 const POSTER_MOBILE = '/media/hero/hero-loop-mobile-poster.webp'
 const ALT =
-  'Dominic J. Jones, retired Navy Captain, author and speaker, smiling on stage with a microphone'
+  'Dominic J. Jones, retired Navy Captain, author and speaker, speaking'
 
 export function HeroVideo() {
   const [reduced, setReduced] = useState(false)
