@@ -12,6 +12,7 @@ type Payload = {
   churchDomain?: string
   // Which CTA the signup came from (header, footer, case-study:<slug>, etc).
   source?: string
+  tag?: string
   // Honeypot. Real users never fill this.
   company?: string
 }
@@ -30,7 +31,7 @@ const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
  *  1. Google Sheet via an Apps Script web app (WAITLIST_SHEET_WEBHOOK_URL) so
  *     Brett can see every lead and which CTA it came from.
  *  2. GHL contact (best-effort) so it lands in Emily's pipeline.
- *  3. Resend email to Emily (the hard requirement — a non-OK status here lets
+ *  3. Resend email to Emily (the hard requirement: a non-OK status here lets
  *     the client surface an error rather than silently dropping a lead).
  *
  * See _handoff/google-sheets-waitlist-setup-2026-06-15.md for the Sheet setup.
@@ -53,6 +54,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   const email = clean(body.email, 200)
   const churchDomain = clean(body.churchDomain, 200)
   const source = clean(body.source, 120) || 'unknown'
+  const tag = clean(body.tag, 80)
   const name = [firstName, lastName].filter(Boolean).join(' ')
   const timestamp = new Date().toISOString()
 
@@ -65,7 +67,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   // Best-effort fan-out. Neither the Sheet nor the CRM blocks the email.
   await Promise.allSettled([
     appendToSheet(record),
-    createGhlContact({ ...record, name }),
+    createGhlContact({ ...record, name, tag }),
   ])
 
   const apiKey = process.env.RESEND_API_KEY
@@ -85,6 +87,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     `Email: ${email}`,
     `Church domain: ${churchDomain || '(not provided)'}`,
     `Source: ${source}`,
+    `Tag: ${tag || '(none)'}`,
     `Time: ${timestamp}`,
   ].join('\n')
 
@@ -128,12 +131,13 @@ async function appendToSheet(record: Record): Promise<void> {
   })
 }
 
-async function createGhlContact(p: Record & { name: string }): Promise<void> {
+async function createGhlContact(p: Record & { name: string; tag: string }): Promise<void> {
   const apiKey = process.env.GHL_API_KEY
   const locationId = process.env.GHL_LOCATION_ID
   if (!apiKey || !locationId) return
 
   const tags = ['wait-list-2026', `source:${p.source}`]
+  if (p.tag) tags.push(p.tag)
   await fetch('https://services.leadconnectorhq.com/contacts/', {
     method: 'POST',
     headers: {

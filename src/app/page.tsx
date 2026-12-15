@@ -2,9 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { BrushUnderline } from '@/components/BrushUnderline'
-import { ProofBand } from '@/components/ProofBand'
+import { CaptureForm } from '@/components/CaptureForm'
+import { HeroVideo } from '@/components/HeroVideo'
+import { Still } from '@/components/Still'
+import { credentialLine } from '@/lib/copy'
 import { homeContent } from '@/lib/home'
 import { schemaConfig } from '@/lib/schema-config'
+import { primaryButtonClass, textLinkClass } from '@/lib/ui'
 
 export const metadata: Metadata = {
   title: { absolute: `${schemaConfig.name} | Author, Speaker and Coach` },
@@ -22,25 +26,28 @@ export const metadata: Metadata = {
 const wide = 'mx-auto w-full max-w-7xl gutter-x'
 
 const doorTone = {
-  ink: 'bg-[var(--color-ink)] text-white',
-  paper: 'bg-white text-[var(--color-ink)] ring-1 ring-[var(--color-ink)]',
-  outline: 'bg-transparent text-[var(--color-ink)] ring-1 ring-[var(--color-orange)]',
+  ink: 'bg-black text-white',
+  paper: 'bg-white text-black ring-1 ring-black',
+  outline: 'bg-white text-black ring-1 ring-black',
 } as const
 
 export default function HomePage() {
-  const { hero, facts, doors, quote, book, path, speaking } = homeContent
+  const { hero, facts, doors, quote, book } = homeContent
 
   return (
     <>
       <section
         aria-label="Dominic J. Jones"
-        className="relative isolate mt-[calc(var(--header-offset)*-1)] flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-black pt-[var(--header-offset)] pb-[var(--header-offset)]"
+        className="relative isolate mt-[calc(var(--header-offset)*-1)] flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-black md:justify-center"
       >
-        <div className={`relative ${wide}`}>
-          <div className="max-w-xl sm:max-w-[min(40rem,92vw)]">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[var(--color-orange)] uppercase sm:text-sm">
-              {hero.eyebrow}
-            </p>
+        <HeroVideo />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.88)_0%,rgba(0,0,0,0.72)_42%,rgba(0,0,0,0.28)_72%,rgba(0,0,0,0.45)_100%)] md:bg-[linear-gradient(90deg,rgba(0,0,0,0.84)_0%,rgba(0,0,0,0.62)_38%,rgba(0,0,0,0.22)_100%)]"
+        />
+        <div className={`relative z-10 w-full pt-[var(--header-offset)] pb-16 md:pb-[var(--header-offset)] ${wide}`}>
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-white/80 uppercase sm:text-sm">{hero.eyebrow}</p>
             <h1 className="font-display mt-4 text-[2rem] leading-[1.05] font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-6xl">
               {hero.titleLead}
               <span className="mt-2 block">
@@ -51,19 +58,18 @@ export default function HomePage() {
                 </span>
               </span>
             </h1>
-            <p className="mt-5 text-sm font-semibold tracking-[0.14em] text-white uppercase sm:text-base">
+            <p className="mt-5 text-base leading-7 font-semibold text-white sm:text-lg">{credentialLine}</p>
+            <p className="mt-3 text-sm font-semibold tracking-[0.14em] text-white uppercase sm:text-base">
               {hero.roles.join(' · ')}
             </p>
-            <p className="mt-4 text-sm leading-6 text-white/80 sm:text-base">{hero.descriptor}</p>
-            <p className="font-serif mt-5 max-w-prose text-[1.0625rem] leading-[1.65] text-white sm:text-[1.125rem]">
-              {hero.subhead}
-            </p>
-            <Link
-              href={hero.bookLink.href}
-              className="mt-8 inline-flex min-h-12 items-center text-base font-semibold text-white underline decoration-[var(--color-orange)] decoration-2 underline-offset-4"
-            >
-              {hero.bookLink.label}
-            </Link>
+            <div className="mt-8 flex flex-col items-start gap-4">
+              <Link href="/devotional" className={primaryButtonClass}>
+                YES, start with the free devotional
+              </Link>
+              <Link href="/book" className={`${textLinkClass} text-white`}>
+                Meet the book
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -71,7 +77,7 @@ export default function HomePage() {
       <section aria-label="Short facts" className="bg-white py-12 sm:py-16">
         <ul className={`${wide} grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5`}>
           {facts.map((fact) => (
-            <li key={fact} className="border-t-2 border-[var(--color-ink)] pt-3 text-sm leading-6 font-semibold">
+            <li key={fact} className="border-t-2 border-black pt-3 text-sm leading-6 font-semibold">
               {fact}
             </li>
           ))}
@@ -80,24 +86,19 @@ export default function HomePage() {
 
       <section aria-labelledby="doors-heading" className="bg-[var(--color-band-2)] py-16 sm:py-24">
         <div className={wide}>
-          <h2 id="doors-heading" className="sr-only">
-            Three ways to work with Dominic
+          <h2 id="doors-heading" className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            Choose your door
           </h2>
-          <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {doors.map((door) => (
               <li
                 key={door.href}
                 className={`flex flex-col rounded-xl p-6 sm:p-7 md:last:col-span-2 md:last:max-w-md md:last:justify-self-center lg:last:col-span-1 lg:last:max-w-none ${doorTone[door.tone]}`}
               >
-                <p className="text-xs font-semibold tracking-[0.16em] text-[var(--color-orange)] uppercase">
-                  {door.eyebrow}
-                </p>
+                <p className="text-xs font-semibold tracking-[0.16em] uppercase opacity-70">{door.eyebrow}</p>
                 <h3 className="font-display mt-3 text-2xl font-semibold tracking-tight text-balance">{door.title}</h3>
-                <p className="font-serif mt-3 flex-auto text-[1.0625rem] leading-relaxed opacity-90">{door.body}</p>
-                <Link
-                  href={door.href}
-                  className="mt-6 inline-flex min-h-12 items-center text-sm font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
-                >
+                <p className="font-serif mt-3 flex-auto text-[1.0625rem] leading-relaxed">{door.body}</p>
+                <Link href={door.href} className={`${textLinkClass} text-inherit`}>
                   {door.cta}
                 </Link>
               </li>
@@ -107,86 +108,112 @@ export default function HomePage() {
       </section>
 
       <section aria-label="Pull quote" className="bg-black py-20 text-white sm:py-28">
-        <blockquote className={`${wide} max-w-4xl`}>
+        <blockquote className={wide}>
           {quote.lines.map((line) => (
-            <p key={line} className="font-serif text-[1.75rem] leading-[1.15] text-balance sm:text-5xl">
+            <p key={line} className="font-serif max-w-4xl text-[1.75rem] leading-[1.15] text-balance sm:text-5xl">
               {line}
             </p>
           ))}
-          <footer className="mt-6 text-sm tracking-wide text-white/70">{quote.attribution}</footer>
+          <footer className="mt-6 text-sm text-white/70">{quote.attribution}</footer>
         </blockquote>
       </section>
 
       <section aria-labelledby="book-heading" className="bg-white py-16 sm:py-24">
-        <div className={`${wide} grid grid-cols-1 items-center gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16`}>
-          <div className="flex aspect-[2/3] w-full max-w-xs items-end rounded-md bg-neutral-200 p-6 lg:max-w-none">
-            <p className="font-display text-2xl font-semibold tracking-tight text-neutral-700">Cover coming.</p>
-          </div>
+        <div className={`${wide} max-w-3xl`}>
+          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-neutral-600">{book.eyebrow}</p>
+          <h2 id="book-heading" className="font-display mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+            {book.title}
+          </h2>
+          <p className="font-serif mt-5 text-[1.0625rem] leading-[1.65] sm:text-[1.1875rem]">{book.body}</p>
+          <p className="font-serif mt-4 text-[1.0625rem] leading-[1.65]">{book.more}</p>
+          <p className="mt-4 inline-flex rounded-md bg-[var(--color-band-2)] px-2 py-1 text-xs font-semibold tracking-wide uppercase">
+            {book.status}
+          </p>
           <div>
-            <p className="text-xs font-semibold tracking-[0.16em] text-[var(--color-orange-text)] uppercase">
-              {book.eyebrow}
-            </p>
-            <h2 id="book-heading" className="font-display mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-              {book.title}
-            </h2>
-            <p className="font-serif mt-5 max-w-prose text-[1.0625rem] leading-[1.65] sm:text-[1.1875rem]">{book.body}</p>
-            <p className="font-serif mt-4 max-w-prose text-[1.0625rem] leading-[1.65]">{book.more}</p>
-            <p className="mt-4 inline-flex rounded-md bg-[var(--color-band-2)] px-2 py-1 text-xs font-semibold tracking-wide uppercase">
-              {book.status}
-            </p>
-            <p className="mt-3 text-sm text-neutral-600">{book.note}</p>
-            <Link
-              href={book.href}
-              className="mt-6 inline-flex min-h-12 items-center font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
-            >
+            <Link href={book.href} className={textLinkClass}>
               {book.cta}
             </Link>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="path-heading" className="bg-[var(--color-band-2)] py-16 sm:py-24">
-        <div className={wide}>
-          <p className="text-xs font-semibold tracking-[0.16em] text-[var(--color-orange-text)] uppercase">{path.eyebrow}</p>
-          <h2 id="path-heading" className="font-display mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-            {path.title}
-          </h2>
-          <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {path.steps.map((step, index) => (
-              <li key={step} className="rounded-xl bg-white p-5 ring-1 ring-black/10">
-                <span className="font-display text-2xl font-semibold text-[var(--color-orange-text)]">{index + 1}</span>
-                <p className="font-serif mt-3 text-[1.0625rem] leading-relaxed">{step}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 max-w-2xl text-sm leading-6 text-neutral-600">{path.note}</p>
-          <Link
-            href={path.href}
-            className="mt-6 inline-flex min-h-12 items-center font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
-          >
-            {path.cta}
-          </Link>
+      <section className="bg-[var(--color-band-2)] py-16 sm:py-24">
+        <div className={`${wide} grid items-center gap-8 lg:grid-cols-2`}>
+          <Still
+            name="dominic-home-welcome"
+            alt="Dominic J. Jones, retired Navy Captain, author and speaker, smiling while seated at a table"
+            className="aspect-[16/9] w-full rounded-xl object-cover"
+          />
+          <div>
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-neutral-600">From the courtroom to the pulpit</p>
+            <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+              A lawyer's logic. A pastor's heart.
+            </h2>
+            <p className="font-serif mt-5 text-[1.0625rem] leading-[1.65]">
+              I tried more than ninety cases as a Navy prosecutor and deployed twice to Iraq. I retired as a Captain in 2020. Then I joined the pastoral staff of Inspire Church on Oahu and was handed a young adults ministry I felt completely unqualified to lead. I said yes anyway.
+            </p>
+            <Link href="/about" className={textLinkClass}>
+              Read my story
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="speaking-heading" className="bg-black py-16 text-white sm:py-24">
-        <div className={wide}>
-          <h2 id="speaking-heading" className="font-display max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-            {speaking.title}
+      <section className="bg-white py-16 sm:py-24">
+        <div className={`${wide} max-w-3xl`}>
+          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-neutral-600">Coaching</p>
+          <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+            The book teaches why to say yes. The programs teach how.
           </h2>
-          <p className="font-serif mt-5 max-w-2xl text-[1.0625rem] leading-[1.65] text-white/85 sm:text-[1.1875rem]">
-            {speaking.body}
+          <p className="mt-4 inline-flex rounded-md bg-[var(--color-band-2)] px-2 py-1 text-xs font-semibold tracking-wide uppercase">
+            Coming soon
           </p>
-          <Link
-            href={speaking.href}
-            className="mt-8 inline-flex min-h-12 items-center font-semibold text-white underline decoration-[var(--color-orange)] underline-offset-4"
-          >
-            {speaking.cta}
-          </Link>
+          <div>
+            <Link href="/coaching" className={textLinkClass}>
+              See the coaching path
+            </Link>
+          </div>
         </div>
       </section>
 
-      <ProofBand />
+      <section className="bg-black py-16 text-white sm:py-24">
+        <div className={`${wide} grid items-center gap-8 lg:grid-cols-2`}>
+          <div>
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+              I'd love to speak at your church or event.
+            </h2>
+            <p className="font-serif mt-5 text-[1.0625rem] leading-[1.65] text-white/85">
+              I speak the way I write: plain words, a story first, then Scripture, then what it means for you. Bring me in for a Sunday, a conference or a campus.
+            </p>
+            <Link href="/speaking" className={`${primaryButtonClass} mt-8`}>
+              Invite Dominic to speak
+            </Link>
+          </div>
+          <Still
+            name="dominic-home-stage"
+            alt="Dominic J. Jones, retired Navy Captain, author and speaker, smiling on stage with a microphone"
+            className="aspect-[16/9] w-full rounded-xl object-cover"
+          />
+        </div>
+      </section>
+
+      <section className="border-t border-white/10 bg-black py-16 text-white sm:py-24">
+        <div className={wide}>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">God is still asking.</h2>
+          <p className="font-serif mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-white/85">
+            Thirty days of short devotions to help you listen for what He's asking of you, and get ready to answer.
+          </p>
+          <div className="mt-8">
+            <CaptureForm
+              mode="devotional"
+              source="home-devotional"
+              tag="devotional"
+              button="YES, send me the devotional"
+              tone="dark"
+            />
+          </div>
+        </div>
+      </section>
     </>
   )
 }

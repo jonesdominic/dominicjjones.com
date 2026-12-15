@@ -28,7 +28,7 @@ import { footerColumns, siteConfig } from '@/lib/site-config'
  */
 
 const headingClass =
-  'font-display text-xs font-semibold tracking-[0.22em] uppercase text-[var(--color-teal-on-dark)]'
+  'font-display text-xs font-semibold tracking-[0.22em] uppercase text-white/70'
 
 /**
  * `inline-block py-1.5 -my-1.5` is a TAP TARGET, not spacing. The padding grows
@@ -42,7 +42,7 @@ const headingClass =
  * Brett's call rather than a QA fix.
  */
 const linkClass =
-  'inline-block py-1.5 -my-1.5 text-[var(--color-cream)]/75 transition hover:text-[var(--color-cream)] hover:underline underline-offset-4 decoration-[var(--color-teal-on-dark)]'
+  'inline-block py-1.5 -my-1.5 text-[var(--color-cream)]/75 transition hover:text-[var(--color-cream)] hover:underline underline-offset-4 decoration-white/40'
 
 /**
  * Socials. Substack and YouTube were added on Michele's 2026-08-23 review.
@@ -173,7 +173,7 @@ export function SiteFooter() {
                 The Heart That Says Yes is published by{' '}
                 <a
                   href="https://legacypublishing.press"
-                  className="underline decoration-[var(--color-orange)] underline-offset-4"
+                  className="underline decoration-white/50 underline-offset-4"
                 >
                   Legacy Publishing
                 </a>

@@ -11,11 +11,15 @@ export function CaptureForm({
   source,
   tag,
   button,
+  tone = 'light',
+  finePrint = 'Free. Delivered by email. Unsubscribe any time.',
 }: {
   mode: Mode
   source: string
   tag: string
   button: string
+  tone?: 'light' | 'dark'
+  finePrint?: string
 }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [note, setNote] = useState('')
@@ -72,29 +76,30 @@ export function CaptureForm({
 
   if (status === 'done') {
     return (
-      <p className="font-serif max-w-xl text-lg leading-relaxed" role="status">
+      <p className={`font-serif max-w-xl text-lg leading-relaxed ${tone === 'dark' ? 'text-white' : ''}`} role="status">
         You're in. If a note from me doesn't arrive, write to {siteConfig.email}.
       </p>
     )
   }
 
+  const label = tone === 'dark' ? 'block text-sm font-semibold text-white' : 'block text-sm font-semibold'
   const field =
-    'mt-2 block w-full rounded-md border border-[#767676] bg-white px-3 py-3 text-base text-[var(--color-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ink)]'
+    'mt-2 block w-full min-w-0 rounded-md border border-[#767676] bg-white px-3 py-3 text-base text-[var(--color-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ink)]'
 
   return (
     <form onSubmit={onSubmit} className="max-w-xl space-y-5" noValidate={false}>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-semibold">
+        <label className={label}>
           First name
           <input name="firstName" autoComplete="given-name" required className={field} />
         </label>
         {mode === 'contact' ? (
-          <label className="block text-sm font-semibold">
+          <label className={label}>
             Last name
             <input name="lastName" autoComplete="family-name" className={field} />
           </label>
         ) : (
-          <label className="block text-sm font-semibold">
+          <label className={label}>
             Email
             <input name="email" type="email" autoComplete="email" required className={field} />
           </label>
@@ -102,11 +107,11 @@ export function CaptureForm({
       </div>
       {mode === 'contact' ? (
         <>
-          <label className="block text-sm font-semibold">
+          <label className={label}>
             Email
             <input name="email" type="email" autoComplete="email" required className={field} />
           </label>
-          <label className="block text-sm font-semibold">
+          <label className={label}>
             Message
             <textarea name="message" required rows={5} className={field} />
           </label>
@@ -123,10 +128,8 @@ export function CaptureForm({
       >
         {status === 'sending' ? 'Sending' : button}
       </button>
-      <p className="text-sm leading-6 text-neutral-600">
-        {mode === 'contact'
-          ? 'No phone number on this form.'
-          : 'Free. Delivered by email. Unsubscribe any time.'}
+      <p className={`text-sm leading-6 ${tone === 'dark' ? 'text-white/75' : 'text-neutral-600'}`}>
+        {mode === 'contact' ? 'No phone number on this form.' : finePrint}
       </p>
       {note ? (
         <p className="text-sm leading-6" role="alert">

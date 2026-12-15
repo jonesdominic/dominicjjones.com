@@ -7,6 +7,7 @@ import {
   schemaConfig,
   type ServiceId,
 } from '@/lib/schema-config'
+import { siteFlags } from '@/lib/site-config'
 
 /**
  * JSON-LD and page metadata for Dominic J. Jones.
@@ -125,6 +126,11 @@ function safeName(value: string, fallback: string): string {
 
 export function routeSchemas(path: string): Json[] {
   const normalized = path.startsWith('/') ? path : `/${path}`
+  const hidden =
+    (!siteFlags.podcast && (normalized === '/podcast' || normalized.startsWith('/podcast/'))) ||
+    (!siteFlags.programPages &&
+      (normalized === '/coaching/say-your-yes' || normalized === '/coaching/walk-your-yes'))
+  if (hidden) return []
   const url = abs(normalized)
   const segments = normalized.split('/').filter(Boolean)
   const isProfile = normalized === '/about'

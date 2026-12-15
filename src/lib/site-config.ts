@@ -306,6 +306,12 @@ export const navItems = [
   { href: '/about', label: 'About' },
 ] as const
 
+/** Podcast and the two program pages stay off until Dominic turns these on. */
+export const siteFlags = {
+  podcast: false,
+  programPages: false,
+} as const
+
 export const footerColumns = [
   {
     heading: 'Explore',
@@ -320,7 +326,6 @@ export const footerColumns = [
   {
     heading: 'More',
     links: [
-      { href: '/podcast', label: 'Podcast' },
       { href: '/media', label: 'Media and press' },
       { href: '/resources', label: 'Resources' },
       { href: '/devotional', label: '30-Day Yes Devotional' },

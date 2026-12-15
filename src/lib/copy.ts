@@ -1,0 +1,241 @@
+export const credentialLine = 'Retired Navy Captain. Former pastor. Author.'
+
+export const bookCopy = {
+  title: 'The Heart That Says Yes',
+  subtitle: 'How Your Yes Can Radically Change Your World . . . and Theirs.',
+  byline: 'By Dominic J. Jones · Legacy Publishing',
+  status: 'Coming soon',
+  hook: "The question isn't whether God can use you. It's whether you'll say yes.",
+  paragraphs: [
+    'A half-full parking lot. A simple prayer: "God, I\'ll do whatever You want if it brings You glory." All Dominic J. Jones brought to the table was a willing heart, and it took this Navy judge advocate down a path he never planned and into a life fuller than he ever imagined.',
+    "God has a grand plan for the world, and He's inviting you to be part of it. He isn't looking for perfect people, just the willing, those with a heart that says yes. We were made for more, and every yes we give Him can change our lives and the lives of the people around us.",
+    "Dominic tells you the truth about the path. A yes will stretch you and it will cost you, but what God does through you will be worth it. Whether you're just beginning to explore faith or have walked with Jesus for years, this book will help you discover what God is asking of you and give you the courage to answer. God is still asking. Will you give Him your yes?",
+  ],
+  pullout: 'A yes will stretch you and it will cost you, but what God does through you will be worth it.',
+  holdBack: [
+    "We don't know He has more for us.",
+    'We doubt He has more for us.',
+    "We're afraid of what it may cost us.",
+  ],
+  movements: [
+    {
+      title: 'The invitation',
+      line: 'What God is really asking for, and why He picks ordinary, unlikely people on purpose.',
+    },
+    {
+      title: 'What gets in the way',
+      line: 'The fears that keep good people stuck, and the one fear that sets us free.',
+    },
+    {
+      title: 'The heart behind it',
+      line: 'Why we serve, and what greatness looks like to Jesus.',
+    },
+    {
+      title: 'The practical walk',
+      line: "Using your platform for God's purpose, stewarding your yes, and managing expectations.",
+    },
+    {
+      title: 'Letting go of control',
+      line: "Why we can't bargain with God, and how to say yes even when it doesn't make sense.",
+    },
+    {
+      title: 'The cost, and the Ultimate Yes',
+      line: "The cost of the yeses we give, the silent cost of the ones we don't, and the most important yes of all.",
+    },
+  ],
+  quotes: [
+    {
+      text: 'Neither our résumé nor our rap sheet is the deciding factor; our willingness is.',
+      from: 'Chapter One',
+    },
+    {
+      text: 'We are not His instruments of necessity but His instruments of choice.',
+      from: 'Chapter Three',
+    },
+    {
+      text: "The bell is ringing. Recess is over. It's time to step into what God has called you to do.",
+      from: 'Introduction',
+    },
+    {
+      text: 'Make it plain, then run. Do not spend the rest of your life studying the map.',
+      from: 'Conclusion',
+    },
+  ],
+  omitted: {
+    cover: { visible: false },
+    releaseDate: { visible: false },
+    retailers: { visible: false },
+    price: { visible: false },
+    isbn: { visible: false },
+    endorsements: { visible: false },
+    sample: { visible: false },
+    faq: { visible: false },
+  },
+}
+
+export type Talk = {
+  title: string
+  description: string
+  format: string
+  idealFor: string
+}
+
+export const speakingCopy = {
+  title: 'Invite Dominic to Speak',
+  roomsLine: 'Sunday services, conferences, retreats, ministry events, corporate welcome.',
+  who: {
+    heading: 'What I bring to your stage',
+    paragraphs: [
+      "I'm a retired Navy Captain, a former prosecutor and a former pastor. I speak with a lawyer's logic and a pastor's heart, and I tell the truth about the path: a yes will stretch you and it will cost you, and what God does through you will be worth it.",
+      'I start with a story, open the Scripture and explain it in plain words, and send people home knowing what to do next.',
+    ],
+  },
+  talks: [
+    {
+      title: 'The Heart That Says Yes',
+      description:
+        'Isaiah heard God ask, "Whom shall I send?" and answered without knowing the assignment. Why God wants willingness before résumés.',
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+    {
+      title: 'Qualifications Are the Wrong Question',
+      description: 'The names that disqualify us, and what God calls us instead.',
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+    {
+      title: 'Fear Factor',
+      description: 'The fears that keep good people stuck, and the one fear that sets us free.',
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+    {
+      title: 'Greatness Defined',
+      description: 'Servants before specialists, and why every part matters.',
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+    {
+      title: 'Stewarding Your Yes',
+      description: 'Not every cause is your cause. Learning to say no so your yes stays strong.',
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+    {
+      title: 'Negotiating with God',
+      description: "Why we can't bargain with Him, and what letting go looks like.",
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+    {
+      title: 'The Cost of Yes and the Cost of No',
+      description: "What a yes can cost, and the silent cost of the ones we don't give.",
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+    {
+      title: 'From Courtroom to Pulpit',
+      description:
+        "A lawyer's logic and a pastor's heart: my story of saying yes to things I wasn't qualified to do.",
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+  ] satisfies Talk[],
+  rooms: [
+    'Churches',
+    'Conferences',
+    'Seminars',
+    'Universities',
+    'Young adults and youth',
+    'Military and veteran audiences',
+  ],
+  steps: [
+    'Send the invite with the date, the room and who will be there.',
+    'We have a short call.',
+    'We confirm the details.',
+  ],
+  faq: [
+    {
+      question: 'Do you speak for groups outside churches?',
+      answer: "Yes. I'm open to conferences, seminars, campuses and military audiences.",
+      visible: true,
+    },
+  ],
+  hidden: {
+    reel: { visible: false },
+    plannerKit: { visible: false },
+    stages: { visible: false },
+    bulkOrders: { visible: false },
+    fees: { visible: false },
+  },
+}
+
+export const coachingCopy = {
+  title: 'Say yes. Then walk it.',
+  lede: 'The book teaches why to say yes. The programs teach how.',
+  status: 'Coming soon',
+  path: ['Start with the free devotional.', 'Read the book.', 'Programs are coming.'],
+  oneOnOne: {
+    heading: 'Something more personal is on the way.',
+    body: "I'm excited to sit with people one on one and help them move forward in their yes. I'm still shaping what that looks like. If you'd like to hear first, tell me where you are.",
+  },
+}
+
+export const aboutCopy = {
+  title: "Hi, I'm Dominic.",
+  lede: "Retired Navy Captain, former pastor, author, husband and dad. I keep saying yes to things I don't feel qualified to do, and watching God show up anyway.",
+  sections: [
+    {
+      heading: "I grew up in church. I didn't really give Him my life until later.",
+      paragraphs: [
+        "I was a pastor's kid. I grew up in church. But I didn't truly give my life to Jesus until years into my Navy career.",
+        'I served twenty-three years as a Navy judge advocate, which is a lawyer in uniform. I tried more than ninety cases as a prosecutor, advised senior officers, deployed twice to Iraq and once at sea, and retired in 2020 as a Captain.',
+        'A few years after I said yes to Jesus, I prayed a simple prayer in a half-full church parking lot: "God, I\'ll do whatever You want if it brings You glory." It set me on a path I never saw coming.',
+      ],
+    },
+    {
+      heading: 'From the courtroom to the pulpit',
+      paragraphs: [
+        "Shortly after I retired, I moved to Oahu to join the pastoral staff of Inspire Church. My first two assignments came at the same time. I was to relaunch the young adults ministry, a role I felt completely unqualified for, and to direct the church's year-long internship program.",
+        'I said yes anyway.',
+        "In 2024 I stepped down from the staff to follow God into a new season. I call it my open hand season: you release what is in your hand so God can put something new in it.",
+      ],
+    },
+    {
+      heading: 'The hour the book arrived',
+      paragraphs: [
+        'On January 16, 2025, in the middle of a 31-day Proverbs reading challenge, a speaker\'s story brought back what people had told me about writing a book. I had never written one. I wondered, "Who am I to write a book?"',
+        'So I prayed, "Lord, if You want me to write a book, I\'ll write a book. But You have to tell me what to write."',
+        'Within the hour I had the title and five pages of notes.',
+        'This book is my yes back to Him.',
+      ],
+    },
+  ],
+  timeline: [
+    { label: 'The Navy years', line: 'Twenty-three years as a Navy judge advocate. Two deployments to Iraq and one at sea.', visible: true },
+    { label: '2020', line: 'Retired as a Captain. Moved to Oahu.', visible: true },
+    { label: '2020 to 2024', line: 'On the pastoral staff of Inspire Church: young adults ministry and the internship program.', visible: true },
+    { label: 'October 30, 2024', line: 'Stepped down to follow God into what came next.', visible: true },
+    { label: 'January 16, 2025', line: 'A prayer, a title and five pages of notes.', visible: true },
+    { label: 'August 29, 2025', line: 'Finished the first full draft of The Heart That Says Yes.', visible: true },
+    { label: '2026', line: 'Recording the audiobook, building the coaching programs and a podcast.', visible: true },
+    { label: 'Next', line: 'The book release.', visible: false },
+  ],
+  credentials: { visible: false },
+  belief: { visible: false },
+  now: "I live on Oahu, Hawaii. These days I'm writing, speaking, narrating my own audiobook, and building coaching programs to help people say yes and walk it out.",
+}
+
+export const devotionalCopy = {
+  title: 'The 30-Day Yes Devotional',
+  lede: "It's coming. Get on the list and it's yours the day it's ready.",
+  gets: [
+    'A passage of Scripture. We start with Isaiah 6:8.',
+    'One question to carry through your day.',
+    'A short prayer you can make your own.',
+  ],
+  who: "You've sensed God has more for you and you're not sure what to do with that. You've been meaning to say yes to something. Or you're curious whether God is still asking at all.",
+  sample: { visible: false },
+  next: "When the thirty days are ready, you'll know a little more about your yes. If you want to go further, there's the book and the programs.",
+}

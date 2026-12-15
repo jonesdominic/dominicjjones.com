@@ -430,7 +430,7 @@ export function SiteHeader() {
                 aria-label="YES, start here"
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[var(--color-cta)] px-6 py-3 text-sm font-semibold text-[var(--color-cta-ink)] shadow-sm transition hover:bg-[var(--color-cta-hover)] focus-visible:ring-2 focus-visible:ring-[var(--color-ink)] focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                YES, start here
+                YES
               </Link>
             </li>
           </ul>
