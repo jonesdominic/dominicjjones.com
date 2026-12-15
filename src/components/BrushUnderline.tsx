@@ -4,9 +4,9 @@
  * literal hex because Safari will not read a CSS variable inside an SVG
  * presentation attribute. Keep it in step with --color-orange (#F26B1D).
  *
- * The SVG box starts at the bottom of the "yes?" inline box, which already
- * sits below the baseline and the "y" descender, plus a small gap, so the
- * stroke never crosses the letters. Its width is set to the width of "yes"
+ * The SVG box is pulled up so the top of the stroke sits about 0.08em below
+ * the baseline of "e" and "s". It may pass just under or behind the tail of
+ * the "y" descender, but it never covers the body of any letter. Its width is set to the width of "yes"
  * alone (about 76% of "yes?"), so the swipe stays under the word.
  */
 export function BrushUnderline({ className = '' }: { className?: string }) {
@@ -14,7 +14,7 @@ export function BrushUnderline({ className = '' }: { className?: string }) {
     <svg
       viewBox="0 0 120 16"
       aria-hidden="true"
-      className={`pointer-events-none absolute top-[calc(100%+0.04em)] left-0 h-[0.3em] w-[76%] ${className}`}
+      className={`pointer-events-none absolute top-[calc(100%-0.17em)] left-0 h-[0.3em] w-[76%] ${className}`}
       preserveAspectRatio="none"
     >
       <path
