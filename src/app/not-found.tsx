@@ -11,9 +11,9 @@ export default function NotFound() {
         Page not found.
       </h1>
       <p className="mt-6 text-base text-neutral-600">
-        The page you’re looking for isn’t here. Head back home or see the work.
+        The page you’re looking for isn’t here. Head back home, or see how to invite me to speak.
       </p>
-      <div className="mt-10 flex items-center justify-center gap-4">
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
         <Link
           href="/"
           className="rounded-md bg-[var(--color-cta)] px-6 py-3 text-sm font-semibold text-[var(--color-cta-ink)] transition hover:bg-[var(--color-cta-hover)]"
@@ -21,10 +21,10 @@ export default function NotFound() {
           Go home
         </Link>
         <Link
-          href="/portfolio"
+          href="/speaking"
           className="text-sm font-semibold text-neutral-950 underline underline-offset-4 decoration-[var(--color-cta)]"
         >
-          See the work
+          See speaking
         </Link>
       </div>
     </Container>

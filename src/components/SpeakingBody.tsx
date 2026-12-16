@@ -4,7 +4,6 @@ import { useState } from 'react'
 
 import { Still } from '@/components/Still'
 import { speakingCopy } from '@/lib/copy'
-import { siteConfig } from '@/lib/site-config'
 import { primaryButtonClass } from '@/lib/ui'
 
 const field =
@@ -92,13 +91,13 @@ export function SpeakingBody() {
       })
       if (!response.ok) {
         setStatus('error')
-        setNote(`This preview cannot send email yet. Write to ${siteConfig.email} and it will reach me.`)
+        setNote('Sorry, that didn’t go through. Please write to dominic@dominicjjones.com and it will reach me.')
         return
       }
       setStatus('done')
     } catch {
       setStatus('error')
-      setNote(`Something went wrong. You can email me at ${siteConfig.email}.`)
+      setNote('Something went wrong. Please email me at dominic@dominicjjones.com.')
     }
   }
 

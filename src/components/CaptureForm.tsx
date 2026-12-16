@@ -2,8 +2,6 @@
 
 import { useState } from 'react'
 
-import { siteConfig } from '@/lib/site-config'
-
 type Mode = 'devotional' | 'contact' | 'notify'
 
 export function CaptureForm({
@@ -62,7 +60,7 @@ export function CaptureForm({
       if (!response.ok) {
         setStatus('error')
         setNote(
-          `This preview cannot send email yet. Write to ${siteConfig.email} and it will reach me.`,
+          'Sorry, that didn’t go through. Please write to dominic@dominicjjones.com and it will reach me.',
         )
         return
       }
@@ -70,14 +68,14 @@ export function CaptureForm({
       form.reset()
     } catch {
       setStatus('error')
-      setNote(`Something went wrong. You can email me at ${siteConfig.email}.`)
+      setNote('Something went wrong. Please email me at dominic@dominicjjones.com.')
     }
   }
 
   if (status === 'done') {
     return (
       <p className={`font-serif max-w-xl text-lg leading-relaxed ${tone === 'dark' ? 'text-white' : ''}`} role="status">
-        You're in. If a note from me doesn't arrive, write to {siteConfig.email}.
+        You’re in. If you don’t see a note from me soon, check your spam folder or write to dominic@dominicjjones.com.
       </p>
     )
   }

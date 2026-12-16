@@ -82,12 +82,13 @@ export type Talk = {
 
 export const speakingCopy = {
   title: 'Invite Dominic to Speak',
-  roomsLine: 'Sunday services, conferences, retreats, ministry events, corporate welcome.',
+  roomsLine: 'Sunday services, Christian conferences, retreats and ministry events. Corporate and leadership audiences welcome.',
   who: {
     heading: 'What I bring to your stage',
     paragraphs: [
-      "I'm a retired Navy Captain, a former prosecutor and a former pastor. I speak with a lawyer's logic and a pastor's heart, and I tell the truth about the path: a yes will stretch you and it will cost you, and what God does through you will be worth it.",
+      'I’m a retired Navy Captain and a former pastor. I spent twenty-three years as a Navy lawyer: a prosecutor, a defense counsel, and for most of my career an advisor to senior officers and commanders, including the senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet. I speak with a lawyer’s logic and a pastor’s heart, and I tell the truth about the path: a yes will stretch you, it will cost you, and what God does through you will be worth it.',
       'I start with a story, open the Scripture and explain it in plain words, and send people home knowing what to do next.',
+      'It’s the same message in a sanctuary or a boardroom. I adjust the format for the room, never the message.',
     ],
   },
   talks: [
@@ -112,13 +113,13 @@ export const speakingCopy = {
     },
     {
       title: 'Greatness Defined',
-      description: 'Servants before specialists, and why every part matters.',
+      description: 'Servants before specialists, and why every part matters, in the church and in the workplace.',
       format: 'Keynote, sermon or workshop, fit to your room.',
       idealFor: '',
     },
     {
       title: 'Stewarding Your Yes',
-      description: 'Not every cause is your cause. Learning to say no so your yes stays strong.',
+      description: 'Not every cause is your cause. How a godly no keeps your yes strong.',
       format: 'Keynote, sermon or workshop, fit to your room.',
       idealFor: '',
     },
@@ -135,7 +136,7 @@ export const speakingCopy = {
       idealFor: '',
     },
     {
-      title: 'From Courtroom to Pulpit',
+      title: 'From Captain to Pastor',
       description:
         "A lawyer's logic and a pastor's heart: my story of saying yes to things I wasn't qualified to do.",
       format: 'Keynote, sermon or workshop, fit to your room.',
@@ -144,21 +145,24 @@ export const speakingCopy = {
   ] satisfies Talk[],
   rooms: [
     'Churches',
-    'Conferences',
-    'Seminars',
-    'Universities',
+    'Christian conferences',
+    'Retreats',
     'Young adults and youth',
+    'Universities',
+    'Seminars',
     'Military and veteran audiences',
+    'Corporate and leadership gatherings',
   ],
   steps: [
-    'Send the invite with the date, the room and who will be there.',
+    'Send your invitation with the date, the venue and who will be there.',
     'We have a short call.',
     'We confirm the details.',
   ],
   faq: [
     {
       question: 'Do you speak for groups outside churches?',
-      answer: "Yes. I'm open to conferences, seminars, campuses and military audiences.",
+      answer:
+        'Yes. I’m glad to speak at corporate and leadership events, seminars, campuses and military audiences. I bring the same message everywhere and shape the format to fit your room.',
       visible: true,
     },
   ],
@@ -173,9 +177,9 @@ export const speakingCopy = {
 
 export const coachingCopy = {
   title: 'Say yes. Then walk it.',
-  lede: 'The book teaches why to say yes. The programs teach how.',
+  lede: 'The book teaches why to say yes. Coaching teaches how.',
   status: 'Coming soon',
-  path: ['Start with the free devotional.', 'Read the book.', 'Programs are coming.'],
+  path: ['Start with the free devotional.', 'Read the book.', 'Coaching is coming.'],
   oneOnOne: {
     heading: 'Something more personal is on the way.',
     body: "I'm excited to sit with people one on one and help them move forward in their yes. I'm still shaping what that looks like. If you'd like to hear first, tell me where you are.",
@@ -190,14 +194,14 @@ export const aboutCopy = {
       heading: "I grew up in church. I didn't really give Him my life until later.",
       paragraphs: [
         "I was a pastor's kid. I grew up in church. But I didn't truly give my life to Jesus until years into my Navy career.",
-        'I served twenty-three years as a Navy judge advocate, which is a lawyer in uniform. I tried more than ninety cases as a prosecutor, advised senior officers, deployed twice to Iraq and once at sea, and retired in 2020 as a Captain.',
+        'I served twenty-three years as a Navy judge advocate, which is a lawyer in uniform. In my first three years I tried more than ninety cases as a prosecutor. Around my seventh year I spent about a year as defense counsel and handled fifteen to twenty cases. Most of my career I served as an advisor and legal counsel to senior officers and commanders, including as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet, and as legal advisor to Commander, Naval Special Warfare Group One. I deployed twice to Iraq and once at sea, and I retired in 2020 as a Captain.',
         'A few years after I said yes to Jesus, I prayed a simple prayer in a half-full church parking lot: "God, I\'ll do whatever You want if it brings You glory." It set me on a path I never saw coming.',
       ],
     },
     {
-      heading: 'From the courtroom to the pulpit',
+      heading: 'An assignment I didn’t expect',
       paragraphs: [
-        "Shortly after I retired, I moved to Oahu to join the pastoral staff of Inspire Church. My first two assignments came at the same time. I was to relaunch the young adults ministry, a role I felt completely unqualified for, and to direct the church's year-long internship program.",
+        'After I retired in 2020, I moved to Oahu to join the pastoral staff of Inspire Church. My first two assignments came at the same time. I was to relaunch the young adults ministry, a role I felt completely unqualified for, and to direct the church’s year-long internship program.',
         'I said yes anyway.',
         "In 2024 I stepped down from the staff to follow God into a new season. I call it my open hand season: you release what is in your hand so God can put something new in it.",
       ],
@@ -213,18 +217,18 @@ export const aboutCopy = {
     },
   ],
   timeline: [
-    { label: 'The Navy years', line: 'Twenty-three years as a Navy judge advocate. Two deployments to Iraq and one at sea.', visible: true },
+    { label: 'The Navy years', line: 'Twenty-three years as a Navy judge advocate: prosecutor, defense counsel, and advisor to senior officers and commanders. Two deployments to Iraq and one at sea.', visible: true },
     { label: '2020', line: 'Retired as a Captain. Moved to Oahu.', visible: true },
     { label: '2020 to 2024', line: 'On the pastoral staff of Inspire Church: young adults ministry and the internship program.', visible: true },
     { label: 'October 30, 2024', line: 'Stepped down to follow God into what came next.', visible: true },
     { label: 'January 16, 2025', line: 'A prayer, a title and five pages of notes.', visible: true },
     { label: 'August 29, 2025', line: 'Finished the first full draft of The Heart That Says Yes.', visible: true },
-    { label: '2026', line: 'Recording the audiobook, building the coaching programs and a podcast.', visible: true },
+    { label: '2026', line: 'Recording the audiobook and building coaching.', visible: true },
     { label: 'Next', line: 'The book release.', visible: false },
   ],
   credentials: { visible: false },
   belief: { visible: false },
-  now: "I live on Oahu, Hawaii. These days I'm writing, speaking, narrating my own audiobook, and building coaching programs to help people say yes and walk it out.",
+  now: 'I live on Oahu, Hawaii. These days I’m writing, speaking, narrating my own audiobook, and building coaching to help people say yes and walk it out.',
 }
 
 export const devotionalCopy = {
@@ -237,5 +241,5 @@ export const devotionalCopy = {
   ],
   who: "You've sensed God has more for you and you're not sure what to do with that. You've been meaning to say yes to something. Or you're curious whether God is still asking at all.",
   sample: { visible: false },
-  next: "When the thirty days are ready, you'll know a little more about your yes. If you want to go further, there's the book and the programs.",
+  next: 'When you finish, you’ll know a little more about your yes. If you want to go further, there’s the book and coaching.',
 }

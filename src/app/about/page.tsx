@@ -5,6 +5,68 @@ import { aboutCopy } from '@/lib/copy'
 import { pageMetadata } from '@/lib/schema'
 import { textLinkClass } from '@/lib/ui'
 
+const underlineClass = 'underline decoration-[#F26B1D] decoration-2 underline-offset-[0.22em]'
+
+const MARKS = [
+  'senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet',
+  'legal advisor to Commander, Naval Special Warfare Group One',
+  'open hand season',
+]
+
+function withMarks(text: string) {
+  const nodes: React.ReactNode[] = []
+  let rest = text
+  let key = 0
+  while (rest.length) {
+    let at = -1
+    let phrase = ''
+    for (const candidate of MARKS) {
+      const found = rest.indexOf(candidate)
+      if (found !== -1 && (at === -1 || found < at)) {
+        at = found
+        phrase = candidate
+      }
+    }
+    if (at === -1) {
+      nodes.push(rest)
+      break
+    }
+    if (at > 0) nodes.push(rest.slice(0, at))
+    nodes.push(
+      <span key={key} className={underlineClass}>
+        {phrase}
+      </span>,
+    )
+    key += 1
+    rest = rest.slice(at + phrase.length)
+  }
+  return nodes
+}
+
+function TimelineLine({ line }: { line: string }) {
+  const phrase = 'The Heart That Says Yes'
+  const at = line.indexOf(phrase)
+  if (at === -1) return line
+  return (
+    <>
+      {line.slice(0, at)}
+      <Link href="/book" className={`text-inherit ${underlineClass}`}>
+        {phrase}
+      </Link>
+      {line.slice(at + phrase.length)}
+    </>
+  )
+}
+
+const approvedImages = [
+  { id: '1', file: '' },
+  { id: '2', file: '' },
+  { id: '3', file: '' },
+  { id: '4', file: '' },
+  { id: '5', file: '' },
+  { id: '6', file: '' },
+]
+
 export const metadata: Metadata = pageMetadata({
   title: 'About',
   description:
@@ -99,11 +161,51 @@ export default function AboutPage() {
               <h2 className="font-display text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)} className="font-serif mt-4 text-[1.0625rem] leading-[1.65] sm:text-[1.1875rem]">
-                  {paragraph}
+                  {withMarks(paragraph)}
                 </p>
               ))}
             </div>
           ))}
+        </div>
+      </section>
+
+      <section aria-label="Portrait to be chosen" className="relative overflow-hidden bg-black text-white">
+        <img
+          src="/media/about/signature-white.svg"
+          alt=""
+          aria-hidden="true"
+          width={3680}
+          height={1270}
+          decoding="async"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-auto w-[min(56rem,150%)] max-w-none -translate-x-1/2 -translate-y-[46%] select-none"
+        />
+        <div className="relative z-10 mx-auto flex max-w-7xl justify-center gutter-x py-16 sm:py-24">
+          <div className="flex aspect-[5/7] w-[min(100%,16rem)] items-center justify-center rounded-xl border border-dashed border-white/50 bg-neutral-950 px-5 text-center text-sm leading-6 font-semibold sm:w-72">
+            Photo to be chosen by Dominic
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Full-width photo" className="bg-black">
+        <style>{`
+          @media (prefers-reduced-motion: no-preference) {
+            @supports (animation-timeline: view()) {
+              .about-photo-reveal {
+                animation: about-photo-reveal linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 75%;
+              }
+            }
+          }
+          @keyframes about-photo-reveal {
+            from { clip-path: inset(20% 0 20% 0); }
+            to { clip-path: inset(0); }
+          }
+        `}</style>
+        <div className="about-photo-reveal flex h-[34vh] min-h-44 items-center justify-center overflow-hidden bg-neutral-900 px-6 text-center text-white md:h-[46vh] lg:h-[62vh]">
+          <p className="max-w-md text-sm leading-6 font-semibold sm:text-base">
+            Full-width photo: to be chosen by Dominic
+          </p>
         </div>
       </section>
 
@@ -114,10 +216,43 @@ export default function AboutPage() {
             {timeline.map((item) => (
               <li key={item.label}>
                 <p className="text-sm font-semibold tracking-wide uppercase">{item.label}</p>
-                <p className="font-serif mt-1 text-[1.0625rem] leading-relaxed">{item.line}</p>
+                <p className="font-serif mt-1 text-[1.0625rem] leading-relaxed">
+                  <TimelineLine line={item.line} />
+                </p>
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="approved-images" className="bg-white py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl gutter-x">
+          <h2 className="font-display text-3xl font-semibold">Approved images</h2>
+          <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
+            {approvedImages.map((tile) => (
+              <li key={tile.id} className="min-w-0">
+                <div className="flex aspect-[4/5] items-center justify-center rounded-xl bg-[var(--color-band-2)] px-3 text-center text-sm leading-6 font-semibold">
+                  Photo to be chosen
+                </div>
+                {tile.file ? (
+                  <a
+                    href={tile.file}
+                    download
+                    className="mt-2 inline-flex min-h-12 w-full items-center justify-center text-sm font-semibold underline decoration-[#F26B1D] underline-offset-4"
+                  >
+                    Download
+                  </a>
+                ) : (
+                  <a
+                    aria-disabled="true"
+                    className="mt-2 inline-flex min-h-12 w-full items-center justify-center text-sm font-semibold underline decoration-[#F26B1D] underline-offset-4"
+                  >
+                    Download
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

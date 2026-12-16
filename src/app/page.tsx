@@ -75,9 +75,9 @@ export default function HomePage() {
       </section>
 
       <section aria-label="Short facts" className="bg-white py-12 sm:py-16">
-        <ul className={`${wide} grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5`}>
+        <ul className={`${wide} grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3`}>
           {facts.map((fact) => (
-            <li key={fact} className="border-t-2 border-black pt-3 text-sm leading-6 font-semibold">
+            <li key={fact} className="min-w-0 border-t-2 border-black pt-3 text-sm leading-6 font-semibold">
               {fact}
             </li>
           ))}
@@ -144,13 +144,13 @@ export default function HomePage() {
             alt="Dominic J. Jones, retired Navy Captain, author and speaker, smiling while seated at a table"
             className="aspect-[16/9] w-full rounded-xl object-cover"
           />
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-semibold tracking-[0.16em] uppercase text-neutral-600"><span className="inline-block">Service to country.</span> <span className="inline-block">Service to the Kingdom.</span></p>
             <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
               A lawyer's logic. A pastor's heart.
             </h2>
-            <p className="font-serif mt-5 text-[1.0625rem] leading-[1.65]">
-              I served twenty-three years as a Navy judge advocate. I tried more than ninety cases as a prosecutor in my first three years and later served as defense counsel, but most of my career I advised senior officers and commanders. I deployed twice to Iraq and retired as a Captain in 2020. Then I joined the pastoral staff of Inspire Church on Oahu and was handed a young adults ministry I felt completely unqualified to lead. I said yes anyway.
+            <p className="font-serif mt-5 min-w-0 text-[1.0625rem] leading-[1.65]">
+              I served twenty-three years as a Navy judge advocate, a lawyer in uniform. I tried more than ninety cases as a prosecutor in my first three years and later spent about a year as defense counsel. Most of my career I advised senior officers and commanders, including as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet. I deployed twice to Iraq and retired as a Captain in 2020. After I retired, I moved to Oahu and joined the pastoral staff of Inspire Church, where I was handed a young adults ministry I felt completely unqualified to lead. I said yes anyway.
             </p>
             <Link href="/about" className={textLinkClass}>
               Read my story
@@ -163,7 +163,7 @@ export default function HomePage() {
         <div className={`${wide} max-w-3xl`}>
           <p className="text-xs font-semibold tracking-[0.16em] uppercase text-neutral-600">Coaching</p>
           <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-            The book teaches why to say yes. The programs teach how.
+            The book teaches why to say yes. Coaching teaches how.
           </h2>
           <p className="mt-4 inline-flex rounded-md bg-[var(--color-band-2)] px-2 py-1 text-xs font-semibold tracking-wide uppercase">
             Coming soon
@@ -183,7 +183,7 @@ export default function HomePage() {
               I'd love to speak at your church or event.
             </h2>
             <p className="font-serif mt-5 text-[1.0625rem] leading-[1.65] text-white/85">
-              I speak the way I write: plain words, a story first, then Scripture, then what it means for you. Bring me in for a Sunday, a conference or a campus.
+              I speak the way I write: a story first, then Scripture in plain words, then what it means for you. I’d love to join you for a Sunday service, a Christian conference or a retreat, and I’m glad to speak at corporate and campus events too.
             </p>
             <Link href="/speaking" className={`${primaryButtonClass} mt-8`}>
               Invite Dominic to speak

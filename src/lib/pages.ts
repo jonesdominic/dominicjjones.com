@@ -94,8 +94,8 @@ export const mediaPage = {
   oneLiner:
     'Dominic J. Jones is a retired U.S. Navy Captain, a former pastor and the author of The Heart That Says Yes, and he helps people say yes to God.',
   shortBio:
-    'Dominic J. Jones is a retired U.S. Navy Captain, a former pastor, and a man who keeps saying yes to things he never felt qualified to do, and watching God show up anyway. After twenty-three years as a Navy judge advocate, including two deployments to Iraq, he traded the practice of law for ministry and served on the pastoral staff of Inspire Church on Oahu, Hawaii.',
-  withheld: 'Headshots, cover files, a one-sheet and a long bio are not on the site yet.',
+    'Dominic J. Jones is a retired U.S. Navy Captain, a former pastor and the author of The Heart That Says Yes. He keeps saying yes to things he never felt qualified to do, and watching God show up anyway. In twenty-three years as a Navy judge advocate, he tried more than ninety cases as a prosecutor, served as defense counsel, and advised senior officers and commanders, including as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet, and as legal advisor to Commander, Naval Special Warfare Group One. He deployed twice to Iraq and retired in 2020. He then moved to Oahu, Hawaii, and served on the pastoral staff of Inspire Church, where he led the young adults ministry and directed the internship program until 2024.',
+  withheld: 'Headshots, cover files and a one-sheet are on the way. If you need something now, write to dominic@dominicjjones.com.',
 }
 
 export const devotionalPage = {
@@ -107,10 +107,10 @@ export const devotionalPage = {
 export const resourcesPage = {
   title: 'Free tools for saying yes.',
   lede: 'Start anywhere. Each one takes a few minutes.',
-  note: 'Worksheets, the quiz and the free video stay hidden until they exist. The devotional list is the one door that is open.',
+  note: 'More tools are on the way. The devotional list is open now.',
 }
 
 export const contactPage = {
   title: "Let's talk.",
-  lede: 'Invite me to speak, ask about coaching, request an interview or just say hello.',
+  lede: 'Invite me to speak at your church or conference, ask about coaching, request an interview or just say hello.',
 }
