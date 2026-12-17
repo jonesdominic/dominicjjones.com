@@ -58,7 +58,6 @@ export default function BookPage() {
               {paragraph}
             </p>
           ))}
-          <p className="font-serif mt-8 text-xl leading-snug">{bookCopy.pullout}</p>
         </div>
       </section>
 

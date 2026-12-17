@@ -7,11 +7,10 @@ export const bookCopy = {
   status: 'Coming soon',
   hook: "The question isn't whether God can use you. It's whether you'll say yes.",
   paragraphs: [
-    'A half-full parking lot. A simple prayer: "God, I\'ll do whatever You want if it brings You glory." All Dominic J. Jones brought to the table was a willing heart, and it took this Navy judge advocate down a path he never planned and into a life fuller than he ever imagined.',
+    'A half-full parking lot. A simple prayer: "God, I\'ll do whatever You want if it brings You glory." All Dominic brought to the table was a willing heart, and it took this Navy lawyer down a path he never planned and into a life fuller than he ever imagined.',
     "God has a grand plan for the world, and He's inviting you to be part of it. He isn't looking for perfect people, just the willing, those with a heart that says yes. We were made for more, and every yes we give Him can change our lives and the lives of the people around us.",
     "Dominic tells you the truth about the path. A yes will stretch you and it will cost you, but what God does through you will be worth it. Whether you're just beginning to explore faith or have walked with Jesus for years, this book will help you discover what God is asking of you and give you the courage to answer. God is still asking. Will you give Him your yes?",
   ],
-  pullout: 'A yes will stretch you and it will cost you, but what God does through you will be worth it.',
   holdBack: [
     "We don't know He has more for us.",
     'We doubt He has more for us.',
