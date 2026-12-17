@@ -53,7 +53,6 @@ export const bookCopy = {
   quotes: [
     {
       text: 'Neither our résumé nor our rap sheet is the deciding factor; our willingness is.',
-      from: 'Chapter One',
     },
     {
       text: "You don't have to be the hero of the story for your yes to change it.",

@@ -119,9 +119,6 @@ export default function BookPage() {
             {bookCopy.quotes.map((quote) => (
               <blockquote key={quote.text}>
                 <p className="font-serif text-2xl leading-snug text-balance sm:text-3xl">{quote.text}</p>
-                {'from' in quote && quote.from ? (
-                  <footer className="mt-3 text-sm text-white/70">{quote.from}</footer>
-                ) : null}
               </blockquote>
             ))}
           </div>
