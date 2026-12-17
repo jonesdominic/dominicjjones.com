@@ -12,11 +12,14 @@ export const bookCopy = {
     "Dominic doesn't sugarcoat what it means to say yes to God. He's excited about what your yes can do in your life and in the lives of those around you. He's also realistic about the hard days that can come with it. A yes will stretch you and it will cost you, but what God does through you will be worth it.",
     "Whether you're just beginning to explore faith or have walked with Jesus for years, this book will help you discover what God is asking of you and give you the courage to answer. God is still asking. Will you give Him your yes?",
   ],
+  holdBackHeading: 'What keeps us stuck',
   holdBack: [
-    "We don't know He has more for us.",
-    'We doubt He has more for us.',
-    "We're afraid of what it may cost us.",
+    { label: 'Ignorance', line: "We don't know He has more for us." },
+    { label: 'Doubt', line: 'We doubt He has more for us.' },
+    { label: 'Fear', line: "We're afraid of what it may cost us." },
   ],
+  holdBackClose:
+    'Which one sounds like you? Whichever it is, these three rob us of the life we were created for. This book takes on all three.',
   movements: [
     {
       title: 'The invitation',

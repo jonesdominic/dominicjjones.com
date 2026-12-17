@@ -73,14 +73,17 @@ export default function BookPage() {
 
       <section className="bg-[var(--color-band-2)] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl gutter-x">
-          <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Which one sounds like you?</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{bookCopy.holdBackHeading}</h2>
           <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {bookCopy.holdBack.map((line) => (
-              <li key={line} className="rounded-xl bg-white p-6 text-lg font-semibold leading-snug">
-                {line}
+            {bookCopy.holdBack.map((item) => (
+              <li key={item.label} className="rounded-xl bg-white p-6 text-lg leading-snug">
+                <span className="font-semibold">{item.label}.</span> {item.line}
               </li>
             ))}
           </ul>
+          <p className="font-serif mt-8 max-w-3xl text-[1.0625rem] leading-[1.65] sm:text-[1.1875rem]">
+            {bookCopy.holdBackClose}
+          </p>
         </div>
       </section>
 
