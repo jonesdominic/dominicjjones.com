@@ -41,7 +41,7 @@ export default function BookPage() {
                 mode="notify"
                 source="book"
                 tag="book-waitlist"
-                button="YES, tell me when it's here"
+                button="YES, tell me when the book is here"
                 tone="dark"
                 finePrint="You'll hear first. Unsubscribe any time."
               />
@@ -63,7 +63,7 @@ export default function BookPage() {
               mode="notify"
               source="book-bottom"
               tag="book-waitlist"
-              button="YES, tell me when it's here"
+              button="YES, tell me when the book is here"
               tone="light"
               finePrint="You'll hear first. Unsubscribe any time."
             />
@@ -91,13 +91,23 @@ export default function BookPage() {
         <div className="mx-auto max-w-7xl gutter-x">
           <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">The journey of a heart that says yes</h2>
           <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {bookCopy.movements.map((item, index) => (
-              <li key={item.title} className="rounded-xl bg-[var(--color-band-2)] p-5">
-                <p className="text-sm font-semibold">{index + 1}</p>
-                <h3 className="font-display mt-2 text-xl font-semibold">{item.title}</h3>
-                <p className="font-serif mt-2 text-[1.0625rem] leading-relaxed">{item.line}</p>
-              </li>
-            ))}
+            {bookCopy.movements.map((item, index) => {
+              const closing = index === bookCopy.movements.length - 1
+              return (
+                <li
+                  key={item.title}
+                  className={
+                    closing
+                      ? 'rounded-xl bg-black p-5 text-white sm:col-span-2 lg:col-span-3'
+                      : 'rounded-xl bg-[var(--color-band-2)] p-5'
+                  }
+                >
+                  <p className={closing ? 'text-sm font-semibold text-[#F26B1D]' : 'text-sm font-semibold'}>{index + 1}</p>
+                  <h3 className="font-display mt-2 text-xl font-semibold">{item.title}</h3>
+                  <p className="font-serif mt-2 text-[1.0625rem] leading-relaxed">{item.line}</p>
+                </li>
+              )
+            })}
           </ul>
         </div>
       </section>
@@ -131,7 +141,7 @@ export default function BookPage() {
           <p className="font-serif mt-4 text-xl">Will you give Him your yes?</p>
           <div className="mt-8 flex flex-col items-start gap-2">
             <a href="#book-list" className={primaryButtonClass}>
-              YES, tell me when it's here
+              YES, tell me when the book is here
             </a>
             <Link href="/coaching" className="inline-flex min-h-12 items-center font-semibold text-white underline underline-offset-4">
               Explore coaching

@@ -23,27 +23,31 @@ export const bookCopy = {
   movements: [
     {
       title: 'The invitation',
-      line: 'What God is really asking for, and why He picks ordinary, unlikely people on purpose.',
+      line: 'What God is asking for, why our yes matters, and why He picks ordinary, unlikely people on purpose.',
     },
     {
       title: 'What gets in the way',
-      line: 'The fears that keep good people stuck, and the one fear that sets us free.',
+      line: 'The fears that hold us captive, and the one fear that sets us free.',
     },
     {
       title: 'The heart behind it',
-      line: 'Why we serve, and what greatness looks like to Jesus.',
+      line: 'Why we say yes, and how Jesus defines greatness.',
     },
     {
       title: 'The practical walk',
-      line: "Using your platform for God's purpose, stewarding your yes, and managing expectations.",
+      line: "Using our platform for God's purpose, stewarding our yes, and managing our expectations of God.",
     },
     {
       title: 'Letting go of control',
-      line: "Why we can't bargain with God, and how to say yes even when it doesn't make sense.",
+      line: "Why we can stop bargaining with God, how to say yes when it doesn't add up, and how humility positions us for His power.",
     },
     {
-      title: 'The cost, and the Ultimate Yes',
-      line: "The cost of the yeses we give, the silent cost of the ones we don't, and the most important yes of all.",
+      title: 'Counting the cost',
+      line: "The cost of the yeses we give to God, and the silent cost of the ones we don't.",
+    },
+    {
+      title: 'The Ultimate Yes',
+      line: 'How our yes can change the lives of others, and the yes underneath every other yes.',
     },
   ],
   quotes: [
