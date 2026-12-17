@@ -58,6 +58,16 @@ export default function BookPage() {
               {paragraph}
             </p>
           ))}
+          <div className="mt-8">
+            <CaptureForm
+              mode="notify"
+              source="book-bottom"
+              tag="book-waitlist"
+              button="YES, tell me when it's here"
+              tone="light"
+              finePrint="You'll hear first. Unsubscribe any time."
+            />
+          </div>
         </div>
       </section>
 
