@@ -202,10 +202,31 @@ export default function AboutPage() {
             to { clip-path: inset(0); }
           }
         `}</style>
-        <div className="about-photo-reveal flex h-[34vh] min-h-44 items-center justify-center overflow-hidden bg-neutral-900 px-6 text-center text-white md:h-[46vh] lg:h-[62vh]">
-          <p className="max-w-md text-sm leading-6 font-semibold sm:text-base">
-            Full-width photo: to be chosen by Dominic
-          </p>
+        {/*
+          Full-width band photo: Dominic J Jones 2026-10-26 Orange Polo Brick Wall 01.
+          The source is a 2:3 portrait, so the band is tall: 4:5 on phones, 5:4 from
+          tablet up. That crops from just above his head down through his crossed
+          arms, and never cuts the top of his head.
+        */}
+        <div className="about-photo-reveal relative aspect-[4/5] w-full overflow-hidden bg-neutral-900 md:aspect-[5/4]">
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/media/about/about-fullwidth-brick-1200.webp 1200w, /media/about/about-fullwidth-brick-2000.webp 2000w"
+              sizes="100vw"
+            />
+            <img
+              src="/media/about/about-fullwidth-brick-2000.jpg"
+              srcSet="/media/about/about-fullwidth-brick-1200.jpg 1200w, /media/about/about-fullwidth-brick-2000.jpg 2000w"
+              sizes="100vw"
+              alt="Dominic J. Jones smiling with arms crossed against a brick wall"
+              width={2000}
+              height={3000}
+              decoding="async"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_0%] md:object-[50%_30%]"
+            />
+          </picture>
         </div>
       </section>
 
