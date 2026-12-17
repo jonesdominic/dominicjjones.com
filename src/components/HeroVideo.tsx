@@ -48,10 +48,10 @@ export function HeroVideo() {
           aria-hidden="true"
           poster={POSTER}
         >
-          <source src="/media/hero/hero-loop-mobile-720x1280.webm" type="video/webm" media="(max-width: 767px)" />
-          <source src="/media/hero/hero-loop-mobile-720x1280.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/media/hero/hero-loop-1080.webm" type="video/webm" />
-          <source src="/media/hero/hero-loop-1080.mp4" type="video/mp4" />
+          <source src="/media/hero/hero-loop-mobile-720x1280.webm?v=2" type="video/webm" media="(max-width: 767px)" />
+          <source src="/media/hero/hero-loop-mobile-720x1280.mp4?v=2" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/media/hero/hero-loop-1080.webm?v=2" type="video/webm" />
+          <source src="/media/hero/hero-loop-1080.mp4?v=2" type="video/mp4" />
         </video>
       )}
     </div>
