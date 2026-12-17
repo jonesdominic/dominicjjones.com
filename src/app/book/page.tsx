@@ -89,7 +89,7 @@ export default function BookPage() {
 
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl gutter-x">
-          <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">One yes, from the first stirring to the cost</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">The journey of a heart that says yes</h2>
           <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {bookCopy.movements.map((item, index) => (
               <li key={item.title} className="rounded-xl bg-[var(--color-band-2)] p-5">
