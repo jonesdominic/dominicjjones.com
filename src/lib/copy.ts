@@ -7,9 +7,9 @@ export const bookCopy = {
   status: 'Coming soon',
   hook: "The question isn't whether God can use you. It's whether you'll say yes.",
   paragraphs: [
-    'A half-full parking lot. A simple prayer: "God, I\'ll do whatever You want if it brings You glory." All Dominic brought to the table was a willing heart, and it took this Navy lawyer down a path he never planned and into a life fuller than he ever imagined.',
-    "God has a grand plan for the world, and He's inviting you to be part of it. He isn't looking for perfect people, just the willing, those with a heart that says yes. We were made for more, and every yes we give Him can change our lives and the lives of the people around us.",
-    "Dominic doesn't sugarcoat what it means to say yes to God. He's clear about the impact it can have and the hard days that can come with it. A yes will stretch you and it will cost you, but what God does through you will be worth it.",
+    'A half-full church parking lot. A simple prayer: "God, I\'ll do whatever You want if it brings You glory. I\'ll take out the trash. I\'ll clean the toilets." Dominic felt God answer: "You\'ll get to do all those things. But I have something else for you." All he brought to the table was a willing heart. Ten years later, this Navy lawyer was a pastor at that very church.',
+    "Maybe you've believed a subtle, quiet lie: God does big things, but only through special people. But flip through the pages of Scripture, and you'll find fishermen, farmers, shepherds, and tax collectors. Ordinary people God used to turn the world upside down. He isn't looking for perfect people. Just the willing. Those with a heart that says yes.",
+    "Dominic doesn't sugarcoat what it means to say yes to God. He's excited about what your yes can do in your life and in the lives of those around you. He's also realistic about the hard days that can come with it. A yes will stretch you and it will cost you, but what God does through you will be worth it.",
     "Whether you're just beginning to explore faith or have walked with Jesus for years, this book will help you discover what God is asking of you and give you the courage to answer. God is still asking. Will you give Him your yes?",
   ],
   holdBack: [
