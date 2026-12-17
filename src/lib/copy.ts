@@ -56,16 +56,13 @@ export const bookCopy = {
       from: 'Chapter One',
     },
     {
-      text: 'We are not His instruments of necessity but His instruments of choice.',
-      from: 'Chapter Three',
+      text: "You don't have to be the hero of the story for your yes to change it.",
     },
     {
-      text: "The bell is ringing. Recess is over. It's time to step into what God has called you to do.",
-      from: 'Introduction',
+      text: 'Why we do it is just as important to God as what we do.',
     },
     {
-      text: 'Make it plain, then run. Do not spend the rest of your life studying the map.',
-      from: 'Conclusion',
+      text: 'That is where most yeses actually die. Not at the altar but in the calendar.',
     },
   ],
   omitted: {

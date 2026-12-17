@@ -113,13 +113,18 @@ export default function BookPage() {
       </section>
 
       <section className="bg-black py-16 text-white sm:py-24">
-        <div className="mx-auto max-w-4xl gutter-x space-y-8">
-          {bookCopy.quotes.map((quote) => (
-            <blockquote key={quote.from}>
-              <p className="font-serif text-2xl leading-snug text-balance sm:text-3xl">{quote.text}</p>
-              <footer className="mt-3 text-sm text-white/70">{quote.from}</footer>
-            </blockquote>
-          ))}
+        <div className="mx-auto max-w-4xl gutter-x">
+          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/70">From the book</p>
+          <div className="mt-8 space-y-8">
+            {bookCopy.quotes.map((quote) => (
+              <blockquote key={quote.text}>
+                <p className="font-serif text-2xl leading-snug text-balance sm:text-3xl">{quote.text}</p>
+                {'from' in quote && quote.from ? (
+                  <footer className="mt-3 text-sm text-white/70">{quote.from}</footer>
+                ) : null}
+              </blockquote>
+            ))}
+          </div>
         </div>
       </section>
 
