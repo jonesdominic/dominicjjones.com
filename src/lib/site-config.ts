@@ -60,8 +60,8 @@ export const siteConfig = {
    * her Person entity points at, because an answer engine drawing a knowledge
    * panel wants her face, and `ogImage` is a composed card with type on it.
    *
-   * The 6000x4000 original it was resized from sits next to it as
-   * michele-headshot-og-source.jpg, and is also what the OG card is built from.
+   * Resized from a 6000x4000 original of this same photograph, which is
+   * also the source of the OG card.
    */
   headshot: '/images/press-kit/michele-okimura-headshot.jpg',
   city: 'Oahu',

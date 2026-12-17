@@ -1,0 +1,8 @@
+# Non-site material. Leading slashes anchor these to the repo root so
+# src/content (blog posts and case studies) still uploads for the Next.js build.
+/assets-raw/
+/design-references/
+/site/
+/research/
+/docs/
+/content/
