@@ -1,10 +1,12 @@
 import type { MetadataRoute } from 'next'
 import { schemaConfig } from '@/lib/schema-config'
+import { getAllStorySlugs } from '@/lib/stories'
 
 const TOP_LEVEL = [
   '/book',
   '/speaking',
   '/coaching',
+  '/stories',
   '/about',
   '/media',
   '/devotional',
@@ -21,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    ...getAllStorySlugs().map((slug) => ({
+      url: `${schemaConfig.url}/stories/${slug}`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
   ]
 }

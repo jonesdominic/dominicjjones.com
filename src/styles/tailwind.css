@@ -2195,3 +2195,50 @@ html.lenis body {
   padding: 0.1em 0.3em;
   border-radius: 0.25rem;
 }
+
+/* Stories: editorial reading layout for /stories/[slug]. */
+.story-small-caps {
+  font-variant-caps: small-caps;
+  font-feature-settings: 'smcp' 1;
+  letter-spacing: 0.04em;
+}
+.story-epigraph {
+  margin: 0 0 2rem;
+  padding: 0 0 0 1.15rem;
+  border-left: 3px solid var(--color-cta);
+}
+.story-epigraph p {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.55;
+  font-style: italic;
+  color: var(--color-ink);
+}
+.story-heading {
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+.story-paragraph {
+  margin-top: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+@media (min-width: 40rem) {
+  .story-epigraph p {
+    font-size: 1.375rem;
+  }
+  .story-heading {
+    font-size: 2rem;
+  }
+  .story-paragraph {
+    font-size: 1.1875rem;
+  }
+}
