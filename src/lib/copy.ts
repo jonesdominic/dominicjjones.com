@@ -97,7 +97,7 @@ export const speakingCopy = {
     paragraphs: [
       'I’m a retired Navy Captain and a former pastor. I spent twenty-three years as a Navy lawyer: a prosecutor, a defense counsel, and for most of my career an advisor to senior officers and commanders, including as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet.',
       'After I retired, I spent four years on the pastoral staff of a church on Oahu, Hawaii. I speak with a lawyer’s logic and a pastor’s heart. I love talking about what God can do through a yes, and I don’t skip the other part: what it takes to walk that yes out. A yes will stretch you and it will cost you, but what God does through you will be worth it.',
-      'I start with a story, open the Scripture and explain it in plain words, and send people home knowing what to do next.',
+      'Scripture is the foundation, a story helps it land, and plain words make it clear, so people go home knowing what to do next.',
       'It’s the same message in a sanctuary or a boardroom. I adjust the format for the room, never the message.',
     ],
   },
