@@ -22,9 +22,11 @@ export const speakingPage = {
   note: 'Talk titles below are working titles, not a signed list. Fees, travel and past stages are not published yet.',
   talks: [
     'The Heart That Says Yes',
+    'Why Your Yes Matters',
     'Qualifications Are the Wrong Question',
     'Fear Factor',
     'Greatness Defined',
+    'Why We Say Yes',
     'Stewarding Your Yes',
     'Negotiating with God',
     'The Cost of Yes and the Cost of No',
