@@ -109,6 +109,13 @@ export const speakingCopy = {
       idealFor: '',
     },
     {
+      title: 'Why Your Yes Matters',
+      description:
+        'Your yes reaches further than you think, and the influence God has given you is meant to point others to Him.',
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+    {
       title: 'Qualifications Are the Wrong Question',
       description: 'The names that disqualify us, and what God calls us instead.',
       format: 'Keynote, sermon or workshop, fit to your room.',
@@ -123,6 +130,12 @@ export const speakingCopy = {
     {
       title: 'Greatness Defined',
       description: 'Servants before specialists, and why every part matters, in the church and in the workplace.',
+      format: 'Keynote, sermon or workshop, fit to your room.',
+      idealFor: '',
+    },
+    {
+      title: 'Why We Say Yes',
+      description: "The heart behind the task matters more than the task: who we're doing it for, and why.",
       format: 'Keynote, sermon or workshop, fit to your room.',
       idealFor: '',
     },
