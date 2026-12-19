@@ -279,23 +279,9 @@ export const authoredWorks: AuthoredWork[] = [
 ]
 
 /**
- * Header nav, locked order. FIVE links, plus the Contact button the header
- * renders itself (a popup trigger, not a route).
- *
- * The cap matters. The old eight-item nav could not fit beside the wordmark
- * and the CTA until 1024px, so every laptop half-screen visitor saw a bare
- * hamburger and reported "there are no menu items". Five labels fit from
- * 768px only because the nav runs at 13px with px-2 between 768 and 1024; see
- * the width budget in DESIGN-RULES.md. Do not add a sixth, and do not
- * lengthen a label, without re-measuring.
- *
- * Label and route now match on every item: /coach and /speaker replaced the old
- * /coaching and /speak routes on 2026-08-23, with permanent redirects from both
- * old paths in next.config.ts.
- *
- * Order is Speaker, Author, Coach. The OG card in scripts/og-card.html and the
- * sitewide meta title in layout.tsx follow the same order, so the nav, the
- * social card and the link-preview title all read alike.
+ * Header nav, locked order. Book, Speaking, Coaching, Stories, About, plus
+ * the YES CTA. Spacing is kept tight enough that a future Podcast link can
+ * sit beside Stories without wrapping on standard desktop widths.
  *
  * Everything else lives in the footer. See `footerColumns` below.
  */
@@ -303,6 +289,7 @@ export const navItems = [
   { href: '/book', label: 'Book' },
   { href: '/speaking', label: 'Speaking' },
   { href: '/coaching', label: 'Coaching' },
+  { href: '/stories', label: 'Stories' },
   { href: '/about', label: 'About' },
 ] as const
 
@@ -320,6 +307,7 @@ export const footerColumns = [
       { href: '/book', label: 'Book' },
       { href: '/speaking', label: 'Speaking' },
       { href: '/coaching', label: 'Coaching' },
+      { href: '/stories', label: 'Stories' },
       { href: '/about', label: 'About' },
     ],
   },

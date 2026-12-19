@@ -199,15 +199,12 @@ export function SiteHeader() {
             {floating ? <Logo invert priority /> : <Logo />}
           </Link>
 
-          {/* Five labels plus the wordmark and the CTA are a tight fit in the
-              672px Container gives us at 768px, so between md and lg the nav
-              runs at 13px with px-2 and a half-step gap. That lands the row at
-              roughly 630px and leaves the rest as breathing room. It relaxes
-              to 14px / px-4 at lg. Re-measure before adding a sixth item or a
-              longer label; the budget is written out in DESIGN-RULES.md. */}
+          {/* Book, Speaking, Coaching, Stories, About, plus the wordmark and
+              the YES CTA. Padding stays compact so a future Podcast link can
+              sit beside Stories without wrapping on standard desktop widths. */}
           <nav
             aria-label="Primary"
-            className="ml-auto hidden items-center gap-0.5 md:flex lg:gap-1"
+            className="ml-auto hidden items-center gap-0 md:flex lg:gap-0.5"
           >
             {navItems.map((item) => {
               const active = isActive(pathname, item.href)
@@ -216,7 +213,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'group relative isolate inline-flex items-center px-2 py-2 text-[13px] whitespace-nowrap transition lg:px-3 lg:text-sm',
+                    'group relative isolate inline-flex items-center px-1.5 py-2 text-[13px] whitespace-nowrap transition lg:px-2.5 lg:text-sm',
                     // Active state, changed 2026-08-23. This used to be the
                     // opaque coral MarkerSwipe; Michele said the orange
                     // highlighter stripe "looks weird" and asked for a subtle
@@ -260,7 +257,7 @@ export function SiteHeader() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute inset-x-2 bottom-1 h-0.5 origin-left rounded-full transition-transform duration-[240ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:inset-x-3',
+                      'absolute inset-x-1.5 bottom-1 h-0.5 origin-left rounded-full transition-transform duration-[240ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:inset-x-2.5',
                       floating
                         ? active
                           ? 'scale-x-100 bg-white'

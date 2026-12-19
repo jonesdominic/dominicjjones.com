@@ -199,6 +199,7 @@ export function articleSchema({
   date,
   image,
   tags,
+  path,
 }: {
   title: string
   description: string
@@ -206,11 +207,12 @@ export function articleSchema({
   date: string
   image?: string
   tags?: string[]
+  path?: string
 }): Json | null {
   if (IDENTITY_LEAK.test(`${title} ${description} ${slug} ${(tags ?? []).join(' ')}`)) {
     return null
   }
-  const url = abs(`/resources/${slug}`)
+  const url = abs(path ?? `/resources/${slug}`)
   const data: Json = {
     '@context': 'https://schema.org',
     '@type': 'Article',
