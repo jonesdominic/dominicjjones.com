@@ -92,6 +92,10 @@ export function StoriesIndex({ stories }: { stories: StoryMeta[] }) {
         <p className="font-serif mt-10 max-w-2xl text-[1.0625rem] leading-[1.65] text-neutral-700">
           More stories in this category coming soon
         </p>
+      ) : visible.length === 1 ? (
+        <div className="mt-10 max-w-2xl">
+          <StoryCard story={visible[0]} />
+        </div>
       ) : (
         <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((story) => (

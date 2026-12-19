@@ -3,7 +3,7 @@ title: '"So You Be Dominic, and You Let Me Be God. Deal?"'
 slug: so-you-be-dominic-and-you-let-me-be-god-deal
 category: Seasons & Calling
 readTime: 5 min read
-date: 2026-12-18
+date: "2026-12-18"
 cardSummary: "I started online seminary in 2012, drowning in reading assignments and retaining maybe 15 to 20 percent of it. When you feel under-equipped for what God called you to do, the question isn't whether your conditions are ideal."
 ---
 

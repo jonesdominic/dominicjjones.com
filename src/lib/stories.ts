@@ -26,6 +26,16 @@ export function getAllStorySlugs(): string[] {
     .map((file) => file.replace(/\.md$/, ''))
 }
 
+function toDateString(value: unknown): string {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    const year = value.getUTCFullYear()
+    const month = String(value.getUTCMonth() + 1).padStart(2, '0')
+    const day = String(value.getUTCDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
+  }
+  return String(value ?? '')
+}
+
 function toMeta(slug: string, data: Record<string, unknown>): StoryMeta {
   const category = String(data.category ?? '')
   if (!isStoryCategory(category)) {
@@ -42,7 +52,7 @@ function toMeta(slug: string, data: Record<string, unknown>): StoryMeta {
     title: String(data.title ?? slug),
     category,
     readTime: String(data.readTime ?? ''),
-    date: String(data.date ?? ''),
+    date: toDateString(data.date),
     cardSummary: String(data.cardSummary ?? ''),
     ...(coverImage ? { coverImage } : {}),
   }
