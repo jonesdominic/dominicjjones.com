@@ -5,6 +5,7 @@ import { getAllStorySlugs } from '@/lib/stories'
 const TOP_LEVEL = [
   '/book',
   '/speaking',
+  '/speaking/event-details',
   '/coaching',
   '/stories',
   '/about',

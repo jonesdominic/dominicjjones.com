@@ -3,45 +3,21 @@ import Link from 'next/link'
 
 import { aboutCopy } from '@/lib/copy'
 import { pageMetadata } from '@/lib/schema'
+import { siteConfig } from '@/lib/site-config'
 import { textLinkClass } from '@/lib/ui'
 
-const underlineClass = 'underline decoration-[#F26B1D] decoration-2 underline-offset-[0.22em]'
+const bookLinkClass = 'underline decoration-[#F26B1D] decoration-2 underline-offset-[0.22em]'
 
-const MARKS = [
-  'senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet',
-  'legal advisor to Commander, Naval Special Warfare Group One',
-  'open hand season',
-]
-
-function withMarks(text: string) {
-  const nodes: React.ReactNode[] = []
-  let rest = text
-  let key = 0
-  while (rest.length) {
-    let at = -1
-    let phrase = ''
-    for (const candidate of MARKS) {
-      const found = rest.indexOf(candidate)
-      if (found !== -1 && (at === -1 || found < at)) {
-        at = found
-        phrase = candidate
-      }
-    }
-    if (at === -1) {
-      nodes.push(rest)
-      break
-    }
-    if (at > 0) nodes.push(rest.slice(0, at))
-    nodes.push(
-      <span key={key} className={underlineClass}>
-        {phrase}
-      </span>,
-    )
-    key += 1
-    rest = rest.slice(at + phrase.length)
-  }
-  return nodes
-}
+const connectLinks = [
+  { href: siteConfig.socials.instagram, label: 'Instagram' },
+  { href: siteConfig.socials.facebook, label: 'Facebook' },
+  { href: siteConfig.socials.youtube, label: 'YouTube' },
+  { href: siteConfig.socials.threads, label: 'Threads' },
+  { href: siteConfig.socials.bsky, label: 'Bluesky' },
+  { href: siteConfig.socials.x, label: 'X' },
+  { href: siteConfig.socials.linkedin, label: 'LinkedIn' },
+  { href: siteConfig.socials.substack, label: 'Substack' },
+].filter((item): item is { href: string; label: string } => Boolean(item.href))
 
 function TimelineLine({ line }: { line: string }) {
   const phrase = 'The Heart That Says Yes'
@@ -50,7 +26,7 @@ function TimelineLine({ line }: { line: string }) {
   return (
     <>
       {line.slice(0, at)}
-      <Link href="/book" className={`text-inherit ${underlineClass}`}>
+      <Link href="/book" className={`text-inherit ${bookLinkClass}`}>
         {phrase}
       </Link>
       {line.slice(at + phrase.length)}
@@ -161,7 +137,7 @@ export default function AboutPage() {
               <h2 className="font-display text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)} className="font-serif mt-4 text-[1.0625rem] leading-[1.65] sm:text-[1.1875rem]">
-                  {withMarks(paragraph)}
+                  {paragraph}
                 </p>
               ))}
             </div>
@@ -264,12 +240,9 @@ export default function AboutPage() {
                     Download
                   </a>
                 ) : (
-                  <a
-                    aria-disabled="true"
-                    className="mt-2 inline-flex min-h-12 w-full items-center justify-center text-sm font-semibold underline decoration-[#F26B1D] underline-offset-4"
-                  >
+                  <span className="mt-2 inline-flex min-h-12 w-full items-center justify-center text-sm font-semibold text-neutral-500">
                     Download
-                  </a>
+                  </span>
                 )}
               </li>
             ))}
@@ -284,6 +257,29 @@ export default function AboutPage() {
           <Link href="/book" className={textLinkClass}>
             See the book
           </Link>
+        </div>
+      </section>
+
+      <section className="bg-[var(--color-band-2)] py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl gutter-x">
+          <h2 className="font-display text-3xl font-semibold">Connect With Me</h2>
+          <p className="font-serif mt-4 text-[1.0625rem] leading-[1.65]">
+            You can find me on these channels.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+            {connectLinks.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={textLinkClass}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

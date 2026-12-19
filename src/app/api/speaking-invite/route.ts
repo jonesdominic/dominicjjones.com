@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
-import { isSpeakingEventType } from '@/lib/copy'
+import { isSpeakingEventType, isSpeakingTalkTitle } from '@/lib/copy'
+import { composeContactName } from '@/lib/speaking-invite'
 import { siteConfig } from '@/lib/site-config'
 
 export const runtime = 'nodejs'
@@ -13,6 +14,9 @@ function clean(value: unknown, max = 2000): string {
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
 const FIELDS = [
+  'formType',
+  'firstName',
+  'lastName',
   'name',
   'role',
   'organization',
@@ -39,6 +43,12 @@ const FIELDS = [
   'talk',
 ] as const
 
+type Field = (typeof FIELDS)[number]
+
+function formKind(value: string): 'invite' | 'event-details' {
+  return value === 'event-details' ? 'event-details' : 'invite'
+}
+
 export async function POST(req: Request): Promise<NextResponse> {
   let body: Record<string, unknown>
   try {
@@ -51,12 +61,28 @@ export async function POST(req: Request): Promise<NextResponse> {
     return NextResponse.json({ ok: true })
   }
 
-  const values = Object.fromEntries(FIELDS.map((key) => [key, clean(body[key])])) as Record<
-    (typeof FIELDS)[number],
-    string
-  >
+  const values = Object.fromEntries(FIELDS.map((key) => [key, clean(body[key])])) as Record<Field, string>
+  const firstName = values.firstName
+  const lastName = values.lastName
+  const name = composeContactName(firstName, lastName, values.name)
+  values.name = name
+  if (!values.firstName && name) {
+    const [first, ...rest] = name.split(' ')
+    values.firstName = first ?? ''
+    values.lastName = rest.join(' ')
+  }
+
   const email = values.email
-  if (!EMAIL_RE.test(email) || !values.name) {
+  const kind = formKind(values.formType)
+  values.formType = kind
+
+  if (!EMAIL_RE.test(email) || !name || !values.organization) {
+    return NextResponse.json({ ok: false, error: 'invalid' }, { status: 422 })
+  }
+  if (kind === 'invite' && (!values.firstName || !values.lastName || !values.phone || !values.city || !values.dateRange)) {
+    return NextResponse.json({ ok: false, error: 'invalid' }, { status: 422 })
+  }
+  if (kind === 'event-details' && (!values.firstName || !values.lastName)) {
     return NextResponse.json({ ok: false, error: 'invalid' }, { status: 422 })
   }
   if (clean(body.consent) !== 'yes') {
@@ -65,12 +91,15 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (!isSpeakingEventType(values.eventType)) {
     return NextResponse.json({ ok: false, error: 'invalid' }, { status: 422 })
   }
+  if (values.talk && !isSpeakingTalkTitle(values.talk)) {
+    return NextResponse.json({ ok: false, error: 'invalid' }, { status: 422 })
+  }
 
   const timestamp = new Date().toISOString()
-  const source = 'speaking-invite'
+  const source = kind === 'event-details' ? 'speaking-event-details' : 'speaking-invite'
   await Promise.allSettled([
     appendToSheet({ ...values, source, timestamp }),
-    createGhlContact(values),
+    createGhlContact(values, kind),
   ])
 
   const apiKey = process.env.RESEND_API_KEY
@@ -80,12 +109,14 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   const to = process.env.WAITLIST_TO || siteConfig.email
   const from = process.env.WAITLIST_FROM || `${siteConfig.brand} <noreply@${siteConfig.domain}>`
+  const heading = kind === 'event-details' ? 'New full event details' : 'New speaking invite'
   const text = [
-    'New speaking invite',
+    heading,
     '',
     ...FIELDS.map((key) => `${key}: ${values[key] || '(not provided)'}`),
     `Time: ${timestamp}`,
   ].join('\n')
+  const subjectPrefix = kind === 'event-details' ? '[Full event details]' : '[Speaking]'
 
   try {
     const res = await fetch('https://api.resend.com/emails', {
@@ -98,7 +129,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         from,
         to: [to],
         reply_to: email,
-        subject: `[Speaking] ${values.name} (${values.organization || 'invite'})`,
+        subject: `${subjectPrefix} ${values.name} (${values.organization || 'invite'})`,
         text,
       }),
     })
@@ -122,12 +153,14 @@ async function appendToSheet(record: Record<string, string>): Promise<void> {
   })
 }
 
-async function createGhlContact(values: Record<string, string>): Promise<void> {
+async function createGhlContact(
+  values: Record<string, string>,
+  kind: 'invite' | 'event-details',
+): Promise<void> {
   const apiKey = process.env.GHL_API_KEY
   const locationId = process.env.GHL_LOCATION_ID
   if (!apiKey || !locationId) return
 
-  const [firstName, ...rest] = values.name.split(' ')
   await fetch('https://services.leadconnectorhq.com/contacts/', {
     method: 'POST',
     headers: {
@@ -137,14 +170,14 @@ async function createGhlContact(values: Record<string, string>): Promise<void> {
     },
     body: JSON.stringify({
       locationId,
-      firstName: firstName || undefined,
-      lastName: rest.join(' ') || undefined,
+      firstName: values.firstName || undefined,
+      lastName: values.lastName || undefined,
       email: values.email,
       phone: values.phone || undefined,
       companyName: values.organization || undefined,
       website: values.eventWebsite || undefined,
-      source: 'Website speaking invite',
-      tags: ['speaking-invite'],
+      source: kind === 'event-details' ? 'Website full event details' : 'Website speaking invite',
+      tags: [kind === 'event-details' ? 'speaking-event-details' : 'speaking-invite'],
     }),
   })
 }

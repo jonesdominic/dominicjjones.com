@@ -78,6 +78,8 @@ export default async function StoryPage({
             </h1>
             <p className="mt-5 text-sm text-white/70">
               {formatStoryDate(story.date)}
+              {story.date ? ' · ' : ''}
+              Written by Dominic J Jones
             </p>
             <span
               aria-hidden="true"
