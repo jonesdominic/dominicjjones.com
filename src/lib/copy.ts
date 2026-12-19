@@ -83,9 +83,15 @@ export type Talk = {
   idealFor: string
 }
 
+export type SpeakingEventType = (typeof speakingCopy.eventTypes)[number]
+
+export function isSpeakingEventType(value: string): value is SpeakingEventType {
+  return (speakingCopy.eventTypes as readonly string[]).includes(value)
+}
+
 export const speakingCopy = {
   title: 'Invite Dominic to Speak',
-  roomsLine: 'Sunday services, Christian conferences, retreats and ministry events. Corporate and leadership audiences welcome.',
+  roomsLine: 'Sunday services, Christian conferences, retreats, and young adult or campus events. Corporate, leadership, and military audiences welcome.',
   who: {
     heading: 'What I bring to your stage',
     paragraphs: [
@@ -110,7 +116,7 @@ export const speakingCopy = {
     },
     {
       title: 'Fear Factor',
-      description: 'The fears that keep good people stuck, and the one fear that sets us free.',
+      description: 'The fears that hold us captive, and the one fear that sets us free.',
       format: 'Keynote, sermon or workshop, fit to your room.',
       idealFor: '',
     },
@@ -150,12 +156,20 @@ export const speakingCopy = {
     'Churches',
     'Christian conferences',
     'Retreats',
-    'Young adults and youth',
-    'Universities',
-    'Seminars',
-    'Military and veteran audiences',
+    'Young adults',
+    'College campuses',
     'Corporate and leadership gatherings',
+    'Military and veteran audiences',
   ],
+  eventTypes: [
+    'Sunday service',
+    'Christian conference',
+    "Retreat (men's, women's, or church)",
+    'Young adult or campus event',
+    'Corporate or leadership event',
+    'Military or veteran event',
+    'Other',
+  ] as const,
   steps: [
     'Send your invitation with the date, the venue and who will be there.',
     'We have a short call.',
@@ -165,7 +179,7 @@ export const speakingCopy = {
     {
       question: 'Do you speak for groups outside churches?',
       answer:
-        'Yes. I’m glad to speak at corporate and leadership events, seminars, campuses and military audiences. I bring the same message everywhere and shape the format to fit your room.',
+        "Yes. I'm glad to speak at college campuses, corporate and leadership gatherings, and military or veteran events. I bring the same message everywhere and shape the format to fit your room.",
       visible: true,
     },
   ],

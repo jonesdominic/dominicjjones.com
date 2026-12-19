@@ -210,15 +210,7 @@ export function SpeakingBody() {
                   <option value="" disabled>
                     Choose one
                   </option>
-                  {[
-                    'Sunday service',
-                    'Conference',
-                    "Men's retreat",
-                    "Women's retreat",
-                    'Ministry event',
-                    'Corporate',
-                    'Other',
-                  ].map((option) => (
+                  {speakingCopy.eventTypes.map((option) => (
                     <option key={option}>{option}</option>
                   ))}
                 </select>
