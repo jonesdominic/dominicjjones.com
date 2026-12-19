@@ -1,6 +1,6 @@
 ---
-title: '"So You Be Dominic, and You Let Me Be God. Deal?"'
-slug: so-you-be-dominic-and-you-let-me-be-god-deal
+title: '"So You Be Dominic, and You Let Me Be God."'
+slug: so-you-be-dominic-and-you-let-me-be-god
 category: Seasons & Calling
 readTime: 5 min read
 date: "2026-12-18"
