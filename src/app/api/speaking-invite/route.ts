@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 
+import { isSpeakingEventType } from '@/lib/copy'
 import { siteConfig } from '@/lib/site-config'
 
 export const runtime = 'nodejs'
@@ -60,6 +61,9 @@ export async function POST(req: Request): Promise<NextResponse> {
   }
   if (clean(body.consent) !== 'yes') {
     return NextResponse.json({ ok: false, error: 'consent' }, { status: 422 })
+  }
+  if (!isSpeakingEventType(values.eventType)) {
+    return NextResponse.json({ ok: false, error: 'invalid' }, { status: 422 })
   }
 
   const timestamp = new Date().toISOString()

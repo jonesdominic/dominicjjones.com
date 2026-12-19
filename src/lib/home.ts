@@ -32,7 +32,7 @@ export const homeContent = {
       href: '/speaking',
       eyebrow: 'Speaking',
       title: 'Bring a message about saying yes',
-      body: 'For churches, Christian conferences, retreats and campuses, and for corporate and leadership gatherings.',
+      body: 'For churches, Christian conferences, retreats, and young adult or campus events. Also available for corporate, leadership, and military audiences.',
       cta: 'Invite me to speak',
       tone: 'paper' as const,
     },

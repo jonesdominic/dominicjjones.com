@@ -183,7 +183,7 @@ export default function HomePage() {
               I'd love to speak at your church or event.
             </h2>
             <p className="font-serif mt-5 text-[1.0625rem] leading-[1.65] text-white/85">
-              I speak the way I write: a story first, then Scripture in plain words, then what it means for you. I’d love to join you for a Sunday service, a Christian conference or a retreat, and I’m glad to speak at corporate and campus events too.
+              I speak the way I write: a story first, then Scripture in plain words, then what it means for you. I'd love to join you for a Sunday service, Christian conference, retreat, or young adult or campus event, and I'm glad to speak at corporate, leadership, and military gatherings too.
             </p>
             <Link href="/speaking" className={`${primaryButtonClass} mt-8`}>
               Invite Dominic to speak
