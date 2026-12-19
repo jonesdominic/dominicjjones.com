@@ -84,9 +84,14 @@ export type Talk = {
 }
 
 export type SpeakingEventType = (typeof speakingCopy.eventTypes)[number]
+export type SpeakingTalkTitle = (typeof speakingCopy.talks)[number]['title']
 
 export function isSpeakingEventType(value: string): value is SpeakingEventType {
   return (speakingCopy.eventTypes as readonly string[]).includes(value)
+}
+
+export function isSpeakingTalkTitle(value: string): value is SpeakingTalkTitle {
+  return speakingCopy.talks.some((talk) => talk.title === value)
 }
 
 export const speakingCopy = {
@@ -117,20 +122,14 @@ export const speakingCopy = {
       idealFor: '',
     },
     {
-      title: 'Qualifications Are the Wrong Question',
-      description: 'The names that disqualify us, and what God calls us instead.',
-      format: 'Keynote, sermon or workshop, fit to your room.',
-      idealFor: '',
-    },
-    {
       title: 'Fear Factor',
       description: 'The fears that hold us captive, and the one fear that sets us free.',
       format: 'Keynote, sermon or workshop, fit to your room.',
       idealFor: '',
     },
     {
-      title: 'Greatness Defined',
-      description: 'Servants before specialists, and why every part matters, in the church and in the workplace.',
+      title: 'Qualifications Are the Wrong Question',
+      description: 'The names that disqualify us, and what God calls us instead.',
       format: 'Keynote, sermon or workshop, fit to your room.',
       idealFor: '',
     },
@@ -146,25 +145,6 @@ export const speakingCopy = {
       format: 'Keynote, sermon or workshop, fit to your room.',
       idealFor: '',
     },
-    {
-      title: 'Negotiating with God',
-      description: "Why we can't bargain with Him, and what letting go looks like.",
-      format: 'Keynote, sermon or workshop, fit to your room.',
-      idealFor: '',
-    },
-    {
-      title: 'The Cost of Yes and the Cost of No',
-      description: "What a yes can cost, and the silent cost of the ones we don't give.",
-      format: 'Keynote, sermon or workshop, fit to your room.',
-      idealFor: '',
-    },
-    {
-      title: 'From Captain to Pastor',
-      description:
-        "A lawyer's logic and a pastor's heart: my story of saying yes to things I wasn't qualified to do.",
-      format: 'Keynote, sermon or workshop, fit to your room.',
-      idealFor: '',
-    },
   ] satisfies Talk[],
   rooms: [
     'Churches',
@@ -176,19 +156,15 @@ export const speakingCopy = {
     'Military and veteran audiences',
   ],
   eventTypes: [
-    'Sunday service',
+    'Weekend service',
     'Christian conference',
     "Retreat (men's, women's, or church)",
-    'Young adult or campus event',
+    'Young adult event',
+    'College campus event',
     'Corporate or leadership event',
     'Military or veteran event',
     'Other',
   ] as const,
-  steps: [
-    'Send your invitation with the date, the venue and who will be there.',
-    'We have a short call.',
-    'We confirm the details.',
-  ],
   faq: [
     {
       question: 'Do you speak for groups outside churches?',

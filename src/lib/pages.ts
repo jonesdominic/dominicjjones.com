@@ -23,14 +23,10 @@ export const speakingPage = {
   talks: [
     'The Heart That Says Yes',
     'Why Your Yes Matters',
-    'Qualifications Are the Wrong Question',
     'Fear Factor',
-    'Greatness Defined',
+    'Qualifications Are the Wrong Question',
     'Why We Say Yes',
     'Stewarding Your Yes',
-    'Negotiating with God',
-    'The Cost of Yes and the Cost of No',
-    'From Courtroom to Pulpit',
   ],
 }
 
