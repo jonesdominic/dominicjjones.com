@@ -91,7 +91,7 @@ export function isSpeakingEventType(value: string): value is SpeakingEventType {
 
 export const speakingCopy = {
   title: 'Invite Dominic to Speak',
-  roomsLine: 'Sunday services, Christian conferences, retreats, and young adult or campus events. Corporate, leadership, and military audiences welcome.',
+  roomsLine: "I'm here to help your people embrace what God is asking of them and say yes.",
   who: {
     heading: 'What I bring to your stage',
     paragraphs: [
