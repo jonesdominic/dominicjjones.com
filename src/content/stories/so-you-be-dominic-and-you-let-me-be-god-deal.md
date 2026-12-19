@@ -5,6 +5,8 @@ category: Seasons & Calling
 readTime: 5 min read
 date: "2026-12-18"
 cardSummary: "I started online seminary in 2012, drowning in reading assignments and retaining maybe 15 to 20 percent of it. When you feel under-equipped for what God called you to do, the question isn't whether your conditions are ideal."
+coverImage: /images/stories/so-you-be-dominic-bible.jpg
+coverImageAlt: "Dominic J. Jones sitting at a wooden table reading an open Bible"
 ---
 
 "Trust in the LORD with all your heart and lean not on your own understanding." (Proverbs 3:5, NIV)

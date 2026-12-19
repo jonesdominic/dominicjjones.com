@@ -46,6 +46,10 @@ function toMeta(slug: string, data: Record<string, unknown>): StoryMeta {
     typeof data.coverImage === 'string' && data.coverImage.trim()
       ? data.coverImage.trim()
       : undefined
+  const coverImageAlt =
+    typeof data.coverImageAlt === 'string' && data.coverImageAlt.trim()
+      ? data.coverImageAlt.trim()
+      : undefined
 
   return {
     slug: String(data.slug ?? slug),
@@ -55,6 +59,7 @@ function toMeta(slug: string, data: Record<string, unknown>): StoryMeta {
     date: toDateString(data.date),
     cardSummary: String(data.cardSummary ?? ''),
     ...(coverImage ? { coverImage } : {}),
+    ...(coverImageAlt ? { coverImageAlt } : {}),
   }
 }
 

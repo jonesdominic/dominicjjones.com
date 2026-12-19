@@ -15,6 +15,7 @@ export type StoryMeta = {
   date: string
   cardSummary: string
   coverImage?: string
+  coverImageAlt?: string
 }
 
 export type Story = StoryMeta & { body: string }

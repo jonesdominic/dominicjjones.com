@@ -52,28 +52,38 @@ export default async function StoryPage({
       />
 
       <section className="bg-black text-white">
-        <div className="mx-auto max-w-7xl gutter-x py-14 sm:py-20 lg:py-24">
+        <div
+          className={
+            story.coverImage
+              ? 'mx-auto grid max-w-7xl items-center gap-10 gutter-x py-14 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24'
+              : 'mx-auto max-w-7xl gutter-x py-14 sm:py-20 lg:py-24'
+          }
+        >
           {story.coverImage ? (
             <img
               src={story.coverImage}
-              alt={story.title}
-              className="mb-10 aspect-[16/9] w-full rounded-xl object-cover"
+              alt={story.coverImageAlt ?? story.title}
+              width={2000}
+              height={1500}
+              className="aspect-[4/3] w-full max-w-xl rounded-xl object-cover object-center"
             />
           ) : null}
-          <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/70">
-            {story.category}
-            {story.readTime ? ` · ${story.readTime}` : ''}
-          </p>
-          <h1 className="font-display mt-4 max-w-4xl text-[2rem] leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl">
-            {story.title}
-          </h1>
-          <p className="mt-5 text-sm text-white/70">
-            {formatStoryDate(story.date)}
-          </p>
-          <span
-            aria-hidden="true"
-            className="mt-8 block h-1 w-12 rounded-full bg-[var(--color-cta)]"
-          />
+          <div>
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/70">
+              {story.category}
+              {story.readTime ? ` · ${story.readTime}` : ''}
+            </p>
+            <h1 className="font-display mt-4 max-w-4xl text-[2rem] leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl">
+              {story.title}
+            </h1>
+            <p className="mt-5 text-sm text-white/70">
+              {formatStoryDate(story.date)}
+            </p>
+            <span
+              aria-hidden="true"
+              className="mt-8 block h-1 w-12 rounded-full bg-[var(--color-cta)]"
+            />
+          </div>
         </div>
       </section>
 

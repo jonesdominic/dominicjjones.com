@@ -17,8 +17,10 @@ function StoryCard({ story }: { story: StoryMeta }) {
       {story.coverImage ? (
         <img
           src={story.coverImage}
-          alt={story.title}
-          className="aspect-[16/9] w-full object-cover"
+          alt={story.coverImageAlt ?? story.title}
+          width={2000}
+          height={1500}
+          className="aspect-[4/3] w-full object-cover object-center"
         />
       ) : (
         <div className="px-6 pt-6">
