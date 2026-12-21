@@ -314,6 +314,7 @@ export const footerColumns = [
   {
     heading: 'More',
     links: [
+      { href: '/press', label: 'Press Kit' },
       { href: '/media', label: 'Media and press' },
       { href: '/resources', label: 'Resources' },
       { href: '/devotional', label: '30-Day Yes Devotional' },

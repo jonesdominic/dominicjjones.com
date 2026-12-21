@@ -150,7 +150,7 @@ export default function HomePage() {
               A lawyer's logic. A pastor's heart.
             </h2>
             <p className="font-serif mt-5 min-w-0 text-[1.0625rem] leading-[1.65]">
-              I served twenty-three years as a Navy judge advocate, a lawyer in uniform. I tried more than ninety cases as a prosecutor in my first three years and later spent about a year as defense counsel. Most of my career I advised senior officers and commanders, including as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet. I deployed twice to Iraq and retired as a Captain in 2020. After I retired, I moved to Oahu and joined the pastoral staff of Inspire Church, where I was handed a young adults ministry I felt completely unqualified to lead. I said yes anyway.
+              I served twenty-three years as a Navy judge advocate, a lawyer in uniform. I tried more than ninety cases as a prosecutor in my first three years and later spent about a year as defense counsel. Most of my career I advised senior officers and commanders, including as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet. I deployed twice to Iraq and retired as a Captain in 2020. After I retired, I joined the pastoral staff of a church on Oahu, Hawaii, where I was handed a young adults ministry I felt completely unqualified to lead. I said yes anyway.
             </p>
             <Link href="/about" className={textLinkClass}>
               Read my story

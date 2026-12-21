@@ -34,35 +34,57 @@ function EpigraphText({ text }: { text: string }) {
   )
 }
 
-export function StoryBody({ body }: { body: string }) {
+function StoryBlockView({ block }: { block: StoryBlock }) {
+  if (block.type === 'epigraph') {
+    return (
+      <blockquote className="story-epigraph">
+        <p>
+          <EpigraphText text={block.text} />
+        </p>
+      </blockquote>
+    )
+  }
+
+  if (block.type === 'heading') {
+    return <h2 className="story-heading">{block.text}</h2>
+  }
+
+  return <p className="story-paragraph">{block.text}</p>
+}
+
+export function StoryBody({
+  body,
+  pullQuote,
+}: {
+  body: string
+  pullQuote?: { match: string; text: string }
+}) {
   const blocks = parseStoryBody(body)
+  let row = 0
+  let placed = false
 
   return (
-    <div className="story-body">
-      {blocks.map((block, index) => {
-        if (block.type === 'epigraph') {
-          return (
-            <blockquote key={`epigraph-${index}`} className="story-epigraph">
-              <p>
-                <EpigraphText text={block.text} />
-              </p>
-            </blockquote>
-          )
-        }
-
-        if (block.type === 'heading') {
-          return (
-            <h2 key={`heading-${index}`} className="story-heading">
-              {block.text}
-            </h2>
-          )
-        }
-
-        return (
-          <p key={`paragraph-${index}`} className="story-paragraph">
-            {block.text}
-          </p>
+    <div className={pullQuote ? 'story-layout' : 'story-body mx-auto max-w-3xl'}>
+      {blocks.flatMap((block, index) => {
+        row += 1
+        const showPull = Boolean(
+          pullQuote && !placed && block.type === 'paragraph' && block.text.includes(pullQuote.match),
         )
+        if (showPull) placed = true
+        const nodes = [<StoryBlockView key={`block-${index}`} block={block} />]
+        if (showPull && pullQuote) {
+          nodes.push(
+            <blockquote
+              key="story-pull"
+              className="story-pull"
+              style={{ ['--pull-row' as string]: String(row) }}
+              aria-hidden="true"
+            >
+              <p>{pullQuote.text}</p>
+            </blockquote>,
+          )
+        }
+        return nodes
       })}
     </div>
   )

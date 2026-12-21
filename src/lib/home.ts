@@ -16,7 +16,7 @@ export const homeContent = {
     'Retired as a Captain in 2020',
     'Two deployments to Iraq',
     'Senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet',
-    'Former pastor, Inspire Church, Oahu',
+    'Former pastor at a church on Oahu, Hawaii',
     'Author of The Heart That Says Yes',
   ],
   doors: [

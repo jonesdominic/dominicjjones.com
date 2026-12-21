@@ -2242,3 +2242,46 @@ html.lenis body {
     font-size: 1.1875rem;
   }
 }
+
+/* Pull quote. Stacked under the paragraph on small screens. On desktop it
+   sits in the right margin, aligned to the end of that same paragraph. */
+.story-layout {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.story-pull {
+  margin: 1.5rem 0 0.35rem;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 3px solid var(--color-orange);
+}
+.story-pull p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+@media (min-width: 64rem) {
+  .story-layout:has(.story-pull) {
+    max-width: 62.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) 16.25rem;
+    column-gap: 3rem;
+    align-items: start;
+    justify-content: center;
+  }
+  .story-layout:has(.story-pull) > :not(.story-pull) {
+    grid-column: 1;
+  }
+  .story-pull {
+    grid-column: 2;
+    grid-row: var(--pull-row);
+    align-self: end;
+    margin: 0;
+  }
+  .story-pull p {
+    font-size: 1.2rem;
+  }
+}
