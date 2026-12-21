@@ -90,8 +90,18 @@ export default async function StoryPage({
       </section>
 
       <article className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl gutter-x">
-          <StoryBody body={story.body} />
+        <div className="mx-auto max-w-6xl gutter-x">
+          <StoryBody
+            body={story.body}
+            pullQuote={
+              story.slug === 'so-you-be-dominic-and-you-let-me-be-god'
+                ? {
+                    match: 'If the conditions feel less than ideal',
+                    text: "If the conditions feel less than ideal, we start assuming the assignment itself is in jeopardy, because deep down many of us think God's plan rises or falls on how well equipped or prepared we feel.",
+                  }
+                : undefined
+            }
+          />
         </div>
       </article>
 

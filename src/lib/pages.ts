@@ -64,7 +64,7 @@ export const aboutPage = {
     {
       heading: 'From the courtroom to the pulpit',
       paragraphs: [
-        "Shortly after I retired, I moved to Oahu to join the pastoral staff of Inspire Church. I said yes anyway.",
+        "Shortly after I retired, I joined the pastoral staff of a church on Oahu, Hawaii. I said yes anyway.",
         "In 2024 I stepped down from the staff to follow God into a new season. I call it my open hand season: you release what is in your hand so God can put something new in it.",
       ],
     },
@@ -87,13 +87,8 @@ export const podcastPage = {
 }
 
 export const mediaPage = {
-  title: 'Press kit',
-  lede: 'Everything you need to introduce Dominic J. Jones and The Heart That Says Yes.',
-  oneLiner:
-    'Dominic J. Jones is a retired U.S. Navy Captain, a former pastor and the author of The Heart That Says Yes, and he helps people say yes to God.',
-  shortBio:
-    'Dominic J. Jones is a retired U.S. Navy Captain, a former pastor and the author of The Heart That Says Yes. He keeps saying yes to things he never felt qualified to do, and watching God show up anyway. In twenty-three years as a Navy judge advocate, he tried more than ninety cases as a prosecutor, served as defense counsel, and advised senior officers and commanders, including as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet, and as legal advisor to Commander, Naval Special Warfare Group One. He deployed twice to Iraq and retired in 2020. He then moved to Oahu, Hawaii, and served on the pastoral staff of Inspire Church, where he led the young adults ministry and directed the internship program until 2024.',
-  withheld: 'Headshots, cover files and a one-sheet are on the way. If you need something now, write to dominic@dominicjjones.com.',
+  title: 'Media',
+  lede: 'The one-sentence and short bios are below. The press kit also has the long bio and portraits.',
 }
 
 export const devotionalPage = {

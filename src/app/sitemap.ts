@@ -10,6 +10,7 @@ const TOP_LEVEL = [
   '/stories',
   '/about',
   '/media',
+  '/press',
   '/devotional',
   '/resources',
   '/contact',

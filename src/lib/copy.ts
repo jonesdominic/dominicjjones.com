@@ -100,7 +100,7 @@ export const speakingCopy = {
   who: {
     heading: 'What I bring to your stage',
     paragraphs: [
-      'I’m a retired Navy Captain and a former pastor. I spent twenty-three years as a Navy lawyer: a prosecutor, a defense counsel, and for most of my career an advisor to senior officers and commanders, including as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet. After I retired, I spent four years on the pastoral staff of a church on Oahu, Hawaii.',
+      'I’m a retired Navy Captain and a former pastor. I spent twenty-three years as a Navy lawyer: a prosecutor, a defense counsel, and for most of my career an advisor to senior officers and commanders. I served as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet. After I retired, I spent four years on the pastoral staff of a church on Oahu, Hawaii.',
       'I speak with a lawyer’s logic and a pastor’s heart. I love talking about what God can do through a yes, and I don’t skip the other part: what it takes to walk that yes out. A yes will stretch you and it will cost you, but what God does through you will be worth it.',
       'Every talk I give is built on Scripture. A story helps it land, plain words make it clear, and people go home knowing what to do next.',
       'It’s the same message in a sanctuary or a boardroom. I adjust the format for the room, never the message.',
@@ -208,7 +208,7 @@ export const aboutCopy = {
     {
       heading: 'An assignment I didn’t expect',
       paragraphs: [
-        'After I retired in 2020, I moved to Oahu to join the pastoral staff of Inspire Church. My first two assignments came at the same time. I was to relaunch the young adults ministry, a role I felt completely unqualified for, and to direct the church’s year-long internship program.',
+        'After I retired in 2020, I joined the pastoral staff of a church on Oahu, Hawaii. My first two assignments came at the same time. I was to relaunch the young adults ministry, a role I felt completely unqualified for, and to direct the church’s year-long internship program.',
         'I said yes anyway.',
         "In 2024 I stepped down from the staff to follow God into a new season. I call it my open hand season: you release what is in your hand so God can put something new in it.",
       ],
@@ -226,7 +226,7 @@ export const aboutCopy = {
   timeline: [
     { label: 'The Navy years', line: 'Twenty-three years as a Navy judge advocate: prosecutor, defense counsel, and advisor to senior officers and commanders. Two deployments to Iraq and one at sea.', visible: true },
     { label: '2020', line: 'Retired as a Captain. Moved to Oahu.', visible: true },
-    { label: '2020 to 2024', line: 'On the pastoral staff of Inspire Church: young adults ministry and the internship program.', visible: true },
+    { label: '2020 to 2024', line: 'On the pastoral staff of a church on Oahu, Hawaii: young adults ministry and the internship program.', visible: true },
     { label: 'October 30, 2024', line: 'Stepped down to follow God into what came next.', visible: true },
     { label: 'January 16, 2025', line: 'A prayer, a title and five pages of notes.', visible: true },
     { label: 'August 29, 2025', line: 'Finished the first full draft of The Heart That Says Yes.', visible: true },
