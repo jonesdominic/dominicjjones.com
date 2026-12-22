@@ -211,14 +211,14 @@ export const aboutCopy = {
     paragraphs: [
       "I was a pastor's kid. I grew up in church. But I didn't truly give my life to Jesus until years into my Navy career.",
       "That career was twenty-three years as a Navy judge advocate, a lawyer in uniform.",
-      'A few years after I said yes to Jesus, I prayed a simple prayer in a half-full church parking lot: "God, I\'ll do whatever You want if it brings You glory." It set me on a path I never saw coming.',
+      'A few years after I said yes to Jesus, I prayed a simple prayer in the half-full parking lot of a church on Oahu, Hawaii: "God, I\'ll do whatever You want if it brings You glory." It set me on a path I never saw coming.',
     ],
   },
   yesToPastoring: {
     eyebrow: "Yes to pastoring",
     heading: "An assignment I didn't expect",
     paragraphs: [
-      "Years later, after I retired from the Navy as a Captain in 2020, I joined the pastoral staff of that same church on Oahu, Hawaii. My first two assignments came at the same time, and I felt completely unqualified for both. I was to relaunch and lead the young adults ministry and the church's year-long internship program.",
+      "When I retired from the Navy as a Captain in 2020, my plan was to go into private practice. Instead, God called me into ministry. I joined the pastoral staff of that same church. My first two assignments came at once, and I felt completely unqualified for both. I was to launch and lead the young adults ministry and the church's year-long internship program.",
       "I said yes anyway.",
       "After four years on staff, I stepped down to follow God into a new season. I call it my open hand season: you release what is in your hand so God can put something new in it.",
     ],
