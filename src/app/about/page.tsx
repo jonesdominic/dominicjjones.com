@@ -165,50 +165,37 @@ export default function AboutPage() {
             </p>
           </blockquote>
         </div>
-        <div className="mx-auto mt-12 max-w-4xl gutter-x sm:mt-16">
+        <div className="mx-auto mt-12 max-w-3xl gutter-x sm:mt-16">
           <div className="overflow-hidden rounded-xl bg-neutral-900">
             <picture>
               <source
                 type="image/webp"
                 srcSet="/media/about/about-fullwidth-brick-1200.webp 1200w, /media/about/about-fullwidth-brick-2000.webp 2000w"
-                sizes="(min-width: 896px) 56rem, 100vw"
+                sizes="(min-width: 768px) 48rem, 100vw"
               />
               <img
                 src="/media/about/about-fullwidth-brick-2000.jpg"
                 srcSet="/media/about/about-fullwidth-brick-1200.jpg 1200w, /media/about/about-fullwidth-brick-2000.jpg 2000w"
-                sizes="(min-width: 896px) 56rem, 100vw"
+                sizes="(min-width: 768px) 48rem, 100vw"
                 alt="Dominic J. Jones smiling with arms crossed against a brick wall"
                 width={2000}
                 height={3000}
                 decoding="async"
                 loading="lazy"
-                className="h-80 w-full object-cover object-top sm:h-[440px] lg:h-[480px]"
+                className="h-[400px] w-full object-cover object-[50%_30%] sm:h-[500px] lg:h-[540px]"
               />
             </picture>
           </div>
         </div>
       </section>
 
-      <section className="bg-[var(--color-band-2)] py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 gutter-x lg:grid-cols-[minmax(0,18rem)_minmax(0,40rem)] lg:justify-center lg:gap-16">
-          <AboutPhoto
-            name="about-navy"
-            width={914}
-            height={1280}
-            alt="Dominic J. Jones in his Navy dress blues with the gold sleeve stripes of a Captain, smiling, hands clasped, in front of the American flag and a Navy flag"
-            caption="Captain, U.S. Navy, retired"
-            tone="light"
-            frameClassName="mx-auto w-full max-w-[16rem] sm:max-w-xs lg:max-w-none"
-          />
-          <div>
-            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-neutral-600">{yesToJesus.eyebrow}</p>
-            <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              {yesToJesus.heading}
-            </h2>
-            <Paragraphs paragraphs={yesToJesus.paragraphs} />
-          </div>
-        </div>
-      </section>
+      <StoryBlock
+        id="yes-to-jesus"
+        eyebrow={yesToJesus.eyebrow}
+        heading={yesToJesus.heading}
+        paragraphs={yesToJesus.paragraphs}
+        band
+      />
 
       <StoryBlock
         id="yes-to-pastoring"
