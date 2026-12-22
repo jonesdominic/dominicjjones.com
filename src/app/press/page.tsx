@@ -26,57 +26,58 @@ export default function PressPage() {
         {pressBios.map((bio) => (
           <PressBio key={bio.id} id={bio.id} label={bio.label} paragraphs={bio.paragraphs} />
         ))}
+      </div>
 
-        <section id="photos" className="scroll-mt-28">
-          <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Press photos</h2>
-          <p className="mt-4 text-sm leading-6 text-neutral-700">
-            Two studio portraits. Each download is a 1600 by 2400 pixel JPEG.
-          </p>
-          <ul className="mt-8 grid gap-10 sm:grid-cols-2">
-            {pressPhotos.map((photo) => (
-              <li key={photo.id}>
-                <figure>
+      <section id="photos" className="mx-auto mt-14 max-w-6xl scroll-mt-28">
+        <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Approved photos</h2>
+        <p className="mt-4 max-w-3xl text-sm leading-6 text-neutral-700">
+          Five approved portraits. Each download is a 1600 by 2400 pixel JPEG.
+        </p>
+        <ul className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          {pressPhotos.map((photo) => (
+            <li key={photo.id}>
+              <figure>
+                <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-neutral-100">
                   <Image
                     src={photo.previewSrc}
                     alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    sizes="(min-width: 640px) 22rem, 100vw"
-                    className="h-auto w-full rounded-xl"
+                    fill
+                    sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover object-top"
                   />
-                  <figcaption className="mt-3">
-                    <span className="block text-sm font-semibold leading-6">{photo.caption}</span>
-                    <a
-                      href={photo.downloadSrc}
-                      download={photo.downloadName}
-                      className="inline-flex min-h-12 items-center font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
-                    >
-                      Download high-resolution JPEG
-                    </a>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </section>
+                </div>
+                <figcaption className="mt-3">
+                  <span className="block text-sm font-semibold leading-6">{photo.caption}</span>
+                  <a
+                    href={photo.downloadSrc}
+                    download={photo.downloadName}
+                    className="inline-flex min-h-12 items-center font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
+                  >
+                    Download high-resolution JPEG
+                  </a>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <div>
-          <p className="text-base">
-            Press contact:{' '}
-            <a
-              className="font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
-              href={`mailto:${siteConfig.email}`}
-            >
-              {siteConfig.email}
-            </a>
-          </p>
-          <Link
-            href="/contact"
-            className="mt-2 inline-flex min-h-12 items-center font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
+      <div className="mx-auto mt-14 max-w-3xl">
+        <p className="text-base">
+          Press contact:{' '}
+          <a
+            className="font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
+            href={`mailto:${siteConfig.email}`}
           >
-            Request an interview
-          </Link>
-        </div>
+            {siteConfig.email}
+          </a>
+        </p>
+        <Link
+          href="/contact"
+          className="mt-2 inline-flex min-h-12 items-center font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
+        >
+          Request an interview
+        </Link>
       </div>
     </PageShell>
   )

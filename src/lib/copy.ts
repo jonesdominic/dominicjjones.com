@@ -195,47 +195,86 @@ export const coachingCopy = {
 
 export const aboutCopy = {
   title: "Hi, I'm Dominic.",
-  lede: "Retired Navy Captain, former pastor, author, husband and dad. I keep saying yes to things I don't feel qualified to do, and watching God show up anyway.",
-  sections: [
-    {
-      heading: "I grew up in church. I didn't really give Him my life until later.",
-      paragraphs: [
-        "I was a pastor's kid. I grew up in church. But I didn't truly give my life to Jesus until years into my Navy career.",
-        'I served twenty-three years as a Navy judge advocate, which is a lawyer in uniform. In my first three years I tried more than ninety cases as a prosecutor. Around my seventh year I spent about a year as defense counsel and handled fifteen to twenty cases. Most of my career I served as an advisor and legal counsel to senior officers and commanders, including as senior legal advisor to Commander, Naval Surface Force, U.S. Pacific Fleet, and as legal advisor to Commander, Naval Special Warfare Group One. I deployed twice to Iraq and once at sea, and I retired in 2020 as a Captain.',
-        'A few years after I said yes to Jesus, I prayed a simple prayer in a half-full church parking lot: "God, I\'ll do whatever You want if it brings You glory." It set me on a path I never saw coming.',
-      ],
-    },
-    {
-      heading: 'An assignment I didn’t expect',
-      paragraphs: [
-        'After I retired in 2020, I joined the pastoral staff of a church on Oahu, Hawaii. My first two assignments came at the same time. I was to relaunch the young adults ministry, a role I felt completely unqualified for, and to direct the church’s year-long internship program.',
-        'I said yes anyway.',
-        "In 2024 I stepped down from the staff to follow God into a new season. I call it my open hand season: you release what is in your hand so God can put something new in it.",
-      ],
-    },
-    {
-      heading: 'The hour the book arrived',
-      paragraphs: [
-        'On January 16, 2025, in the middle of a 31-day Proverbs reading challenge, a speaker\'s story brought back what people had told me about writing a book. I had never written one. I wondered, "Who am I to write a book?"',
-        'So I prayed, "Lord, if You want me to write a book, I\'ll write a book. But You have to tell me what to write."',
-        'Within the hour I had the title and five pages of notes.',
-        'This book is my yes back to Him.',
-      ],
-    },
-  ],
-  timeline: [
-    { label: 'The Navy years', line: 'Twenty-three years as a Navy judge advocate: prosecutor, defense counsel, and advisor to senior officers and commanders. Two deployments to Iraq and one at sea.', visible: true },
-    { label: '2020', line: 'Retired as a Captain. Moved to Oahu.', visible: true },
-    { label: '2020 to 2024', line: 'On the pastoral staff of a church on Oahu, Hawaii: young adults ministry and the internship program.', visible: true },
-    { label: 'October 30, 2024', line: 'Stepped down to follow God into what came next.', visible: true },
-    { label: 'January 16, 2025', line: 'A prayer, a title and five pages of notes.', visible: true },
-    { label: 'August 29, 2025', line: 'Finished the first full draft of The Heart That Says Yes.', visible: true },
-    { label: '2026', line: 'Recording the audiobook and building coaching.', visible: true },
-    { label: 'Next', line: 'The book release.', visible: false },
-  ],
-  credentials: { visible: false },
-  belief: { visible: false },
-  now: 'I live on Oahu, Hawaii. These days I’m writing, speaking, narrating my own audiobook, and building coaching to help people say yes and walk it out.',
+  lede: "Retired Navy Captain, former pastor, author, husband and dad. Time and again, I have said yes to things I never felt qualified for, and watched God show up anyway.",
+  why: {
+    heading: "Why I do this",
+    paragraphs: [
+      "As a pastor, I kept seeing people who loved God and followed Him, yet held back from whatever God was asking of them because they felt unprepared, unworthy, or afraid.",
+      "I know that hesitation firsthand, and it's why I write and speak.",
+    ],
+    quote:
+      "My heart is to activate believers to boldly step into what God is calling them to do, focusing less on what they aren't and more on who He is.",
+  },
+  yesToJesus: {
+    eyebrow: "Yes to Jesus",
+    heading: "I grew up in church. I didn't really give Him my life until later.",
+    paragraphs: [
+      "I was a pastor's kid. I grew up in church. But I didn't truly give my life to Jesus until years into my Navy career.",
+      "That career was twenty-three years as a Navy judge advocate, a lawyer in uniform.",
+      'A few years after I said yes to Jesus, I prayed a simple prayer in a half-full church parking lot: "God, I\'ll do whatever You want if it brings You glory." It set me on a path I never saw coming.',
+    ],
+  },
+  yesToPastoring: {
+    eyebrow: "Yes to pastoring",
+    heading: "An assignment I didn't expect",
+    paragraphs: [
+      "Years later, after I retired from the Navy as a Captain in 2020, I joined the pastoral staff of that same church on Oahu, Hawaii. My first two assignments came at the same time, and I felt completely unqualified for both. I was to relaunch the young adults ministry and lead the church's year-long internship program.",
+      "I said yes anyway.",
+      "After four years on staff, I stepped down to follow God into a new season. I call it my open hand season: you release what is in your hand so God can put something new in it.",
+    ],
+  },
+  yesToBook: {
+    eyebrow: "Yes to the book",
+    heading: "The hour the book arrived",
+    paragraphs: [
+      'On January 16, 2025, in the middle of a 31-day Proverbs reading challenge, a speaker\'s story brought back what people had told me about writing a book. I had never written one. I wondered, "Who am I to write a book?"',
+      'So I prayed, "Lord, if You want me to write a book, I\'ll write a book. But You have to tell me what to write."',
+      "Within the hour I had the title and five pages of notes.",
+      "This book is my yes back to Him.",
+    ],
+  },
+  now: {
+    heading: "Where I am now",
+    body: "I live on Oahu, Hawaii, with my wife and our three children. Being a husband and a dad comes first. Today I write, speak, and walk alongside people who are ready to say yes to God. It all comes back to why I started: I believe there is no better time than now to get off the sidelines.",
+  },
+  photosHeading: "Approved photos",
+  photosLink: "Download high-res press photos",
+  start: {
+    heading: "Where to start",
+    intro: "God is still asking. Start wherever you are.",
+    cards: [
+      {
+        eyebrow: "Book",
+        title: "The Heart That Says Yes",
+        description:
+          "My invitation to answer what God is asking, with eyes open to what it costs and what God can do through it.",
+        badge: "Coming soon",
+        links: [{ href: "/book", label: "Meet the book" }],
+      },
+      {
+        eyebrow: "Free",
+        title: "The 30-Day Yes Devotional",
+        description:
+          "A passage of Scripture, one question to carry through your day, and a short prayer you can make your own. Get on the list and it's yours the day it's ready.",
+        badge: "Coming soon",
+        links: [{ href: "/devotional", label: "Put me on the list" }],
+      },
+      {
+        eyebrow: "Speaking and coaching",
+        description:
+          "I'd love to speak at your church or event. One-on-one coaching is on the way, and the waitlist hears first.",
+        links: [
+          { href: "/speaking", label: "Invite me to speak" },
+          { href: "/coaching", label: "Join the waitlist" },
+        ],
+      },
+      {
+        eyebrow: "Stories",
+        description: "Stories and reflections for whatever season you're in.",
+        links: [{ href: "/stories", label: "Read Stories" }],
+      },
+    ],
+  },
 }
 
 export const devotionalCopy = {
