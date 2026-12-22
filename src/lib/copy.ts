@@ -218,7 +218,7 @@ export const aboutCopy = {
     eyebrow: "Yes to pastoring",
     heading: "An assignment I didn't expect",
     paragraphs: [
-      "When I retired from the Navy as a Captain in 2020, my plan was to go into private practice. Instead, God called me into ministry. I joined the pastoral staff of that same church. My first two assignments came at once, and I felt completely unqualified for both. I was to launch and lead the young adults ministry and the church's year-long internship program.",
+      "When I retired from the Navy as a Captain in 2020, my plan was to go into private practice. Instead, God called me into ministry. I joined the pastoral staff of that same church in Hawaii, even though I had never been a pastor before. My first two assignments came at once, and I felt completely unqualified for both. I was to launch and lead the young adults ministry and the church's year-long internship program.",
       "I said yes anyway.",
       "After four years on staff, I stepped down to follow God into a new season. I call it my open hand season: you release what is in your hand so God can put something new in it.",
     ],
