@@ -207,7 +207,7 @@ export const aboutCopy = {
   },
   yesToJesus: {
     eyebrow: "Yes to Jesus",
-    heading: "I grew up in church. I didn't really give Him my life until later.",
+    heading: "When my heart finally said yes",
     paragraphs: [
       "I was a pastor's kid. I grew up in church. But I didn't truly give my life to Jesus until years into my Navy career.",
       "That career was twenty-three years as a Navy judge advocate, a lawyer in uniform.",
