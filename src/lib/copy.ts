@@ -227,7 +227,7 @@ export const aboutCopy = {
     eyebrow: "Yes to the book",
     heading: "The hour the book arrived",
     paragraphs: [
-      'On January 16, 2025, in the middle of a 31-day Proverbs reading challenge, a speaker\'s story brought back what people had told me about writing a book. I had never written one. I wondered, "Who am I to write a book?"',
+      'On January 16, 2025, in the middle of a 31-day Proverbs wisdom challenge, a guest speaker\'s story brought back what people had told me about writing a book. I had never written one. I wondered, "Who am I to write a book?"',
       'So I prayed, "Lord, if You want me to write a book, I\'ll write a book. But You have to tell me what to write."',
       "Within the hour I had the title and five pages of notes.",
       "This book is my yes back to Him.",
