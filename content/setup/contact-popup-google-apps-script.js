@@ -1,5 +1,5 @@
 /**
- * micheleokimura.com contact popup: Google Apps Script backend.
+ * dominicjjones.com contact popup: Google Apps Script backend.
  *
  * Paste this whole file into a Google Apps Script project bound to the
  * "Contact form submissions" Google Sheet, then deploy it as a Web App.
@@ -8,7 +8,7 @@
  * What it does, in order:
  *   1. Receives the JSON body the popup posts.
  *   2. Appends one row to the sheet.
- *   3. Emails michele@micheleokimura.com with every field.
+ *   3. Emails dominic@dominicjjones.com with every field.
  *
  * Note on the request format: the site posts with Content-Type text/plain so
  * the browser skips the CORS preflight, which Apps Script cannot answer. The
@@ -16,7 +16,7 @@
  */
 
 /** Where the notification email goes. Change this to reroute the alerts. */
-var NOTIFY_EMAIL = 'michele@micheleokimura.com'
+var NOTIFY_EMAIL = 'dominic@dominicjjones.com'
 
 /** Tab inside the spreadsheet that holds the submissions. */
 var SHEET_NAME = 'Submissions'
@@ -92,7 +92,7 @@ function doPost(e) {
  * deployment is live: open the /exec URL and you should see {"ok":true,...}.
  */
 function doGet() {
-  return jsonResponse({ ok: true, service: 'micheleokimura.com contact form' })
+  return jsonResponse({ ok: true, service: 'dominicjjones.com contact form' })
 }
 
 /** Pulls the JSON payload out of the POST body, whatever content type it used. */
@@ -132,13 +132,13 @@ function appendRow(row) {
   ])
 }
 
-/** Emails Michele the full submission, with reply-to set to the sender. */
+/** Emails Dominic the full submission, with reply-to set to the sender. */
 function sendNotification(row) {
   var who = (row.firstName + ' ' + row.lastName).trim() || row.email
   var subject = 'New contact form: ' + row.category + ' from ' + who
 
   var body = [
-    'New contact form submission from micheleokimura.com',
+    'New contact form submission from dominicjjones.com',
     '',
     'Interested in: ' + row.category,
     'Name: ' + who,
@@ -154,7 +154,7 @@ function sendNotification(row) {
     'Page: ' + (row.pageUrl || '(not recorded)'),
   ].join('\n')
 
-  var options = { name: 'micheleokimura.com' }
+  var options = { name: 'dominicjjones.com' }
   // Replying to the alert goes straight back to the person who wrote in.
   if (isEmail(row.email)) {
     options.replyTo = row.email
@@ -216,9 +216,9 @@ function testSubmission() {
         story: 'Checking that the contact form wiring works.',
         first_name: 'Test',
         last_name: 'Submission',
-        email: 'michele@micheleokimura.com',
+        email: 'dominic@dominicjjones.com',
         phone: '808-555-0100',
-        pageUrl: 'https://micheleokimura.com/',
+        pageUrl: 'https://dominicjjones.com/',
       }),
     },
   })

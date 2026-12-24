@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
  * Apps Script Web App, which only ever wrote a row to a Sheet and stopped
  * working once the script URL went missing from the environment. This route
  * replaces it: same fields, but the send happens server side through Resend and
- * lands in Michele's inbox.
+ * lands in Dominic's inbox.
  *
  * Accepts the popup's own shape (interests, story, first_name, last_name,
  * email) and also a plain { name, email, organization, message } body, so curl
@@ -93,16 +93,16 @@ export async function POST(req: Request): Promise<NextResponse> {
   }
 
   const to = process.env.CONTACT_TO || siteConfig.email
-  // onboarding@resend.dev is Resend's shared sender. It works with no DNS setup
-  // at all, which is what gets the form live today. TODO: once Michele verifies
-  // micheleokimura.com inside Resend, set CONTACT_FROM in Vercel to something
-  // like "Michele Okimura <noreply@micheleokimura.com>" and this falls away.
+  // CONTACT_FROM is set in Vercel to Dominic J. Jones <noreply@dominicjjones.com>
+  // on the verified domain. The Resend shared sender is only a fallback if that
+  // env var is missing.
   const from = process.env.CONTACT_FROM || 'Website <onboarding@resend.dev>'
 
   const who = name || email
   const subject = `Website inquiry from ${who}`
   const text = [
-    'New message from the micheleokimura.com contact popup',
+    `New message from the ${siteConfig.domain} contact popup`,
+    `This note was sent to ${siteConfig.email}.`,
     '',
     `Name: ${name || '(not provided)'}`,
     `Email: ${email}`,
