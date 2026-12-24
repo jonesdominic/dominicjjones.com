@@ -137,7 +137,7 @@ export const siteConfig = {
   waitlistUrl: '/contact',
   ctaLabel: 'Join the waitlist',
   waitlistMailto:
-    'mailto:michele@micheleokimura.com?subject=Joining%20the%20Brave%20Purpose%20waitlist',
+    'mailto:dominic@dominicjjones.com?subject=Joining%20the%20waitlist',
 } as const
 
 export const authoredWorks: AuthoredWork[] = [
