@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 
 import { Still } from '@/components/Still'
-import { speakingCopy } from '@/lib/copy'
+import { speakingCopy, speakingTalkOptions } from '@/lib/copy'
 import { composeContactName, submitSpeakingInvite } from '@/lib/speaking-invite'
 import { primaryButtonClass, speakingFieldClass, textLinkClass } from '@/lib/ui'
 
@@ -190,8 +190,8 @@ export function SpeakingBody() {
                   onChange={(event) => setTalk(event.target.value)}
                 >
                   <option value="">No talk selected yet</option>
-                  {speakingCopy.talks.map((item) => (
-                    <option key={item.title}>{item.title}</option>
+                  {speakingTalkOptions.map((title) => (
+                    <option key={title}>{title}</option>
                   ))}
                 </select>
               </label>
