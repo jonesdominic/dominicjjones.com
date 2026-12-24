@@ -60,13 +60,11 @@ export function StoryBody({
   pullQuote?: { match: string; text: string }
 }) {
   const blocks = parseStoryBody(body)
-  let row = 0
   let placed = false
 
   return (
-    <div className={pullQuote ? 'story-layout' : 'story-body mx-auto max-w-3xl'}>
+    <div className="story-body mx-auto max-w-3xl">
       {blocks.flatMap((block, index) => {
-        row += 1
         const showPull = Boolean(
           pullQuote && !placed && block.type === 'paragraph' && block.text.includes(pullQuote.match),
         )
@@ -74,12 +72,7 @@ export function StoryBody({
         const nodes = [<StoryBlockView key={`block-${index}`} block={block} />]
         if (showPull && pullQuote) {
           nodes.push(
-            <blockquote
-              key="story-pull"
-              className="story-pull"
-              style={{ ['--pull-row' as string]: String(row) }}
-              aria-hidden="true"
-            >
+            <blockquote key="story-pull" className="story-pull" aria-hidden="true">
               <p>{pullQuote.text}</p>
             </blockquote>,
           )
