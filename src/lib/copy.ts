@@ -84,15 +84,9 @@ export type Talk = {
 }
 
 export type SpeakingEventType = (typeof speakingCopy.eventTypes)[number]
-export type SpeakingTalkTitle = (typeof speakingCopy.talks)[number]['title']
-
-export function isSpeakingEventType(value: string): value is SpeakingEventType {
-  return (speakingCopy.eventTypes as readonly string[]).includes(value)
-}
-
-export function isSpeakingTalkTitle(value: string): value is SpeakingTalkTitle {
-  return speakingCopy.talks.some((talk) => talk.title === value)
-}
+export type SpeakingTalkTitle =
+  | (typeof speakingCopy.talks)[number]['title']
+  | typeof speakingTalkOther
 
 export const speakingCopy = {
   title: 'Invite Dominic to Speak',
@@ -180,6 +174,21 @@ export const speakingCopy = {
     bulkOrders: { visible: false },
     fees: { visible: false },
   },
+}
+
+export const speakingTalkOther = 'Other'
+
+export const speakingTalkOptions = [
+  ...speakingCopy.talks.map((talk) => talk.title),
+  speakingTalkOther,
+]
+
+export function isSpeakingEventType(value: string): value is SpeakingEventType {
+  return (speakingCopy.eventTypes as readonly string[]).includes(value)
+}
+
+export function isSpeakingTalkTitle(value: string): value is SpeakingTalkTitle {
+  return (speakingTalkOptions as readonly string[]).includes(value)
 }
 
 export const coachingCopy = {
