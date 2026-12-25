@@ -75,7 +75,11 @@ export function CaptureForm({
   if (status === 'done') {
     return (
       <p className={`font-serif max-w-xl text-lg leading-relaxed ${tone === 'dark' ? 'text-white' : ''}`} role="status">
-        You’re in. If you don’t see a note from me soon, check your spam folder or write to dominic@dominicjjones.com.
+        {mode === 'contact'
+          ? 'Thank you. I received your message.'
+          : mode === 'devotional'
+            ? 'Thank you. You’re on the list for the devotional.'
+            : 'Thank you. You’re on the list.'}
       </p>
     )
   }
