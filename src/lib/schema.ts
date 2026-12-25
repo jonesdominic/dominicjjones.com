@@ -101,7 +101,7 @@ export function heartBookSchema(): Json {
       url: schemaConfig.book.publisherUrl,
     },
     inLanguage: 'en',
-    url: schemaConfig.url,
+    url: abs('/book'),
   }
 }
 

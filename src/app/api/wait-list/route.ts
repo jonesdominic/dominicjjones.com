@@ -23,6 +23,20 @@ function clean(value: unknown, max = 2000): string {
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
+function notificationCopy(source: string, tag: string): { prefix: string; heading: string } {
+  const key = `${source} ${tag}`.toLowerCase()
+  if (key.includes('devotional')) {
+    return { prefix: '[Devotional]', heading: 'New 30-Day Yes Devotional signup' }
+  }
+  if (key.includes('coaching')) {
+    return { prefix: '[Coaching]', heading: 'New coaching wait list signup' }
+  }
+  if (key.includes('book')) {
+    return { prefix: '[Book]', heading: 'New book wait list signup' }
+  }
+  return { prefix: '[Wait list]', heading: 'New wait list signup' }
+}
+
 /**
  * Wait-list intake for the shared modal.
  *
@@ -79,13 +93,14 @@ export async function POST(req: Request): Promise<NextResponse> {
   const from =
     process.env.WAITLIST_FROM || `${siteConfig.brand} <noreply@${siteConfig.domain}>`
   const who = name || email
-  const subject = `[Wait list] New signup: ${who} (${source})`
+  const copy = notificationCopy(source, tag)
+  const subject = `${copy.prefix} New signup: ${who} (${source})`
   const text = [
-    'New wait list signup',
+    copy.heading,
     '',
     `Name: ${name || '(not provided)'}`,
     `Email: ${email}`,
-    `Church domain: ${churchDomain || '(not provided)'}`,
+    ...(churchDomain ? [`Church domain: ${churchDomain}`] : []),
     `Source: ${source}`,
     `Tag: ${tag || '(none)'}`,
     `Time: ${timestamp}`,

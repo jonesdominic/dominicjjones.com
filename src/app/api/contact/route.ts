@@ -30,13 +30,13 @@ function clean(value: unknown, max = 2000): string {
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
 /**
- * Wait list intake.
+ * Contact page intake.
  *
- * Emails the signup to Emily via Resend and best-effort creates a tagged GHL
- * contact so it lands in her pipeline. Both integrations read their secrets
- * from env (RESEND_API_KEY, WAITLIST_TO/FROM, GHL_API_KEY, GHL_LOCATION_ID).
- * If Resend is not configured or the send fails, we return a non-OK status so
- * the client can fall back to a plain mailto rather than silently losing a lead.
+ * Emails the message via Resend and best-effort creates a tagged GHL
+ * contact. Both integrations read their secrets from env (RESEND_API_KEY,
+ * WAITLIST_TO/FROM, GHL_API_KEY, GHL_LOCATION_ID). If Resend is not
+ * configured or the send fails, we return a non-OK status so the client
+ * can fall back to a plain mailto rather than silently losing a lead.
  */
 export async function POST(req: Request): Promise<NextResponse> {
   let body: Payload
@@ -90,11 +90,11 @@ export async function POST(req: Request): Promise<NextResponse> {
   const from =
     process.env.WAITLIST_FROM || `${siteConfig.brand} <noreply@${siteConfig.domain}>`
   const who = name || email
-  const subject = `[Wait list] New signup: ${who}${church ? ` from ${church}` : ''}${
+  const subject = `[Contact] New message: ${who}${church ? ` from ${church}` : ''}${
     source ? ` (${source})` : ''
   }`
   const text = [
-    'New wait list signup',
+    'New contact page message',
     '',
     `Name: ${name || '(not provided)'}`,
     `Email: ${email}`,
