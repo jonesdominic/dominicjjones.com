@@ -13,7 +13,7 @@ coverImageAlt: "Dominic J. Jones sitting at a wooden table reading an open Bible
 
 I started seminary in 2012.
 
-Between being on active duty and having a baby on the way, I had no time for an in-person university, so I enrolled in an online program.
+I looked at in-person schools, but I was concerned about how I was going to make it work and how I was going to afford it. Then God opened the door to an online seminary, and He even made a way for it to be almost cost free to me.
 
 A few months before my daughter was born, God had put seminary on my heart. He didn't give me a grand explanation, just one simple word: learn. I didn't know what He was preparing me for, only that it was something beyond my current routine. So I said yes.
 
