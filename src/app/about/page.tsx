@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 
+import { ApprovedPhotos } from '@/components/ApprovedPhotos'
 import { aboutCopy } from '@/lib/copy'
-import { pressPhotos } from '@/lib/press-kit'
 import { pageMetadata } from '@/lib/schema'
 import { siteConfig } from '@/lib/site-config'
 import { textLinkClass } from '@/lib/ui'
@@ -222,28 +221,9 @@ export default function AboutPage() {
       <section id="approved-photos" className="bg-[var(--color-band-2)] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl gutter-x">
           <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{aboutCopy.photosHeading}</h2>
-          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
-            {pressPhotos.map((photo) => (
-              <li key={photo.id} className={`min-w-0 ${photo.width > photo.height ? 'col-span-2' : ''}`}>
-                <figure>
-                  <div
-                    className={`relative overflow-hidden rounded-xl bg-neutral-200 ${
-                      photo.width > photo.height ? 'aspect-[16/9]' : 'aspect-[2/3]'
-                    }`}
-                  >
-                    <Image
-                      src={photo.previewSrc}
-                      alt={photo.alt}
-                      fill
-                      sizes="(min-width: 1024px) 16vw, 45vw"
-                      className={photo.width > photo.height ? 'object-contain' : 'object-cover object-top'}
-                    />
-                  </div>
-                  <figcaption className="mt-3 text-xs leading-5 font-semibold text-neutral-700">{photo.caption}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8">
+            <ApprovedPhotos />
+          </div>
           <Link href="/press" className={`${textLinkClass} mt-8`}>
             {aboutCopy.photosLink}
           </Link>
