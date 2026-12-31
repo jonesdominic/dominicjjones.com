@@ -8,7 +8,7 @@ import { textLinkClass } from '@/lib/ui'
 export const metadata: Metadata = pageMetadata({
   title: 'Full event details',
   description:
-    'Send Dominic J. Jones the full details for a speaking invitation, including the date, venue, audience and what the event can provide.',
+    'Send Dominic J. Jones the full details for a speaking invitation, including the date, venue and audience.',
   path: '/speaking/event-details',
 })
 
@@ -22,7 +22,7 @@ export default function EventDetailsPage() {
             Full event details
           </h1>
           <p className="font-serif mt-5 max-w-2xl text-[1.0625rem] leading-[1.65] text-white/85">
-            Share the contact, the room and what the event can provide. I'll be in touch.
+            Share the contact and the room. I'll be in touch.
           </p>
         </div>
       </section>

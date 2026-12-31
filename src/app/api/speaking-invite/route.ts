@@ -35,7 +35,6 @@ const FIELDS = [
   'theme',
   'sessions',
   'sessionLength',
-  'provides',
   'decisionDate',
   'groupBooks',
   'heard',

@@ -190,9 +190,9 @@ export default function HomePage() {
             </Link>
           </div>
           <Still
-            name="dominic-home-stage-v3"
+            name="dominic-book-hero"
             alt="Dominic J. Jones, retired Navy Captain, author and speaker, smiling on stage with a microphone"
-            className="aspect-[16/9] w-full rounded-xl object-cover"
+            className="aspect-[16/9] w-full rounded-xl object-cover object-[center_20%]"
           />
         </div>
       </section>

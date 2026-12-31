@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { speakingCopy, speakingTalkOptions } from '@/lib/copy'
 import { composeContactName, submitSpeakingInvite } from '@/lib/speaking-invite'
-import { primaryButtonClass, speakingFieldClass } from '@/lib/ui'
+import { primaryButtonClass, speakingFieldClass, speakingSelectClass } from '@/lib/ui'
 
 export function EventDetailsForm() {
   const [talk, setTalk] = useState('')
@@ -21,7 +21,6 @@ export function EventDetailsForm() {
     }
     const firstName = String(data.get('firstName') ?? '')
     const lastName = String(data.get('lastName') ?? '')
-    const provides = data.getAll('provides').map(String).join(', ')
     setStatus('sending')
     setNote('')
     const payload: Record<string, string> = {
@@ -48,7 +47,6 @@ export function EventDetailsForm() {
       theme: String(data.get('theme') ?? ''),
       sessions: String(data.get('sessions') ?? ''),
       sessionLength: String(data.get('sessionLength') ?? ''),
-      provides,
       decisionDate: String(data.get('decisionDate') ?? ''),
       groupBooks: String(data.get('groupBooks') ?? ''),
       heard: String(data.get('heard') ?? ''),
@@ -116,7 +114,7 @@ export function EventDetailsForm() {
       </div>
       <label className="block text-sm font-semibold">
         Event type
-        <select name="eventType" required className={speakingFieldClass} defaultValue="">
+        <select name="eventType" required className={speakingSelectClass} defaultValue="">
           <option value="" disabled>
             Choose one
           </option>
@@ -129,7 +127,7 @@ export function EventDetailsForm() {
         Talk
         <select
           name="talk"
-          className={speakingFieldClass}
+          className={speakingSelectClass}
           value={talk}
           onChange={(event) => setTalk(event.target.value)}
         >
@@ -146,7 +144,7 @@ export function EventDetailsForm() {
         </label>
         <label className="block text-sm font-semibold">
           Firm or flexible
-          <select name="dateFlexibility" className={speakingFieldClass} defaultValue="">
+          <select name="dateFlexibility" className={speakingSelectClass} defaultValue="">
             <option value="">Not sure yet</option>
             <option>Firm</option>
             <option>Flexible</option>
@@ -165,7 +163,7 @@ export function EventDetailsForm() {
       </div>
       <label className="block text-sm font-semibold">
         In person, virtual or hybrid
-        <select name="setting" className={speakingFieldClass} defaultValue="">
+        <select name="setting" className={speakingSelectClass} defaultValue="">
           <option value="">Not sure yet</option>
           <option>In person</option>
           <option>Virtual</option>
@@ -189,17 +187,6 @@ export function EventDetailsForm() {
         Session length
         <input name="sessionLength" className={speakingFieldClass} />
       </label>
-      <fieldset>
-        <legend className="text-sm font-semibold">What the event can provide</legend>
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {['Honorarium', 'Travel', 'Lodging', 'Book table', "Let's talk"].map((item) => (
-            <label key={item} className="flex min-h-12 items-center gap-3 text-sm">
-              <input type="checkbox" name="provides" value={item} className="size-5" />
-              {item}
-            </label>
-          ))}
-        </div>
-      </fieldset>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <label className="block text-sm font-semibold">
           Decision date
@@ -207,7 +194,7 @@ export function EventDetailsForm() {
         </label>
         <label className="block text-sm font-semibold">
           Group book orders
-          <select name="groupBooks" className={speakingFieldClass} defaultValue="">
+          <select name="groupBooks" className={speakingSelectClass} defaultValue="">
             <option value="">Not sure yet</option>
             <option>Interested</option>
             <option>Not this time</option>

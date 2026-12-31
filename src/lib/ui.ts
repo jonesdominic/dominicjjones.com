@@ -6,3 +6,5 @@ export const textLinkClass =
 
 export const speakingFieldClass =
   'mt-2 block w-full min-w-0 rounded-md border border-[#767676] bg-white px-3 py-3 text-base text-[var(--color-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
+
+export const speakingSelectClass = `${speakingFieldClass} speaking-select`
