@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { Still } from '@/components/Still'
 import { speakingCopy, speakingTalkOptions } from '@/lib/copy'
 import { composeContactName, submitSpeakingInvite } from '@/lib/speaking-invite'
-import { primaryButtonClass, speakingFieldClass, textLinkClass } from '@/lib/ui'
+import { primaryButtonClass, speakingFieldClass, speakingSelectClass, textLinkClass } from '@/lib/ui'
 
 export function SpeakingBanner() {
   return (
@@ -172,7 +172,7 @@ export function SpeakingBody() {
               </div>
               <label className="block text-sm font-semibold">
                 Event type
-                <select name="eventType" required className={speakingFieldClass} defaultValue="">
+                <select name="eventType" required className={speakingSelectClass} defaultValue="">
                   <option value="" disabled>
                     Choose one
                   </option>
@@ -185,7 +185,7 @@ export function SpeakingBody() {
                 Talk
                 <select
                   name="talk"
-                  className={speakingFieldClass}
+                  className={speakingSelectClass}
                   value={talk}
                   onChange={(event) => setTalk(event.target.value)}
                 >
@@ -197,7 +197,7 @@ export function SpeakingBody() {
               </label>
               <label className="block text-sm font-semibold">
                 In person, virtual or hybrid
-                <select name="setting" className={speakingFieldClass} defaultValue="">
+                <select name="setting" className={speakingSelectClass} defaultValue="">
                   <option value="">Not sure yet</option>
                   <option>In person</option>
                   <option>Virtual</option>

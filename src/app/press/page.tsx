@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 
+import { ApprovedPhotos } from '@/components/ApprovedPhotos'
 import { PageShell } from '@/components/PageShell'
 import { PressBio } from '@/components/PressBio'
-import { pressBios, pressPhotos } from '@/lib/press-kit'
+import { pressBios } from '@/lib/press-kit'
 import { pageMetadata } from '@/lib/schema'
 import { siteConfig } from '@/lib/site-config'
 
@@ -31,35 +31,11 @@ export default function PressPage() {
       <section id="photos" className="mx-auto mt-14 max-w-6xl scroll-mt-28">
         <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Approved photos</h2>
         <p className="mt-4 max-w-3xl text-sm leading-6 text-neutral-700">
-          Five approved portraits. Each download is a 1600 by 2400 pixel JPEG.
+          Five approved portraits. Download a high-resolution JPEG of each.
         </p>
-        <ul className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {pressPhotos.map((photo) => (
-            <li key={photo.id}>
-              <figure>
-                <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-neutral-100">
-                  <Image
-                    src={photo.previewSrc}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 100vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <figcaption className="mt-3">
-                  <span className="block text-sm font-semibold leading-6">{photo.caption}</span>
-                  <a
-                    href={photo.downloadSrc}
-                    download={photo.downloadName}
-                    className="inline-flex min-h-12 items-center font-semibold underline decoration-[var(--color-orange)] underline-offset-4"
-                  >
-                    Download high-resolution JPEG
-                  </a>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8">
+          <ApprovedPhotos showDownloads />
+        </div>
       </section>
 
       <div className="mx-auto mt-14 max-w-3xl">
