@@ -64,9 +64,9 @@ export const pressPhotos = [
     previewSrc: '/images/press/dominic-j-jones-stage-preview.jpg',
     downloadSrc: '/images/press/dominic-j-jones-stage.jpg',
     downloadName: 'Dominic-J-Jones-stage-portrait.jpg',
-    width: 600,
-    height: 900,
-    alt: 'Dominic J. Jones smiling on stage in a white polo, holding a microphone',
+    width: 1920,
+    height: 1080,
+    alt: 'Dominic J. Jones smiling on stage in a white polo, holding a microphone, both arms visible',
     caption: 'Speaking Portrait (Stage, White Polo)',
   },
   {

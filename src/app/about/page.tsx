@@ -224,15 +224,19 @@ export default function AboutPage() {
           <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{aboutCopy.photosHeading}</h2>
           <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
             {pressPhotos.map((photo) => (
-              <li key={photo.id} className="min-w-0">
+              <li key={photo.id} className={`min-w-0 ${photo.width > photo.height ? 'col-span-2' : ''}`}>
                 <figure>
-                  <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-neutral-200">
+                  <div
+                    className={`relative overflow-hidden rounded-xl bg-neutral-200 ${
+                      photo.width > photo.height ? 'aspect-[16/9]' : 'aspect-[2/3]'
+                    }`}
+                  >
                     <Image
                       src={photo.previewSrc}
                       alt={photo.alt}
                       fill
                       sizes="(min-width: 1024px) 16vw, 45vw"
-                      className="object-cover object-top"
+                      className={photo.width > photo.height ? 'object-contain' : 'object-cover object-top'}
                     />
                   </div>
                   <figcaption className="mt-3 text-xs leading-5 font-semibold text-neutral-700">{photo.caption}</figcaption>

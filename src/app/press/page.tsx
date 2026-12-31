@@ -31,19 +31,23 @@ export default function PressPage() {
       <section id="photos" className="mx-auto mt-14 max-w-6xl scroll-mt-28">
         <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Approved photos</h2>
         <p className="mt-4 max-w-3xl text-sm leading-6 text-neutral-700">
-          Five approved portraits. Each download is a 1600 by 2400 pixel JPEG.
+          Five approved portraits. Download a high-resolution JPEG of each.
         </p>
         <ul className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {pressPhotos.map((photo) => (
-            <li key={photo.id}>
+            <li key={photo.id} className={photo.width > photo.height ? 'sm:col-span-2 lg:col-span-2' : undefined}>
               <figure>
-                <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-neutral-100">
+                <div
+                  className={`relative overflow-hidden rounded-xl bg-neutral-100 ${
+                    photo.width > photo.height ? 'aspect-[16/9]' : 'aspect-[2/3]'
+                  }`}
+                >
                   <Image
                     src={photo.previewSrc}
                     alt={photo.alt}
                     fill
                     sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 100vw"
-                    className="object-cover object-top"
+                    className={photo.width > photo.height ? 'object-contain' : 'object-cover object-top'}
                   />
                 </div>
                 <figcaption className="mt-3">
